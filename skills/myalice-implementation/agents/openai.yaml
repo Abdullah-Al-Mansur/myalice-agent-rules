@@ -1,0 +1,3 @@
+interface:
+  display_name: "Myalice Implementation"
+  short_description: "Implement minimal repository-aligned Myalice changes"

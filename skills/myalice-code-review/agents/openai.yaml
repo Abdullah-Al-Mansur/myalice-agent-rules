@@ -1,0 +1,3 @@
+interface:
+  display_name: "Myalice Code Review"
+  short_description: "Review Myalice changes against mandatory rules"

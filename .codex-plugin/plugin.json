@@ -2,21 +2,21 @@
   "author": {
     "name": "Abdullah Al Mansur"
   },
-  "description": "Mandatory engineering, code-review, implementation, and PR-automation rules for Myalice work.",
+  "description": "Portable Myalice engineering rules and focused workflows for review, implementation, diagnosis, planning, agent authoring, and PR automation.",
   "interface": {
     "capabilities": ["Interactive"],
     "category": "Developer Tools",
     "defaultPrompt": [
-      "Review this pull request using all Myalice engineering rules.",
-      "Implement this change using all Myalice engineering rules.",
+      "Review or implement this change using all Myalice engineering rules.",
+      "Diagnose or plan this Myalice work using the appropriate focused workflow.",
       "Run the Myalice Slack PR-review workflow for this event."
     ],
     "developerName": "Abdullah Al Mansur",
     "displayName": "Myalice Engineering",
-    "longDescription": "Apply the owner's mandatory engineering rules for code review, implementation, compatibility analysis, repository structure, database safety, and Slack-triggered PR-review workflows.",
+    "longDescription": "Apply the owner's mandatory engineering rules through focused workflows for code review, implementation, diagnosis, planning, agent authoring, compatibility analysis, repository structure, database safety, and Slack-triggered PR review.",
     "shortDescription": "Strict Myalice engineering"
   },
   "name": "myalice-engineering",
   "skills": "./skills/",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }
