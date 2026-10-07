@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "myalice-engineering",
-  "version": "0.1.0",
-  "description": "Mandatory engineering, code-review, implementation, and PR-automation rules for Myalice work.",
+  "version": "0.2.0",
+  "description": "Portable Myalice engineering rules and focused workflows for review, implementation, diagnosis, planning, agent authoring, and PR automation.",
   "author": {
     "name": "Abdullah Al Mansur"
   },
@@ -11,13 +11,13 @@
       "interface": {
         "displayName": "Myalice Engineering",
         "shortDescription": "Strict Myalice engineering",
-        "longDescription": "Apply the owner's mandatory engineering rules for code review, implementation, compatibility analysis, repository structure, database safety, and Slack-triggered PR-review workflows.",
+        "longDescription": "Apply the owner's mandatory engineering rules through focused workflows for code review, implementation, diagnosis, planning, agent authoring, compatibility analysis, repository structure, database safety, and Slack-triggered PR review.",
         "developerName": "Abdullah Al Mansur",
         "category": "Developer Tools",
         "capabilities": ["Interactive"],
         "defaultPrompt": [
-          "Review this pull request using all Myalice engineering rules.",
-          "Implement this change using all Myalice engineering rules.",
+          "Review or implement this change using all Myalice engineering rules.",
+          "Diagnose or plan this Myalice work using the appropriate focused workflow.",
           "Run the Myalice Slack PR-review workflow for this event."
         ]
       }
