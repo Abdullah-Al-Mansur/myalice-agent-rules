@@ -1,0 +1,24 @@
+# Compatibility evidence for code reviews
+
+Apply this check to every code review, including PRs, branches, commits, uncommitted changes, follow-up reviews, and merge-readiness assessments, regardless of project or chat. Preserve existing behavior unless an explicit requirement authorizes its change. Review the affected business flow beyond the changed lines.
+
+## Required review steps
+
+1. **Establish the old behavior.** Pin base and head. Read the previous implementation of replaced, moved, split, or bypassed logic. For stacked changes, compare each PR with its parent and the combined result with the final target. Use relevant history when the immediate base already contains a regression; identify the historical baseline explicitly. Establish the old contract before calling a difference between two new paths a regression.
+2. **Map affected paths and contracts.** Find every caller of changed shared functions and the consumers of changed outputs. Trace inputs through validation, permissions, preparation, routing, orchestration, persistence, and delivery. Account for response fields/statuses, billing, metadata, audit/history, background work, transaction boundaries, and side-effect timing where present. Every old responsibility must have a destination or an explicitly authorized removal.
+3. **Check every applicable mode.** Include enabled, disabled, default/unset feature settings; legacy/new implementations; normal, command, fallback, administrative, and background entry points. Select cases from actual domain inputs and branches. Include success, no result, early return, exception, timeout, cancellation, retry, and partial failure where applicable. Check side effects for missing or duplicate execution and changed ordering. Document intentional differences; avoid forcing different domain workflows into identical behavior.
+4. **Require meaningful evidence.** Read what tests assert and what they replace with mocks. Derive expected results independently of the code under test; a test that computes its expectation with the same logic cannot establish correctness. Keep relevant side effects real when mocking external or slow boundaries, and check that test doubles represent the actual input or response shape. Dispatch assertions, call counts, plain-text happy paths, and green CI alone do not prove preserved behavior. Use existing tests or a temporary local harness to exercise the real affected orchestration, with external boundaries mocked as needed; assert observable prepared input, output, persisted state, delivery arguments, and relevant side effects. For each restored behavior or high-risk changed contract, identify a focused case that distinguishes correct behavior from the suspected regression; check that a realistic wrong branch, argument, or missing side effect would fail it. Report missing committed tests as coverage gaps; this review check does not authorize implementation edits. Run appropriate available checks and report execution limits; never describe unrun tests or mocked delivery as live verification.
+5. **Recheck the final combination.** A fix in a shared function must be checked against all affected callers. After review fixes or rebases, revalidate changed paths and their interactions, including the complete stack. Closing earlier comments is not evidence that unchanged or newly affected paths still work.
+
+## Required evidence in the review result
+
+For behavior-changing reviewed changes, include a compact table:
+
+| Existing behavior / contract | Affected path or mode | Expected change or preservation | Implementation evidence | Test/check evidence and result |
+| --- | --- | --- | --- | --- |
+
+Fill it with actual file/function locations and test names or reproducible checks. Mark missing evidence as **Unverified** and unauthorized losses as **Regression**. For a reviewed change with no runtime or contract impact, state **Not applicable** and the concrete reason instead of manufacturing a matrix. Separate optional coverage improvements from evidence essential to a release-safety claim.
+
+Keep Standards and Spec findings separate. Standards checks caller coverage, contracts, test adequacy, and side effects; Spec checks intended differences and preservation of existing behavior. Give both reviewers this document and require their evidence independently. The coordinating reviewer reconciles coverage gaps without hiding or merging the two finding counts.
+
+Before recommending approval or production readiness, account for every affected contract as preserved, explicitly changed, regressed, or unverified. Report unresolved regressions and material verification gaps as blockers to the corresponding claim. A feature flag, a function named "legacy", small diff size, or passing unrelated tests is never sufficient proof of compatibility. This check does not authorize repository or external writes.

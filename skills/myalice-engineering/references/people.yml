@@ -1,0 +1,4 @@
+# Map Slack user IDs only when the preferred completion reply is explicitly known.
+# Do not infer gender or residency. The safe fallback is "commented".
+default_completion_reply: commented
+people: {}
