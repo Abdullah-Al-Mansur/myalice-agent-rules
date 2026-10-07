@@ -1,0 +1,1149 @@
+{
+  "generatedAt": {
+    "$date": "2026-10-07T09:38:27.405Z"
+  },
+  "databases": [
+    {
+      "database": "admin",
+      "collections": []
+    },
+    {
+      "database": "alice",
+      "collections": [
+        {
+          "collection": "collection",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        },
+        {
+          "collection": "conversation",
+          "indexCount": 4,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1,
+                "timestamp": -1
+              },
+              "name": "customer_id_1_timestamp_-1"
+            },
+            {
+              "v": 2,
+              "key": {
+                "platform_id": 1,
+                "conversation_id": 1
+              },
+              "name": "Query On Conversation ID with PlatformID",
+              "unique": true
+            },
+            {
+              "v": 2,
+              "key": {
+                "timestamp": -1
+              },
+              "name": "timestamp_-1"
+            }
+          ]
+        },
+        {
+          "collection": "copilot_history",
+          "indexCount": 3,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "ticket_id": 1,
+                "agent_id": 1,
+                "updated_at": -1
+              },
+              "name": "Query On TicketID with AgentID",
+              "background": false,
+              "unique": true
+            },
+            {
+              "v": 2,
+              "key": {
+                "ticket_id": 1,
+                "conversation_id": -1
+              },
+              "name": "Query On TicketID with ConversationID",
+              "background": false
+            }
+          ]
+        },
+        {
+          "collection": "data_lab_entry",
+          "indexCount": 5,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "creator_id": 1,
+                "_id": -1
+              },
+              "name": "creator_id_1__id_-1"
+            },
+            {
+              "v": 2,
+              "key": {
+                "lab_id": 1,
+                "_id": 1
+              },
+              "name": "lab_id_1__id_1"
+            },
+            {
+              "v": 2,
+              "key": {
+                "lab_id": 1,
+                "creator_id": 1
+              },
+              "name": "Query On Lab ID with Creator ID"
+            },
+            {
+              "v": 2,
+              "key": {
+                "lab_id": 1,
+                "timestamp": -1
+              },
+              "name": "Query on Lab ID with Timestamp"
+            }
+          ]
+        },
+        {
+          "collection": "email",
+          "indexCount": 5,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "platform_id": 1,
+                "conversation_id": 1
+              },
+              "name": "Query On Conversation ID with PlatformID",
+              "background": false,
+              "unique": true
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "timestamp": -1
+              },
+              "name": "Query On Project ID with Timestamp",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "platform_id": 1,
+                "thread_id": 1
+              },
+              "name": "Query On Thread ID with PlatformID",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1,
+                "timestamp": -1
+              },
+              "name": "Query On Timestamp with CustomerID",
+              "background": false
+            }
+          ]
+        },
+        {
+          "collection": "feed_thread",
+          "indexCount": 6,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "parent_comment_id": 1
+              },
+              "name": "Query On ParentCommentID for Filter"
+            },
+            {
+              "v": 2,
+              "key": {
+                "parent_post_id": 1
+              },
+              "name": "Query On ParentPostID for Filter"
+            },
+            {
+              "v": 2,
+              "key": {
+                "platform_id": 1,
+                "timestamp": -1
+              },
+              "name": "Query On Timestamp with PlatformID for Sort"
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1,
+                "conversation_id": 1
+              },
+              "name": "Unique Constraint on ConversationID with CustomerID",
+              "unique": true
+            },
+            {
+              "v": 2,
+              "key": {
+                "platform_id": 1,
+                "conversation_id": 1
+              },
+              "name": "Unique Constraint on ConversationID with PlatformID",
+              "unique": true
+            }
+          ]
+        },
+        {
+          "collection": "reviews",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "database": "broadcast",
+      "collections": [
+        {
+          "collection": "broadcast_details",
+          "indexCount": 6,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "status": 1,
+                "scheduled_time": 1
+              },
+              "name": "Filter Index on Status and Sort Index on Scheduled Time",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "status": 1,
+                "ttl_expiry_time": 1
+              },
+              "name": "Filter Index on Status and TTL Expiry Time",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on ProjectId and Sort Index on Timestamp",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "title": 1
+              },
+              "name": "Search Index on Title",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "timestamp": -1
+              },
+              "name": "timestamp_-1"
+            }
+          ]
+        },
+        {
+          "collection": "broadcast_reports",
+          "indexCount": 6,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "broadcast": 1,
+                "_id": 1
+              },
+              "name": "broadcast_1__id_1"
+            },
+            {
+              "v": 2,
+              "key": {
+                "conversation_id": 1
+              },
+              "name": "Filter Index on ConversationId",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "broadcast_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on BroadcastId and Sort Index on Timestamp",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on CustomerId and Sort Index on Timestamp",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on ProjectId and Sort Index on Timestamp",
+              "background": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "database": "config",
+      "collections": []
+    },
+    {
+      "database": "ecommerce",
+      "collections": [
+        {
+          "collection": "agent_order_metrics_collection",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        },
+        {
+          "collection": "ecommerce_customer_collection",
+          "indexCount": 3,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "ecommerce_store_url": 1,
+                "ecommerce_account_email": 1
+              },
+              "name": "Search Index on ecommerce Account Email",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "ecommerce_store_url": 1,
+                "ecommerce_account_id": 1
+              },
+              "name": "Search Index on ecommerce Account ID",
+              "background": false
+            }
+          ]
+        },
+        {
+          "collection": "ecommerce_integration_collection",
+          "indexCount": 3,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "ecommerce_type": 1,
+                "store_url": 1
+              },
+              "name": "Search Index on Store URL",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "api_token": 1
+              },
+              "name": "Unique Index on API Token",
+              "background": false,
+              "unique": true,
+              "sparse": false
+            }
+          ]
+        },
+        {
+          "collection": "ecommerce_order_collection",
+          "indexCount": 6,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "ecommerce_store_url": 1,
+                "ecommerce_account_id": 1,
+                "created_at": 1
+              },
+              "name": "Search and Sort Index on Ecommerce Store and Ecommerce Account ID",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "ecommerce_store_url": 1
+              },
+              "name": "Search Index on Ecommerce Store",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "ecommerce_store_url": 1,
+                "ecommerce_account_id": 1
+              },
+              "name": "Search Index on Ecommerce Store and Ecommerce Account ID",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1
+              },
+              "name": "Search Index on MyAlice Customer ID",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "ecommerce_store_url": 1,
+                "ecommerce_order_id": 1
+              },
+              "name": "Unique Index on Ecommerce Store and Ecommerce Order",
+              "background": false,
+              "unique": true
+            }
+          ]
+        },
+        {
+          "collection": "ecommerce_store_collection",
+          "indexCount": 5,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "alice_store_id": 1
+              },
+              "name": "Search Index on Alice Store ID",
+              "background": false,
+              "unique": true,
+              "sparse": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1
+              },
+              "name": "Search Index on Project ID",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "ecommerce_type": 1,
+                "store_url": 1
+              },
+              "name": "Search Index on Store URL",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "api_token": 1
+              },
+              "name": "Unique Index on API Token",
+              "background": false,
+              "unique": true,
+              "sparse": false
+            }
+          ]
+        },
+        {
+          "collection": "product_view_collection",
+          "indexCount": 4,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1
+              },
+              "name": "Index on Customer ID",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1
+              },
+              "name": "Index on Project ID",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1,
+                "product_id": 1
+              },
+              "name": "Unique Index on Customer and Product ID",
+              "background": false,
+              "unique": true
+            }
+          ]
+        },
+        {
+          "collection": "product_view_v2_collection",
+          "indexCount": 4,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1
+              },
+              "name": "Index on Customer ID"
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1
+              },
+              "name": "Index on Project ID"
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1,
+                "product_id": 1
+              },
+              "name": "Unique Index on Customer and Product ID",
+              "unique": true
+            }
+          ]
+        },
+        {
+          "collection": "salla_installation_request",
+          "indexCount": 2,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "merchant_id": 1
+              },
+              "name": "Unique Index on salla merchant id",
+              "background": false,
+              "unique": true
+            }
+          ]
+        },
+        {
+          "collection": "shopify_installation_request",
+          "indexCount": 2,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "store_url": 1
+              },
+              "name": "Unique Index on Shopify Store URL",
+              "background": false,
+              "unique": true
+            }
+          ]
+        },
+        {
+          "collection": "zid_installation_request",
+          "indexCount": 2,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "store_id": 1
+              },
+              "name": "Unique Index on zid store id",
+              "background": false,
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "database": "ecommerce_automation",
+      "collections": [
+        {
+          "collection": "trigger_collection",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        },
+        {
+          "collection": "user_flow_detailed_logs",
+          "indexCount": 3,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "history_id": 1
+              },
+              "name": "history_id_1"
+            },
+            {
+              "v": 2,
+              "key": {
+                "webhook_id": 1
+              },
+              "name": "webhook_id_1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "database": "integrations",
+      "collections": [
+        {
+          "collection": "appsumo_installation_request",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        },
+        {
+          "collection": "appsumo_raw_data",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        },
+        {
+          "collection": "integration_option",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        },
+        {
+          "collection": "other_integration",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "database": "local",
+      "collections": []
+    },
+    {
+      "database": "lookingglass",
+      "collections": [
+        {
+          "collection": "event_log",
+          "indexCount": 3,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "created_at": -1
+              },
+              "name": "Search Index on ProjectId and Sort Index on CreatedAt Timestamp",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "trigger": 1
+              },
+              "name": "Search Index on ProjectId and Sort Index on Trigger Reference Field",
+              "background": false
+            }
+          ]
+        },
+        {
+          "collection": "event_trigger",
+          "indexCount": 4,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "endpoint": 1,
+                "project_id": 1,
+                "event": 1
+              },
+              "name": "endpoint_1_project_id_1_event_1",
+              "background": false,
+              "unique": true,
+              "sparse": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "event": 1
+              },
+              "name": "Search Index on ProjectId and Event",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "created_at": -1
+              },
+              "name": "Search Index on ProjectId and Sort Index on CreatedAt Timestamp",
+              "background": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "database": "nlp",
+      "collections": [
+        {
+          "collection": "appsumo_raw_data",
+          "indexCount": 1,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            }
+          ]
+        },
+        {
+          "collection": "nlp_integration",
+          "indexCount": 3,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1
+              },
+              "name": "Index on Project ID",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "name": 1
+              },
+              "name": "Unique Index on Project ID and Name",
+              "background": false,
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "database": "rabbithole",
+      "collections": [
+        {
+          "collection": "request_log_collection",
+          "indexCount": 2,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on ProjectId and Sort Index on Timestamp",
+              "background": false
+            }
+          ]
+        },
+        {
+          "collection": "send_message_report_collection",
+          "indexCount": 5,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on CustomerId",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "platform_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on PlatformId",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on ProjectId",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "request_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on RequestId and Sort Index on Timestamp",
+              "background": false
+            }
+          ]
+        },
+        {
+          "collection": "whatsapp_template_report_collection",
+          "indexCount": 6,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on CustoemrId",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "customer_phone": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on Customer Phone",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "platform_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on PlatformId",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on ProjectId",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "request_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on RequestId and Sort Index on Timestamp",
+              "background": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "database": "reporting",
+      "collections": [
+        {
+          "collection": "revenue_conversion_collection",
+          "indexCount": 3,
+          "indexes": [
+            {
+              "v": 2,
+              "key": {
+                "_id": 1
+              },
+              "name": "_id_"
+            },
+            {
+              "v": 2,
+              "key": {
+                "alice_customer_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on CustomerId and Sort Index on Timestamp",
+              "background": false
+            },
+            {
+              "v": 2,
+              "key": {
+                "project_id": 1,
+                "timestamp": 1
+              },
+              "name": "Search Index on ProjectId and Sort Index on Timestamp",
+              "background": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "database": "admin",
+      "collection": "system.keys",
+      "error": "not authorized on admin to execute command { listIndexes: \"system.keys\", cursor: {}, lsid: { id: UUID(\"56575cee-4dbb-4600-9a5b-d963657ac561\") }, $clusterTime: { clusterTime: Timestamp(1791365907, 26), signature: { hash: BinData(0, 7AB8457B6BE9B86A506BB58911FA0AB4EC9FAAE6), keyId: 7634922281289908236 } }, $db: \"admin\" }"
+    },
+    {
+      "database": "admin",
+      "collection": "system.roles",
+      "error": "not authorized on admin to execute command { listIndexes: \"system.roles\", cursor: {}, lsid: { id: UUID(\"56575cee-4dbb-4600-9a5b-d963657ac561\") }, $clusterTime: { clusterTime: Timestamp(1791365907, 28), signature: { hash: BinData(0, 7AB8457B6BE9B86A506BB58911FA0AB4EC9FAAE6), keyId: 7634922281289908236 } }, $db: \"admin\" }"
+    },
+    {
+      "database": "admin",
+      "collection": "system.users",
+      "error": "not authorized on admin to execute command { listIndexes: \"system.users\", cursor: {}, lsid: { id: UUID(\"56575cee-4dbb-4600-9a5b-d963657ac561\") }, $clusterTime: { clusterTime: Timestamp(1791365907, 28), signature: { hash: BinData(0, 7AB8457B6BE9B86A506BB58911FA0AB4EC9FAAE6), keyId: 7634922281289908236 } }, $db: \"admin\" }"
+    },
+    {
+      "database": "admin",
+      "collection": "system.version",
+      "error": "not authorized on admin to execute command { listIndexes: \"system.version\", cursor: {}, lsid: { id: UUID(\"56575cee-4dbb-4600-9a5b-d963657ac561\") }, $clusterTime: { clusterTime: Timestamp(1791365908, 1), signature: { hash: BinData(0, 15015BCF1D97F2924B47D61742FB064D586CF8E3), keyId: 7634922281289908236 } }, $db: \"admin\" }"
+    },
+    {
+      "database": "config",
+      "error": "not authorized on config to execute command { listCollections: 1, filter: { type: \"collection\" }, cursor: {}, nameOnly: false, authorizedCollections: false, lsid: { id: UUID(\"56575cee-4dbb-4600-9a5b-d963657ac561\") }, $clusterTime: { clusterTime: Timestamp(1791365909, 19), signature: { hash: BinData(0, C65AE6504D41462D6E72ED9AC8148EB146AA9F0F), keyId: 7634922281289908236 } }, $db: \"config\" }"
+    },
+    {
+      "database": "local",
+      "error": "not authorized on local to execute command { listCollections: 1, filter: { type: \"collection\" }, cursor: {}, nameOnly: false, authorizedCollections: false, lsid: { id: UUID(\"56575cee-4dbb-4600-9a5b-d963657ac561\") }, $clusterTime: { clusterTime: Timestamp(1791365910, 16), signature: { hash: BinData(0, 4125188E3029122FB7A09BA786EE251318AD6634), keyId: 7634922281289908236 } }, $db: \"local\" }"
+    }
+  ],
+  "totalDatabases": 12,
+  "totalCollections": 33,
+  "totalIndexes": 104
+}
