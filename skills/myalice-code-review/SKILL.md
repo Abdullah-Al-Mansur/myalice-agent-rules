@@ -27,11 +27,21 @@ authoritative references completely before concluding:
    existing code or platform behavior already solves it, and whether a smaller
    repository-aligned design removes duplication or speculative abstraction.
    Small size never excuses an incorrect ownership boundary or missing behavior.
+   Include invariants, errors, ordering, configuration, and performance in the
+   contract review. Ask what concrete complexity each new abstraction hides and
+   whether removing it would make the owning code simpler without losing that
+   benefit.
 5. Scan existing reviews, threads, and replies. Reproduce or otherwise verify a
    concern before reporting it, distinguish introduced issues from pre-existing
    ones, and avoid duplicates.
 6. Re-fetch before any authorized post. If the head changed, revalidate affected
    findings against the new SHA.
+7. Match verification evidence to the reviewed revision, diff, and environment.
+   Distinguish regressions from baseline failures, rerun checks invalidated by
+   later edits, and independently inspect delegated findings and their evidence.
+   Do not equate an agent's success report or static inspection with a passed
+   runtime check. Tests must exercise behavior with independent expectations;
+   flag arbitrary sleeps when a bounded observable condition is available.
 
 ## Completion
 

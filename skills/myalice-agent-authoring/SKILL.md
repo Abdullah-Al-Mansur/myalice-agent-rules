@@ -32,7 +32,10 @@ authoritative references completely:
    payloads, no machine-specific runtime state, and synchronized plugin metadata.
 7. Validate syntax and references, then test routing with direct, indirect,
    incomplete, negative, and edge-case prompts. Confirm the focused skill does
-   not steal unrelated tasks.
+   not steal unrelated tasks. Compare observable before/after behavior against
+   the same prompt set, including authorization and stopping boundaries; syntax
+   checks or matching instruction wording alone do not establish correct
+   behavior. Report simulated routing separately from fresh-session execution.
 
 ## Completion
 

@@ -29,19 +29,35 @@ For implementation coordinated from the Myalice hub, apply
    factories, dependencies, or configuration.
 4. Keep domain contracts explicit. Extend an API only when semantics overlap;
    otherwise retain separate domain behavior and extract only a genuinely
-   shared low-level primitive.
+   shared low-level primitive. Include invariants, errors, ordering, configuration,
+   and performance expectations in the contract, not only parameter types.
+   Before adding an abstraction, ask what concrete complexity would return if it
+   were removed; retain it only when that benefit outweighs its interface cost.
 5. When the user requests test-driven development, or a focused regression test
    is the clearest proof of a bug, establish the failing check before the fix.
    Otherwise add the meaningful tests required by the authoritative rules in the
-   same change. Never reduce required coverage to a token single check.
+   same change. For test-first work, complete one behavior slice at a time:
+   observe a failure for the intended reason, implement it, then refactor with
+   tests green. Distinguish existing failures from regressions. Never reduce
+   required coverage to a token single check or derive expected values from the
+   same production logic being tested.
 6. Verify review suggestions against current code before applying them. Run the
    original scenario, focused tests, and proportionate repository checks; do not
-   claim completion from inspection alone.
+   claim completion from inspection alone. Tie results to the final diff and
+   environment; rerun checks affected by later edits and retain still-valid
+   results for unchanged paths. Independently inspect delegated changes and
+   verify their evidence before accepting completion.
+7. Prefer events or bounded condition polling over arbitrary sleeps when waiting
+   for asynchronous state; use a deadline and a useful timeout diagnostic.
+   Preserve real timing requirements. Remove temporary diagnostic code before
+   handoff. If attempted fixes repeatedly fail, revisit the hypothesis and
+   ownership/design assumptions instead of stacking patches.
 
 ## Completion
 
 Explain the end-to-end data flow, root cause when applicable, what changed and
-stayed unchanged, tests and checks actually run, database round-trip and index
+stayed unchanged, commands and results for checks actually run (including
+failures, skipped checks, and verification limits), database round-trip and index
 impact, compatibility limits, and any structure, architecture, behavior,
 project-logic, or business-logic effect. Do not commit, push, or modify external
 systems without exact current-message authorization.

@@ -21,14 +21,25 @@ authoritative references completely:
 3. Reproduce locally or in a safe focused harness when possible. If not, use the
    narrowest authorized runtime evidence: correlated logs, traces, read-only
    configuration, bounded database reads, deployed versions, and source history.
-4. Form one falsifiable hypothesis at a time and run the smallest check that
-   distinguishes it from the alternatives. Prefer primary evidence over names,
-   comments, or a single downstream error.
+   Minimize the reproduction and control time, randomness, state, and concurrency
+   where relevant. Compare a working path with the failing path, including
+   deployment, inputs, configuration, and boundary payload differences.
+4. When the cause is ambiguous, rank plausible hypotheses by evidence and choose
+   the smallest falsifiable check that separates them. Change one relevant
+   variable at a time; record what each result rules in or out. Prefer primary
+   evidence over names, comments, or a single downstream error.
 5. Continue from symptom to root cause. Check sibling callers and modes so the
-   apparent fix point does not leave the same defect elsewhere.
+   apparent fix point does not leave the same defect elsewhere. Repeated failed
+   attempts require reassessing the hypothesis, assumptions, and architecture;
+   they do not by themselves prove the architecture is wrong.
 6. Stop at diagnosis unless implementation was explicitly requested. Do not
    mutate production, staging, repositories, tickets, or messages while
    gathering evidence.
+
+Use events or bounded condition polling for asynchronous observations instead
+of arbitrary sleeps, unless elapsed time is itself the behavior under test.
+Remove temporary instrumentation from an authorized harness after diagnosis;
+do not add instrumentation to live systems without separate authorization.
 
 ## Completion
 

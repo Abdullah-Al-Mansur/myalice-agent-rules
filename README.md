@@ -61,6 +61,34 @@ control.
 The focused workflows are self-contained within this plugin and do not require
 Ponytail, Superpowers, or Matt Pocock's skill collection to be installed.
 
+## Default workflows and optional capabilities
+
+Use the foundation plus the applicable Myalice workflow by default. The package
+incorporates final-state verification, hypothesis-driven diagnosis, focused
+test-first slices when appropriate, bounded asynchronous waiting, explicit
+interface contracts, and behavior-based instruction validation. These practices
+do not weaken the owner's test, structure, database, or authorization rules.
+
+Disable overlapping standalone engineering workflows while validating this
+package; retain their files for rollback. Keep specialist methods (research,
+prototyping, TDD, design exploration, teaching, and setup helpers) separate and
+explicit-only through `agents/openai.yaml`:
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+Keep service and artifact plugins available for tasks that need them. Do not
+bundle their tools or instructions into the default engineering skills, and do
+not treat their availability as authorization for external reads or writes.
+
+Local disabling uses Codex's `[[skills.config]]` entries; it does not delete
+source files. Changes to local configuration are not cloud publication and do
+not remove instructions already loaded in a running chat. Validate in new chats
+before removing fallback copies. See `tests/routing-cases.md` for acceptance
+cases and evidence expectations.
+
 ## Private installation and workspace publication
 
 The repository includes the `myalice-private` marketplace catalog. Add it to a

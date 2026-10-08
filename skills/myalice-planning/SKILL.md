@@ -24,7 +24,10 @@ authoritative references completely:
    when a current concrete need justifies them.
 4. Define the proposed data flow and module seams. Keep public interfaces small,
    responsibilities cohesive, domain behavior explicit, and shared primitives
-   lower-level than the consumers that use them.
+   lower-level than the consumers that use them. Include invariants, errors,
+   ordering, configuration, and performance expectations in each affected
+   contract. Test an abstraction by asking what concrete complexity returns if
+   it is removed; do not add a layer that merely forwards the same interface.
 5. Break work into dependency-ordered steps. Parallelize only truly independent
    repositories or tasks; keep producer-consumer contract changes sequenced.
 6. Include tests, compatibility, database round-trip and index analysis,
