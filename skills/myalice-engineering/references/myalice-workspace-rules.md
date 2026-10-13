@@ -2,6 +2,11 @@
 
 These Myalice-specific instructions supplement the global Codex instructions when this file is loaded. They apply to agents and sub-agents working from this hub.
 
+## Capability routing
+
+- Before using browser or native-app computer use, generic web browsing, or a terminal/API workaround for an external service, first inspect the task's currently available installed plugins, apps, connectors, and dedicated tools. Use a suitable purpose-built capability when it can complete the task; fall back to another method only when no suitable capability is available or the preferred capability cannot perform the required operation.
+- Keep capability discovery task-scoped and lightweight. Do not scan external-service content merely to discover a tool, do not install, enable, or connect a plugin without explicit authorization, and do not treat an available capability as permission to read, write, or broaden the task.
+
 ## Available debugging resources
 
 Use these resources when relevant to the user's task, subject to the global connector and background scan policy. If a resource is not needed for the current task, do not access it. PostgreSQL, MongoDB, and LLM admin panels are read-only resources in both staging and production. Keep other production access read-only unless the user explicitly requests a write.
@@ -59,7 +64,7 @@ Use these resources when relevant to the user's task, subject to the global conn
 
 ## Multi-repository worktree orchestration
 
-- For implementation work coordinated from the Myalice hub that may affect one or more nested Git repositories, use the packaged `$multi-repo-worktrees` skill before editing. Let it detect the owning repositories, create one isolated worktree per affected repository, record the mapping, coordinate independent repository work, and perform gated cleanup.
+- For implementation work started from a Myalice hub that may affect one or more nested Git repositories, use the installed `myalice-engineering:multi-repo-worktrees` skill before editing. Locate it from the active plugin catalog and run its bundled manager with `--workspace <hub-path>` so existing mappings remain authoritative. Do not load a disabled workspace copy at `.agents/skills/multi-repo-worktrees/`. Let the packaged manager detect the owning repositories, create one isolated worktree per affected repository, record the mapping, coordinate independent repository work, and perform gated cleanup.
 - The user delegates worktree creation, naming, mapping, coordination, and safe cleanup. This delegation permits repository-scoped subagents to work concurrently in separate managed paths when their changes are independent. It does not authorize commits, pushes, pull requests, external writes, or discarding work; the global current-message authorization rules still control those actions.
 - Treat the `Myalice` directory as the coordination hub, not as a repository. Keep source repositories unchanged in place and put temporary worktrees only under the hub's `.worktrees` directory through the manager supplied by the skill.
 
