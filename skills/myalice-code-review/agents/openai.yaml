@@ -1,3 +1,5 @@
 interface:
   display_name: "Myalice Code Review"
-  short_description: "Review Myalice changes against mandatory rules"
+  short_description: "Review any repository with the full rule-by-rule workflow"
+policy:
+  allow_implicit_invocation: true

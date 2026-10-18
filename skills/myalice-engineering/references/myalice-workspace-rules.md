@@ -2,6 +2,8 @@
 
 These Myalice-specific instructions supplement the global Codex instructions when this file is loaded. They apply to agents and sub-agents working from this hub.
 
+For Myalice work in any local or cloud checkout, apply these workspace rules together with the universal review contract. This local file is authoritative; the packaged `skills/myalice-engineering/references/myalice-workspace-rules.md` is its exact distribution mirror. When the named Mac paths are absent, use the verified portable source mappings in `review-execution.md`; do not skip applicable rules or assume local tools and database access exist in the other environment.
+
 ## Capability routing
 
 - Before using browser or native-app computer use, generic web browsing, or a terminal/API workaround for an external service, first inspect the task's currently available installed plugins, apps, connectors, and dedicated tools. Use a suitable purpose-built capability when it can complete the task; fall back to another method only when no suitable capability is available or the preferred capability cannot perform the required operation.

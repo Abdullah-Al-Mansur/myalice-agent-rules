@@ -1,26 +1,37 @@
 ---
 name: myalice-engineering
-description: Load Abdullah Al Mansur's mandatory Myalice-wide engineering, authorization, communication, repository, test, database, and external-workflow rules. Use as the foundation for work on llm-api, server-dashboard, alice-v3, developer-api, sso-auth, k8s-prod, or related Myalice systems; pair it with the focused Myalice review, implementation, diagnosis, planning, or agent-authoring skill when one matches the task.
+description: Load Abdullah Al Mansur's mandatory engineering rules for every code review in any repository or local/cloud chat, and for Myalice implementation, diagnosis, planning, or agent authoring. Pair with myalice-code-review for any PR, branch, commit, diff, re-review, or merge-readiness request; apply Myalice-specific rules only to Myalice work.
 ---
 
 # Myalice engineering foundation
 
-Treat the packaged references as the owner's mandatory instructions. System,
-developer, safety, and permission requirements remain higher priority. When an
-optional skill conflicts with these rules, these rules win.
+The owner's local rule files are authoritative; the repository and packaged
+references distribute exact mirrors. System, developer, safety, permission, and
+explicit task instructions remain higher priority. Optional skills cannot
+weaken these rules. Do not overwrite unpublished local rules from a package.
 
 ## Load the applicable rules
 
-1. Read `references/global-engineering-rules.md` completely for every task.
-2. Read `references/myalice-workspace-rules.md` completely for Myalice work.
-3. For every code review, also read `references/compatibility-review.md`
-   completely before concluding.
-4. For Slack-triggered PR-review automation, also read
-   `references/slack-pr-review-automation.md` completely.
+1. For every code review in any repository or chat, read
+   `references/review-execution.md` first. On the owner's machine, use the
+   authoritative `references/review-execution.md` in their Codex home when
+   present. Follow its source mappings, recursive source manifest, canonical
+   `main` freshness checks, and local-authority precedence before reviewing.
+2. Read `references/global-engineering-rules.md` completely for every task,
+   using the authoritative local equivalent when available. An injected
+   excerpt does not replace a complete read.
+3. Read `references/myalice-workspace-rules.md` completely for Myalice work.
+   On cloud/other machines use the packaged equivalent through the execution
+   contract's mappings; the absence of a Mac path is not a reason to skip it.
+4. For every review, read `references/compatibility-review.md` completely.
+5. For explicitly authorized Slack review tasks, read
+   `references/slack-pr-review-automation.md`, preferring the authoritative
+   local equivalent through the same mappings. Do not load it for unrelated work.
 
 Use the focused workflow entrypoint that matches the task:
 
-- `myalice-code-review` for PRs, branches, commits, diffs, and merge readiness;
+- `myalice-code-review` for PRs, branches, commits, diffs, re-reviews, and merge
+  readiness in any repository, including short requests and non-Myalice work;
 - `myalice-implementation` for code or configuration changes;
 - `myalice-diagnosis` for bugs, incidents, regressions, and performance issues;
 - `myalice-planning` for implementation or architecture plans;
@@ -39,13 +50,14 @@ not permission to scan a service or write externally. Apply the packaged
 connector and authorization rules, and do not disable a tool provider merely
 because its name overlaps a workflow skill.
 
-Do not continue from remembered or partially loaded rules. If a required
-reference cannot be read, stop and report the missing reference.
+Do not continue the dependent review from remembered or partially loaded rules.
+If a required reference has no readable verified equivalent, report the exact
+missing source and block the dependent check and complete-review claim.
 
 ## Foundation behavior
 
-- Treat the packaged references as the single source of truth. Focused skills
-  add workflow, not weaker or duplicate policy.
+- Keep one authoring source per rule and exact distribution mirrors. Focused
+  skills route to the execution contract instead of duplicating its methodology.
 - Prefer a repository's current structure and existing code over a remembered
   pattern or an external skill's default workflow.
 - Verify outcomes against the final artifacts, not intended edits or an agent's
@@ -58,4 +70,6 @@ reference cannot be read, stop and report the missing reference.
 ## Completion
 
 State which packaged rules were applicable, which were not applicable, and why.
-Meet the completion contract of the focused workflow used for the task.
+For reviews, meet `references/review-execution.md`; for other tasks, meet the
+focused workflow's completion contract. Local edits and a prepared package do
+not establish cloud publication, installation, or fresh-session execution.

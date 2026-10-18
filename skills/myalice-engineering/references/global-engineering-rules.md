@@ -1,10 +1,14 @@
 # Global Engineering Instructions
 
-## Compatibility check for every code review
+## Universal code-review workflow
 
-For every code review, including a PR, branch, commit, uncommitted change, follow-up review, or merge-readiness assessment in any project or chat, read and apply `skills/myalice-engineering/references/compatibility-review.md` from the active Myalice Engineering plugin before concluding. Locate the active package from the available skill catalog rather than pinning a cache version. This is required even when the code-review skill is not invoked. If the packaged reference is unavailable, report the missing rule source instead of silently skipping it. Report the required behavior/contract evidence table, or a concrete not-applicable reason for changes with no runtime or contract impact. Keep these checks within existing permissions and retain separate Standards and Spec findings.
+For every code review in any repository or chat, local or cloud, apply the complete foundation, code-review, and compatibility workflow from the active Myalice Engineering plugin. This includes PRs, branches, commits, uncommitted changes, re-reviews, and merge-readiness assessments, even when the request is short or does not name a skill. Myalice-specific rules remain conditional on Myalice work.
 
-These global instructions apply to Codex work across projects and to sub-agents that inherit them.
+Read this global rule source completely, not only an injected excerpt. Read the authoritative local `references/review-execution.md` beside this file when available; otherwise read `skills/myalice-engineering/references/review-execution.md` from the active plugin or verified canonical source. It defines source loading, portable mappings, canonical-main freshness, rule-by-rule evidence, independent Standards and Spec reviewers, and completion gates. Locate the active package from the skill catalog, without pinning a cache version. Load the required sources recursively; missing mandatory sources block a complete-review claim.
+
+The owner's local global/workspace AGENTS files and local review references are the authoring authority. The repository and plugin distribute exact mirrors. Verify current canonical `main` of `Abdullah-Al-Mansur/myalice-agent-rules` for reviews without replacing unpublished local authority with older distributed text. Record local differences and all source revisions under the execution contract. These instructions apply across projects and to inheriting subagents, subject to higher-priority instructions and permissions.
+
+Read and apply `skills/myalice-engineering/references/compatibility-review.md` before concluding every code review. Report its behavior/contract evidence table, or a concrete not-applicable reason for changes with no runtime or contract impact. Keep Standards and Spec findings separate. No review, approval, or successful-delivery claim may exceed the recorded evidence.
 
 ## Myalice workspace instruction discovery
 
@@ -52,7 +56,7 @@ Apply these preferences across all projects and chats, including messages drafte
 - For each actionable finding, identify the concrete affected scenario or call path, the supporting code or test evidence, and the impact. Distinguish a problem introduced by the reviewed change from a pre-existing issue.
 - Review newly added comments and docstrings for necessity. Request removal when the code is already self-explanatory, shorten them when the same value can be conveyed more concisely, and keep them only when they explain non-obvious intent, constraints, business rules, or tradeoffs.
 - Scan existing PR reviews, inline comments, conversations, and author replies before commenting. Never duplicate a concern that has already been raised.
-- When adding a follow-up reply to an existing PR review thread, preserve the review history by replying in that thread, then mark the older thread resolved. If the same concern still exists on the current head, post a new actionable inline comment on the current diff and leave that new thread unresolved until it is addressed and verified.
+- Follow the task's explicit initial-review or re-review authorization. For authorized re-reviews, verify previous findings against current code and reply in their original discussions. Reopen improperly resolved findings only when that state change is authorized and supported. Do not automatically resolve others' discussions or create duplicate comments for the same concern. Apply the cycle and delivery requirements in `review-execution.md`.
 - Check correctness, bugs, regressions, edge cases, failure behavior, and compatibility with existing logic.
 - Check readability, including naming, organization, responsibilities, comments, and unnecessary complexity.
 - Audit every changed production and test filename. Open each file and compare its path and name with its actual exports, responsibilities, consumers, owning module, architectural layer, and any supplied structure specification. Flag generic or misleading umbrella names, re-export-only facades, files that mix unrelated owners, and names that no longer describe their contents; recommend the smallest clear rename, split, merge, or removal.
@@ -90,7 +94,7 @@ Apply these preferences across all projects and chats, including messages drafte
 - Review independently along two axes:
   - **Standards:** repository instructions, documented conventions, architecture, project structure, maintainability, correctness, security, performance, and tests.
   - **Spec:** missing, partial, incorrect, contradictory, or unrequested behavior compared with the stated requirement.
-- Run the Standards and Spec reviews independently, in parallel when supported, so findings from one axis do not suppress or bias the other. Do not merge or rerank the two axes in the final report.
+- Run actual independent Standards and Spec reviewers in separate subagent/reviewer contexts, in parallel when supported, following `review-execution.md`. Record their identities, coverage, and evidence. Two headings or two passes in one context do not establish independence. Do not merge or rerank the two axes in the final report.
 - Trace every stated requirement and acceptance criterion to its implementation and tests. Explicitly flag scope creep: behavior, dependencies, abstractions, files, configuration, or refactors that the requirement did not need.
 - Inspect applicable repository standards such as `AGENTS.md`, `CONTRIBUTING.md`, coding standards, architecture documents, domain documentation, and established conventions. In the user report, cite the controlling rule or source for standards findings when one exists.
 - Use code smells only as judgement-based heuristics: Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, and Refused Bequest. Repository standards override these heuristics. Report a smell only when it creates a concrete correctness, readability, ownership, or maintenance cost.
