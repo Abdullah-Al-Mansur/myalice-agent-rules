@@ -4,12 +4,12 @@ Private source repository for the `myalice-engineering` skills-only plugin.
 
 The plugin packages the owner's mandatory engineering rules for:
 
-- code and pull-request review;
+- code and pull-request review in any repository and local or cloud chat;
 - implementation and merge-readiness work;
 - diagnosis, implementation planning, and agent-instruction authoring;
 - compatibility and behavior-contract analysis;
 - Myalice repository structure, tests, migrations, and database operations;
-- Slack-triggered one-time pull-request review automation.
+- explicitly authorized initial and repeat Slack PR-review cycles.
 
 ## Source layout
 
@@ -39,7 +39,9 @@ The root manifest is the portable Agent Plugins 1.0 manifest. The
 `.codex-plugin` manifest is a synchronized compatibility overlay for Codex
 clients that require it.
 
-`myalice-engineering` is the shared policy foundation. The focused skills add
+`myalice-engineering` is the shared policy foundation. Review routing covers any
+repository; Myalice-specific implementation and domain rules remain conditional.
+The focused skills add
 task-specific workflows without copying the authoritative rules. They preserve
 the useful minimal-design, evidence-first, root-cause, planning, and
 progressive-disclosure practices that were previously spread across external
@@ -50,8 +52,8 @@ control.
 
 | Task | Skill |
 | --- | --- |
-| Shared Myalice policy and authorization | `myalice-engineering` |
-| PR, branch, commit, diff, or merge-readiness review | `myalice-code-review` |
+| Shared review policy and Myalice engineering rules | `myalice-engineering` |
+| Any PR, branch, commit, diff, re-review, or merge-readiness review | `myalice-code-review` |
 | Code, test, configuration, or migration change | `myalice-implementation` |
 | Bug, incident, regression, or performance diagnosis | `myalice-diagnosis` |
 | Design, architecture, migration, or implementation plan | `myalice-planning` |
@@ -61,9 +63,33 @@ control.
 The focused workflows are self-contained within this plugin and do not require
 Ponytail, Superpowers, or Matt Pocock's skill collection to be installed.
 
+## Local authority and portable review execution
+
+The owner's local global/workspace AGENTS files and local review references are
+authoritative. Change them first, then copy their complete contents exactly into
+the package. The source map in
+[`review-execution.md`](skills/myalice-engineering/references/review-execution.md)
+identifies all mirrors and portable equivalents. Do not edit an installed cache
+as an authoring source or overwrite an unpublished local rule with remote `main`.
+
+Every short review request loads the same execution contract, including current
+canonical-main verification, a source manifest, a record for each rule, artifact
+coverage, independent Standards and Spec reviewers, compatibility evidence, and
+separate coverage/readiness/delivery gates. Freshness checks preserve controlling
+local differences. Existing engineering requirements remain in their references;
+the execution record proves their application instead of replacing them.
+
+Local global instructions bootstrap this workflow across projects. The bootstrap
+requires complete source reads because injected AGENTS content may be truncated.
+On cloud or another machine, packaged references replace the named Mac paths.
+The review skill remains implicitly invocable without product restrictions; the
+host must still have the plugin available and load it. An unavailable mandatory
+source or reviewer capability cannot silently become a successful review.
+
 ## Default workflows and optional capabilities
 
-Use the foundation plus the applicable Myalice workflow by default. The package
+Use the foundation plus the review workflow for any code review, and the
+applicable Myalice workflow for other Myalice engineering tasks. The package
 incorporates final-state verification, hypothesis-driven diagnosis, focused
 test-first slices when appropriate, bounded asynchronous waiting, explicit
 interface contracts, and behavior-based instruction validation. These practices
@@ -84,7 +110,8 @@ bundle their tools or instructions into the default engineering skills, and do
 not treat their availability as authorization for external reads or writes.
 
 Local disabling uses Codex's `[[skills.config]]` entries; it does not delete
-source files. Changes to local configuration are not cloud publication and do
+source files. Keep the universal review skill implicitly invocable. Changes to
+local configuration are not cloud publication and do
 not remove instructions already loaded in a running chat. Validate in new chats
 before removing fallback copies. See `tests/routing-cases.md` for acceptance
 cases and evidence expectations.
@@ -103,14 +130,32 @@ codex plugin marketplace add \
 Restart the ChatGPT desktop app, open Plugins, select **Myalice Private**, and
 install **Myalice Engineering**. Test it in a new chat before publishing it.
 
-To make the packaged skills available in ChatGPT Work and Codex cloud, a
-workspace admin opens ChatGPT Plugins, selects **Personal**, opens the plugin's
-three-dot menu, selects **Publish**, and grants access to the intended workspace
-roles. Workspace publication is private and does not grant access to this or any
-other GitHub repository. Authorize private source repositories separately.
+For Git-managed cloud distribution, a workspace admin imports this private
+repository through **Admin > Plugins > Add > Import marketplace**, selects
+`main`, and configures access/installation for the intended roles. After an
+authorized repository release, request **Sync now** and verify the import result.
+Local configuration does not change workspace installation policy. See
+[official workspace plugin management](https://learn.chatgpt.com/docs/enterprise/plugin-management).
 
-For an update, bump the plugin version, push the private repository, refresh the
-marketplace installation, test it, and publish the updated workspace package.
+For an update, validate the local sources and exact mirrors, bump both manifests,
+and run the routing and execution cases. Commit, push, PR changes, plugin
+installation, and workspace publication still need their applicable explicit
+authorization. Then refresh the appropriate installations and verify the loaded
+revision in fresh local and cloud sessions. A local file edit cannot establish
+that an existing or unconfigured cloud chat uses the update. See
+[instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+and [plugin configuration](https://developers.openai.com/plugins/build/plugins).
+
+Use a short report-only launch request such as:
+
+> Review [PR URL] using the complete review workflow and latest canonical main
+> of Abdullah-Al-Mansur/myalice-agent-rules, preserving authoritative local
+> overrides. Complete the rule-by-rule checks autonomously and report here only.
+
+For an explicitly configured automation, keep eligibility, duplicate-task
+prevention, exact Slack IDs, explicit author mapping, related PRs, cycle history,
+completion wording/disclosure, and write permissions in its task prompt. Refer
+to the shared workflow for methodology; do not copy a second checklist into it.
 
 ## Privacy
 

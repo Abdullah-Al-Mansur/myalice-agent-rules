@@ -2,9 +2,11 @@
   "author": {
     "name": "Abdullah Al Mansur"
   },
-  "description": "Portable Myalice engineering rules and focused workflows for review, implementation, diagnosis, planning, agent authoring, and PR automation.",
+  "description": "Universal rule-by-rule code review and focused Myalice engineering workflows for local and cloud chats.",
   "interface": {
-    "capabilities": ["Interactive"],
+    "capabilities": [
+      "Interactive"
+    ],
     "category": "Developer Tools",
     "defaultPrompt": [
       "Review or implement this change using all Myalice engineering rules.",
@@ -13,10 +15,10 @@
     ],
     "developerName": "Abdullah Al Mansur",
     "displayName": "Myalice Engineering",
-    "longDescription": "Apply the owner's mandatory engineering rules through focused workflows for code review, implementation, diagnosis, planning, agent authoring, compatibility analysis, repository structure, database safety, and Slack-triggered PR review.",
+    "longDescription": "Apply the owner's authoritative rules to any code review across local and cloud chats, with evidence for each rule, independent Standards and Spec reviewers, compatibility, and verified completion. Includes focused Myalice implementation, diagnosis, planning, and agent-authoring workflows.",
     "shortDescription": "Strict Myalice engineering"
   },
   "name": "myalice-engineering",
   "skills": "./skills/",
-  "version": "0.3.2"
+  "version": "0.4.0"
 }
