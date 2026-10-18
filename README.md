@@ -45,7 +45,7 @@ The focused skills add
 task-specific workflows without copying the authoritative rules. They preserve
 the useful minimal-design, evidence-first, root-cause, planning, and
 progressive-disclosure practices that were previously spread across external
-skills, while keeping Myalice rules and current-message authorization in
+skills, while keeping Myalice rules and explicit task-scoped authorization in
 control.
 
 ## Skill routing

@@ -40,7 +40,7 @@ The manager creates `codex/<task>-<repo>` unless `--branch` supplies a different
 - Give each affected repository one clear owner and one worktree. Use repository-scoped subagents concurrently when their changes are independent, passing the exact worktree path, base, scope, and relevant repository instructions.
 - Keep cross-repository contracts explicit: identify the producer, consumers, compatibility order, and verification that spans repositories. Sequence work when one repository's contract must be known before another can implement safely.
 - Do not let two agents edit the same worktree. Do not modify the source checkout while its task worktree is active.
-- Preserve current-message authorization boundaries. Creating a worktree and local branch is authorized by this workflow; committing, pushing, opening or changing pull requests, external writes, and discarding work still require explicit authorization in the user's current message.
+- Apply "Explicit authorization for external and repository writes" in `../myalice-engineering/references/global-engineering-rules.md`, using its authoritative local equivalent when available. Worktree and local branch creation remain within the user's delegated workspace workflow; commits, pushes, PR changes, external writes, and discarding work require their own explicit task authorization under that rule.
 - Run `status --task <slug>` before handoff, after interruption, and before cleanup so the recorded mapping and Git state remain the source of truth.
 
 ## Finish and clean up

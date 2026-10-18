@@ -14,7 +14,8 @@ Read `../myalice-engineering/SKILL.md` and follow
 `../myalice-engineering/references/review-execution.md` completely, preferring
 the authoritative local equivalent where mapped. The execution contract owns
 source freshness, rule and artifact coverage, independent Standards and Spec
-reviewers, re-review cycles, authorization, delivery, and completion. Load its
+reviewers, re-review cycles, authorization evidence, delivery, and completion;
+the global rules define authorization itself. Load the contract's
 required sources recursively, including compatibility; load workspace rules
 only when applicable. Do not substitute this short entrypoint for those rules.
 

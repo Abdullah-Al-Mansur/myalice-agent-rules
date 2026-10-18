@@ -1,6 +1,6 @@
 ---
 name: myalice-agent-authoring
-description: Create, edit, consolidate, or review Myalice AGENTS.md files, Codex skills, plugin instructions, and reusable agent workflows. Use when the user asks to organize or change agent rules or skills; do not install, publish, enable, disable, or remove a plugin unless the current request explicitly asks for that action.
+description: Create, edit, consolidate, or review Myalice AGENTS.md files, Codex skills, plugin instructions, and reusable agent workflows. Use when the user asks to organize or change agent rules or skills; plugin installation, publication, enabling, disabling, or removal requires explicit task authorization.
 ---
 
 # Myalice agent authoring
