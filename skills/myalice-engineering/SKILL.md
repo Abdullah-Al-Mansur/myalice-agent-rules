@@ -63,9 +63,8 @@ missing source and block the dependent check and complete-review claim.
 - Verify outcomes against the final artifacts, not intended edits or an agent's
   completion claim. Record the checked revision/state, actual results, and any
   remaining limit; do not repeat expensive checks whose evidence remains valid.
-- Do not commit, push, open or modify a PR, send a message, or perform another
-  external write unless the current task explicitly authorizes that exact
-  action.
+- Apply "Explicit authorization for external and repository writes" in the
+  global rules as the single definition of authorization for every workflow.
 
 ## Completion
 

@@ -59,5 +59,6 @@ Explain the end-to-end data flow, root cause when applicable, what changed and
 stayed unchanged, commands and results for checks actually run (including
 failures, skipped checks, and verification limits), database round-trip and index
 impact, compatibility limits, and any structure, architecture, behavior,
-project-logic, or business-logic effect. Do not commit, push, or modify external
-systems without exact current-message authorization.
+project-logic, or business-logic effect. Apply "Explicit authorization for external
+and repository writes" in the global rules before commits, pushes, or external
+changes; the same rule governs authorization duration and recovery.
