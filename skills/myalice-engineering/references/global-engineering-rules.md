@@ -2,13 +2,13 @@
 
 ## Compatibility check for every code review
 
-For every code review, including a PR, branch, commit, uncommitted change, follow-up review, or merge-readiness assessment in any project or chat, read and apply `compatibility-review.md` from this reference directory before concluding. Resolve the reference through the active Myalice Engineering package instead of pinning a plugin cache version. This is required even when the code-review skill is not invoked. If the packaged reference is unavailable, report the missing rule source instead of silently skipping it. Report the required behavior/contract evidence table, or a concrete not-applicable reason for changes with no runtime or contract impact. Keep these checks within existing permissions and retain separate Standards and Spec findings.
+For every code review, including a PR, branch, commit, uncommitted change, follow-up review, or merge-readiness assessment in any project or chat, read and apply `skills/myalice-engineering/references/compatibility-review.md` from the active Myalice Engineering plugin before concluding. Locate the active package from the available skill catalog rather than pinning a cache version. This is required even when the code-review skill is not invoked. If the packaged reference is unavailable, report the missing rule source instead of silently skipping it. Report the required behavior/contract evidence table, or a concrete not-applicable reason for changes with no runtime or contract impact. Keep these checks within existing permissions and retain separate Standards and Spec findings.
 
 These global instructions apply to Codex work across projects and to sub-agents that inherit them.
 
 ## Myalice workspace instruction discovery
 
-For work in a Myalice workspace, read that workspace's hub `AGENTS.md` for workspace-specific rules, including when a nested Git repository is the task root and the host does not load the hub file automatically. Keep workspace-specific rules in that hub file; the global rules in this file still apply. When no configured hub file is available, use `myalice-workspace-rules.md` from this reference directory as the packaged default.
+For work under `/Users/alice/Myalice`, read `/Users/alice/Myalice/AGENTS.md` for workspace-specific rules, including when a nested Git repository is the task root and Codex does not load the hub file automatically. Keep those workspace rules in that file; the global rules in this file still apply.
 
 For Myalice engineering work, use the installed Myalice Engineering foundation and the matching review, implementation, diagnosis, planning, or agent-authoring workflow. Do not load disabled standalone workflow copies or persistent engineering modes as fallback defaults. Optional specialist method skills remain available when explicitly requested. Keep service and artifact plugins separate and task-scoped; their presence grants no additional connector or write authorization. These instructions do not override system, developer, safety, or permission requirements.
 
