@@ -13,6 +13,8 @@ authoritative references completely:
 
 ## Workflow
 
+Apply the global “Design evidence for planning, implementation, and review” section when comparing designs.
+
 1. Establish the problem, desired behavior, acceptance criteria, non-goals,
    compatibility constraints, and decisions that belong to the user.
 2. Inspect the current project structure, ownership, domain model, end-to-end

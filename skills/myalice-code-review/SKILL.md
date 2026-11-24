@@ -21,6 +21,8 @@ only when applicable. Do not substitute this short entrypoint for those rules.
 
 ## Workflow
 
+Apply the global “Design evidence for planning, implementation, and review” section independently against the base code and specification.
+
 1. Identify the specification and trusted controlling instructions. For a PR,
    pin the refreshed target and head SHAs, establish the correct merge base or
    stacked parent, and preserve local changes.

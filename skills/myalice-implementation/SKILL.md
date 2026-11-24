@@ -16,6 +16,8 @@ For implementation coordinated from the Myalice hub, apply
 
 ## Workflow
 
+Apply the global “Design evidence for planning, implementation, and review” section before editing and when an assumption changes.
+
 1. Establish the requirement, acceptance criteria, affected repositories, and
    current structure. Trace the full data flow and every relevant caller before
    selecting the change point.
