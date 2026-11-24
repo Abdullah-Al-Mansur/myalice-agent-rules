@@ -64,6 +64,10 @@ Never infer gender or residency from a name, nationality, location, or appearanc
 If the task requires an automation disclosure, put it last, after the authorized
 completion wording. Do not invent a disclosure or alter exact required text.
 
+When the trusted automation grant covers approval decisions in the completion reply, include each unresolved decision needing the user's judgment once in the original authorized thread. Name the PR, question, viable options, recommendation with its reason, and the action waiting on the answer. Link the existing GitHub discussion when available. Combine decisions with the authorized truthful completion wording in one reply; place any required disclosure last. Mark readiness as awaiting the decision where applicable. Keep routine actionable fixes inline on GitHub. With no decision use ordinary authorized wording. With report-only scope, exact wording that excludes decisions, or a failed mandatory review or delivery gate, keep the decisions in the task report and respect the existing delivery restrictions.
+
+Check the exact thread and cycle ledger before sending or retrying. For a repeated decision already raised, reference its existing discussion when needed without asking again. Aggregate by PR in a shared thread and verify the single reply, including its decision content.
+
 For several included PRs in one parent thread, send one completion only after all
 have complete mandatory reviews and verified required GitHub delivery. Send no
 completion after a mandatory review or posting failure. Clean reviews require

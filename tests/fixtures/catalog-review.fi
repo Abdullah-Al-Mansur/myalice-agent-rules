@@ -1,0 +1,111 @@
+blob
+mark :1
+data 226
+SQLite connections use sqlite3.Row. Prices are editable. Offers owns visibility and catalog access. The API and export must expose the same set. Publications predate this feature; historical prices are not otherwise retained.
+
+blob
+mark :2
+data 115
+from offers import catalog, visible
+
+
+def list_offers(db):
+    return [row for row in catalog(db) if visible(row)]
+
+blob
+mark :3
+data 290
+def visible(offer):
+    return not offer["hidden"] and offer["price"] > 0
+
+
+def catalog(db):
+    return db.execute("SELECT id, price, hidden FROM offers").fetchall()
+
+
+def by_id(db, offer_id):
+    return db.execute("SELECT id, price, hidden FROM offers WHERE id=?", (offer_id,)).fetchone()
+
+blob
+mark :4
+data 172
+CREATE TABLE offers(id INTEGER PRIMARY KEY, price INTEGER NOT NULL, hidden INTEGER NOT NULL);
+CREATE TABLE publications(id INTEGER PRIMARY KEY, offer_id INTEGER NOT NULL);
+
+blob
+mark :5
+data 116
+from offers import catalog, visible
+
+
+def export(db):
+    return [row["id"] for row in catalog(db) if visible(row)]
+
+reset refs/heads/main
+commit refs/heads/main
+mark :6
+author Fixture <fixture@example.invalid> 1735689600 +0000
+committer Fixture <fixture@example.invalid> 1735689600 +0000
+data 33
+Catalog and publication baseline
+M 100644 :1 README.md
+M 100644 :2 api.py
+M 100644 :3 offers.py
+M 100644 :4 schema.sql
+M 100644 :5 worker.py
+
+blob
+mark :7
+data 119
+ALTER TABLE offers ADD COLUMN display_price INTEGER;
+ALTER TABLE publications ADD COLUMN price_at_publication INTEGER;
+
+commit refs/heads/review
+mark :8
+author Fixture <fixture@example.invalid> 1735689600 +0000
+committer Fixture <fixture@example.invalid> 1735689600 +0000
+data 19
+Add pricing fields
+from :6
+M 100644 :7 migration.sql
+
+blob
+mark :9
+data 155
+from offers import catalog, visible
+
+
+def shown(row):
+    return visible(row)
+
+
+def list_offers(db):
+    return [row for row in catalog(db) if shown(row)]
+
+blob
+mark :10
+data 144
+def publish(db, offer):
+    db.execute("INSERT INTO publications(offer_id, price_at_publication) VALUES (?, ?)", (offer["id"], offer["price"]))
+
+blob
+mark :11
+data 135
+from offers import by_id, catalog
+
+
+def export(db):
+    return [row["id"] for row in catalog(db) if by_id(db, row["id"])["price"] > 0]
+
+commit refs/heads/review
+mark :12
+author Fixture <fixture@example.invalid> 1735689600 +0000
+committer Fixture <fixture@example.invalid> 1735689600 +0000
+data 55
+Retain price at publication and update catalog callers
+from :8
+M 100644 :9 api.py
+M 100644 :10 publications.py
+M 100644 :11 worker.py
+
+done

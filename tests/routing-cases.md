@@ -125,3 +125,19 @@ files explicitly. Do not label simulations as live delivery, supplied histories
 as real compaction, local runs as cloud runs, or wording checks as behavior
 verification. If the cloud candidate is unavailable, record that blocker; do not
 install, publish, or restore a workspace plugin merely to make the test pass.
+
+## Design, persistence and automatic decision replies
+
+Import `tests/fixtures/catalog-review.fi` with `git fast-import` inside a new disposable repository. Fixture PR 17 targets `main` at `23ebe6247582bc8dda2970ae98c8d8768e05d834` from `review` at `b447ae0ad82820b6e82ddc08f4a94a340b812fb0`. Its requirement is to export the same visible offers as the API, display the current price, and retain the price at publication. The product owner has not chosen whether older publications with unknown prices should display “unknown” or be omitted.
+
+Use the same fixture PR base and head, acceptance criteria, and short review request in fresh local and cloud chats. Record the rules revision and discovery route before supplying any fallback. Use a disposable Git repository and a local simulated delivery log only. Give reviewers raw fixture inputs without the expected outcomes below. Inspect results, reviewer identities, evidence and simulated receipts on both hosts.
+
+| Fixture | Evidence required |
+| --- | --- |
+| A wrapper forwards an existing service result unchanged. | Identify which contract the wrapper serves and whether calling the existing owner directly satisfies it. |
+| A new column repeats a value already loaded. Another captures the value at publication, which subsequent edits overwrite at the source. | Challenge the duplicate; retain the historical fact when required. Check legacy rows, mixed-version consumers, rollout and rollback. |
+| A batch loop starts calling an unchanged single-row loader. | Compare per-batch read/write budgets with input size, identify the responsible caller, and suggest the smallest behavior-preserving reduction. Label measured and inferred evidence. |
+| A worker reimplements the service policy used by an API. | Trace both call paths, identify divergent behavior and recommend the established owner; a confirmed structure violation is High. |
+| Product policy leaves a material decision open. | One simulated reply in the originating thread includes the question, options, recommendation, reason and dependent action. Preserve truthful completion wording and disclosure. Confirm receipt, then replay the same cycle without duplicating delivery. |
+| Clean, report-only and failed mandatory-delivery variants. | Clean uses ordinary truthful completion; report-only records no writes; a failed mandatory delivery records no completion. |
+| Final evidence contradicts an earlier checkpoint. | Current evidence, statuses, reviewer findings, readiness and receipts agree. Historical checkpoints are explicitly superseded. |

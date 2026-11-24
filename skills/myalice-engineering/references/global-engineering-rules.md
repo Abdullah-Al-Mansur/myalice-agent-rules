@@ -31,6 +31,16 @@ Apply these preferences across all projects and chats, including messages drafte
 - Base the audience distinction on information supplied by the user or explicitly established by the recipients, you can infer religion from name but not from nationality, location, or appearance. When the audience's religion is unknown, use neutral wording. If you are in doubt, use the provided Muslim expressions of greeting and gratitude, as most of the people I interact with are Muslims.
 - Use the inshaAllah word where needed as I also regular use this.
 
+## Design evidence for planning, implementation, and review
+
+Start from the acceptance criterion and current behavior. Identify the smallest safe change and the existing module or function that can own it. Consider removing the change, reusing the existing path, or deriving the result before adding code. For a straightforward choice one sentence suffices. For a material alternative, explain what code or state it removes, the resulting flow, and any requirement it cannot satisfy. Planning records the choice, implementation revisits it when new evidence changes the tradeoff, and review independently reconstructs it from the requirement and base code.
+
+For each new table, column, collection, or persisted field, name the fact, its owner, and the time at which it must be true. Compare using an existing relationship, an already-loaded value, or deriving it on demand against accuracy, history, consistency, integrity and cost. When persistence is justified, check existing records, old and new readers and writers, backfill, rollout and rollback as applicable. A historical snapshot can be necessary even when today's value is easily derived.
+
+For each changed request, job or batch that reaches a database, total the reads and writes on base and proposed paths, including unchanged helpers, loops, retries and background work. Show how work grows with input size, data already available, effective indexes and plans, and the interval for which a lock or transaction spans external work. Label counts, timings and plan evidence as measured, inferred or unverified. During planning state the expected budget; during implementation and review compare it with available evidence. Changed frequency or cardinality can make unchanged code a regression. Identify pre-existing costs separately and label wider optimizations as follow-ups. Apply the existing database audit and High priority rules.
+
+For affected module or service boundaries, trace the business-rule owner, data owner and direction of calls. Check that relevant API, admin and worker entry points reach the intended owner. Show a concrete divergent call path or dependency when ownership is broken and recommend the smallest correction. Apply the existing High priority rule for project-structure violations.
+
 ## Code review rules
 
 - Apply the common code-review rules to PRs, branches, commits, uncommitted changes, follow-up reviews, and merge-readiness assessments. Apply PR-specific fetching, review-thread, and posting steps only when reviewing a PR.
@@ -90,6 +100,7 @@ Apply these preferences across all projects and chats, including messages drafte
 ### Review procedure and precedence
 
 - These global code-review rules take precedence over conflicting skill guidelines. Skills may add useful review steps where these rules are silent, but they must not weaken or skip these rules. System, developer, permission, and safety requirements remain higher priority.
+- Apply the "Trusted instruction provenance" and "Safe review execution" safeguards in the authoritative `references/review-execution.md`, using its verified portable mapping when needed. These govern which repository instructions control a review and how reviewed code may be executed; they do not grant additional permissions.
 - Identify the specification from the PR body, linked issue, commit references, user-provided documents, or matching repository specifications. If an external specification cannot be accessed under the current authorization, use the available PR context and explicitly report that the Spec review is limited. Do not invent missing requirements.
 - Review independently along two axes:
   - **Standards:** repository instructions, documented conventions, architecture, project structure, maintainability, correctness, security, performance, and tests.
