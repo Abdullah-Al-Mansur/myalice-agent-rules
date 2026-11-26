@@ -1,7 +1,9 @@
 # Myalice production PostgreSQL in pgAdmin 4
 
-Run the tunnel on the Mac that runs desktop pgAdmin. A cloud executor has its
-own loopback address. Use the approved read-only database role and enter the
+Follow the [database access preflight](../SKILL.md#before-a-live-inspection).
+Run the tunnel or proxy in a visible iTerm2 tab on the Mac that runs desktop
+pgAdmin. A cloud executor has its own loopback address. Use the approved
+read-only database role and enter the
 password in pgAdmin when prompted. Keep passwords out of chat, shell commands,
 environment files, and skill files. PostgreSQL authenticates the database login
 separately from the tunnel.
@@ -61,8 +63,8 @@ gcloud compute ssh sg-db-bastion \
   -- -NT -L 127.0.0.1:15432:10.228.3.3:5432 -o ExitOnForwardFailure=yes
 ```
 
-On first use, gcloud may create an SSH key and prompt for a new key passphrase.
-The SSH key passphrase is separate from the database password. In pgAdmin, use
+For a new or existing SSH key, follow the iTerm2 passphrase handoff in the
+preflight. Enter the separate database password in pgAdmin. Use
 database `llm` and the read-only login `llm_readonly`.
 
 Reference [Alvi's bastion setup](https://alice-labs.slack.com/archives/D08B983757S/p1795513427538449)
@@ -70,13 +72,14 @@ and the [gcloud SSH documentation](https://docs.cloud.google.com/sdk/gcloud/refe
 
 ## Connect and verify in pgAdmin
 
-Leave the tunnel running in Terminal. In the relevant saved profile, use the
+Leave the tunnel running in its iTerm2 tab. In the relevant saved profile, use the
 loopback host and port above under **Properties → Connection**. Keep pgAdmin's
-SSH tunneling option off because Terminal provides the tunnel. Use the approved
-SSL settings for the selected route. Desktop pgAdmin does not use application
+SSH tunneling option off because the external tunnel already supplies the route.
+Use the approved SSL settings for the selected route. Desktop pgAdmin does not use application
 `.env` settings. Modify an existing profile only when requested.
 
-If asked to verify access, open pgAdmin's Query Tool and run
+After verifying the route and profile, open pgAdmin's Query Tool and run
 `SELECT current_database(), current_user;`. Confirm both match the intended
-read-only profile. Use bounded read-only queries for inspection. When finished
-with a foreground tunnel, press **Ctrl+C** in its Terminal.
+read-only profile before running bounded inspection queries. If either differs,
+stop the inspection. When a task-owned tunnel is no longer needed and no other
+session depends on it, stop it with **Ctrl+C** in its iTerm2 tab.

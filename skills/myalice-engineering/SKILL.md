@@ -34,6 +34,10 @@ Use the focused workflow entrypoint that matches the task:
   readiness in any repository, including short requests and non-Myalice work;
 - `myalice-implementation` for code or configuration changes;
 - `myalice-diagnosis` for bugs, incidents, regressions, and performance issues;
+- [myalice-database-access](../myalice-database-access/SKILL.md) for every
+  Myalice diagnosis and before any live Myalice database inspection, including
+  one reached during review, planning, or implementation. Apply the local
+  source mapping in the workspace rules;
 - `myalice-planning` for implementation or architecture plans;
 - `myalice-agent-authoring` for `AGENTS.md`, skills, and agent instructions.
 
