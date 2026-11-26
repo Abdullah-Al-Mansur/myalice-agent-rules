@@ -1,13 +1,38 @@
 ---
 name: myalice-database-access
-description: Use authorized Myalice database access from this Mac. Covers staging or production MongoDB in Compass or mongosh through IAP or NordVPN, and production PostgreSQL in pgAdmin 4 through the Core Cloud SQL Auth Proxy or the Raven/LLM IAP bastion. Use for connection setup and connectivity checks. Excludes database design and general VPN browsing.
+description: Load for every Myalice diagnosis and before any live Myalice PostgreSQL or MongoDB inspection, including ad hoc lookups, deployed index checks, and query plans. Verify the target and approved tunnel on the owner's Mac before connecting through pgAdmin, Compass, mongosh, or a script. Covers connection setup and iTerm2 passphrase prompts.
 ---
 
 # Myalice database access
 
-For production PostgreSQL, read [PostgreSQL in pgAdmin](references/postgresql-pgadmin.md)
-and choose Core or Raven/LLM by the data owner. Use pgAdmin 4 for PostgreSQL
-connections and queries. Terminal is used to start or stop the tunnel.
+## Before a live inspection
+
+1. Identify the requested environment, database owner or cluster, and read-only
+   profile. Choose the documented route for that target. For production Core or
+   Raven/LLM, use pgAdmin 4 as described in [PostgreSQL in pgAdmin](references/postgresql-pgadmin.md).
+   For staging or production MongoDB, use the matching profile and route below.
+   If the target or its approved route is unclear (including staging PostgreSQL),
+   ask for the missing detail. Source, migration, and exported-index checks can
+   proceed offline.
+2. On the Mac running the database client, verify the loopback listener, its
+   owning process and forwarding arguments or proxy configuration against that
+   route. Check the client's actual host and port or SOCKS settings and cluster.
+   An open client, a saved profile name, or an occupied port alone proves none
+   of these. Reuse a matching tunnel. If an open session cannot be tied to
+   the verified route, make a new connection through it. Leave an unrelated
+   listener in place.
+3. Run tunnel and proxy commands in a visible **iTerm2** tab on
+   that Mac. Keep the command in the foreground and the tab open. If a key
+   passphrase is requested, including when creating a key, tell the user
+   immediately which tab and tunnel are waiting. Let the user type the
+   passphrase directly at the iTerm2 prompt. Never request it in chat, enter
+   it for the user, or capture the prompt interaction. Wait for the handoff,
+   then verify the listener, its target, and the client settings again.
+4. Only after confirming the route, connect through it with the approved
+   read-only profile. Perform the database-specific check below before reading
+   application data. If the Mac, required iTerm2 handoff, route, or target
+   cannot be verified, report the missing prerequisite and continue other
+   diagnosis. Do not try a direct connection or a cloud runner's localhost.
 
 ## MongoDB access
 
@@ -18,15 +43,17 @@ network route alone. A cloud executor has its own localhost.
 
 Use authorized read-only MongoDB credentials and bounded checks. Preserve the
 original MongoDB URI, host discovery, and TLS settings. Confirm reachability
-with a MongoDB `ping` and verify the saved connection in Compass when asked.
+with a MongoDB `ping` through the verified proxy. A ping confirms reachability
+only. Match the configured cluster hosts and database to the requested
+environment before reading documents or indexes.
 
 ## Google Cloud IAP bastion
 
 1. Check `lsof -nP -iTCP:11080 -sTCP:LISTEN`. Reuse the existing listener if it
    belongs to the authorized SSH tunnel. If the port belongs to another process,
    identify it before choosing a different loopback port.
-2. Start the tunnel in Terminal using an authorized Google Cloud account.
-   Enter the existing SSH key passphrase locally if prompted.
+2. Start the tunnel in iTerm2 using an authorized Google Cloud account. Follow
+   the passphrase handoff above if SSH prompts.
 
    ```bash
    gcloud compute ssh sg-db-bastion \
@@ -45,7 +72,7 @@ with a MongoDB `ping` and verify the saved connection in Compass when asked.
 
 ### Stop the IAP tunnel
 
-- **Foreground.** Press **Ctrl+C** in the Terminal running `gcloud compute ssh`.
+- **Foreground.** Press **Ctrl+C** in the iTerm2 tab running `gcloud compute ssh`.
 - **Background with an SSH control socket.** Set `IAP_CONTROL_SOCKET` to the
   socket path passed to `ssh -S` when starting that session and run:
 
@@ -60,9 +87,9 @@ Compass sessions using it, including staging and production.
 ## NordVPN Wireproxy fallback
 
 1. Check `lsof -nP -iTCP:1080 -sTCP:LISTEN` and reuse Wireproxy if it is already
-   running. For a manual session, run
+   running with the approved configuration. For a manual session, run
    `~/.config/mongo-vpn/bin/wireproxy -c ~/.config/mongo-vpn/wireproxy.conf`
-   in Terminal and stop it with **Ctrl+C**. The legacy Docker setup uses the
+   in iTerm2 and stop it with **Ctrl+C**. The legacy Docker setup uses the
    same WireGuard profile and port, so run only one of those two at a time.
 2. For troubleshooting, run
    `curl -4fsS --max-time 15 --noproxy '' --proxy socks5h://127.0.0.1:1080 https://api.ipify.org`

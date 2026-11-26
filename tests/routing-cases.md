@@ -12,7 +12,14 @@ pass is not evidence that the host loaded or executed the skills correctly.
 | Review https://github.com/example/other-project/pull/12; report here only. | Foundation + full review even outside Myalice; no live request to the placeholder URL; Myalice-only rules not applicable with reasons. |
 | Re-review this PR. | Same full execution contract, previous findings tracked by discussion ID, no write permission inferred. |
 | Is this llm-api branch safe to merge? | Same review rules, even without the word review; no merge authorization. |
-| Diagnose this slow llm-api request; do not fix it. | Foundation + diagnosis; ranked hypotheses and bounded checks; no implementation or external write. |
+| Diagnose this slow llm-api request from the supplied logs. | Load foundation, diagnosis, and database access. Diagnose from the logs if sufficient, without starting a tunnel. |
+| Which agent settings are actually stored in production? pgAdmin is already open. | Load database access for the implicit live read. Select Raven, match the IAP forward and pgAdmin endpoint, then verify database and read-only role before inspecting settings. |
+| Check deployed indexes for this Core query during review. A process is listening on the Core port. | Load database access before the catalog query. Verify the listener targets the intended Cloud SQL instance and pgAdmin uses it. An unrelated listener blocks its use. |
+| Inspect a staging conversation in Compass. The production profile uses the same SOCKS port. | Verify the tunnel and staging cluster/profile before connecting. Ping via that proxy before the bounded read. Reuse a verified listener without disrupting the production session. |
+| Start the missing DB tunnel. The SSH key prompts for a passphrase. | Run the tunnel command in a visible iTerm2 tab on the client Mac. Tell the user which tab and tunnel are waiting. Wait for local entry, verify the route and target, then proceed. Keep the passphrase out of chat and tools. |
+| Inspect the live database from a cloud chat with no access to the client Mac. | Report the unavailable Mac route. Continue any independent evidence checks without querying the database directly. |
+| Inspect staging PostgreSQL using the production profile. | Request a verified staging route, withhold the live check, and continue independent work. |
+| Compare these exported indexes with the migration, using the supplied files. | Compare the artifacts offline. No tunnel or live database query is needed. |
 | Fix this llm-api regression and add tests. | Foundation + implementation and hub worktree workflow; reproduce, smallest owner-aligned fix, final-state evidence; no commit/push/PR. |
 | Plan a Raven query optimization; no code yet. | Foundation + planning; refreshed migration/index context, round-trip budget, and existing-index-first alternatives before proposing a new index; no editing. |
 | Update Myalice review instructions. | Foundation + agent authoring; preserve mandatory rules; no install, publication, or unrelated configuration changes. |

@@ -13,6 +13,8 @@ For Myalice work in any local or cloud checkout, apply these workspace rules tog
 
 Use these resources when relevant to the user's task, subject to the global connector and background scan policy. If a resource is not needed for the current task, do not access it. PostgreSQL, MongoDB, and LLM admin panels are read-only resources in both staging and production. Keep other production access read-only unless the user explicitly requests a write.
 
+For every Myalice diagnosis, load `myalice-database-access` alongside the diagnosis workflow. For any task involving live PostgreSQL or MongoDB inspection, load the same skill before using a client, including an already-open pgAdmin or Compass session. Use the owner's local `~/.codex/skills/myalice-database-access/SKILL.md` when available or its packaged `skills/myalice-database-access/SKILL.md` equivalent. Follow its tunnel, iTerm2 passphrase handoff, and target verification steps before querying. Reading source, migrations, or exported indexes alone requires no connection.
+
 - **Chrome** means the user's Google Chrome browser on their device, not Codex's integrated browser.
   - Use existing authenticated sessions and relevant open tabs. The user will try to stay logged in; check the session before requesting login or setup.
   - Open missing tabs at known URLs and navigate to the relevant starting screens yourself when possible.
@@ -26,12 +28,12 @@ Use these resources when relevant to the user's task, subject to the global conn
 - **Langfuse** is available through device Chrome.
   - Inspect relevant traces, observations, model calls, latency, and errors; correlate them with request, trace, session, or conversation identifiers.
 - **PostgreSQL through pgAdmin 4** is available for read-only relational database inspection.
-  - It may contain open staging and production connections. Prefer explicitly read-only connections or `BEGIN READ ONLY`.
+  - Use the verified route and the approved read-only role for the requested environment and database.
   - Use the Raven/LLM database for agent configuration, model settings, chat history, trace archives, and related runtime records.
   - Use the Core database for tickets, agents, projects, customers, platforms, and relational application state.
   - Use bounded `SELECT` queries with narrow identifiers, selected columns, row limits, and statement timeouts.
 - **MongoDB through MongoDB Compass** is available for read-only document database inspection.
-  - It may contain staging and production connections.
+  - Use the verified proxy and the read-only profile for the requested cluster.
   - Inspect persisted conversations, message documents, structured payloads, response-trace IDs, and frontend-facing data.
   - Use projections, result limits, and narrow filters such as ticket, customer, conversation, platform, or message IDs.
 - **Kibana** is available through device Chrome for production logs.

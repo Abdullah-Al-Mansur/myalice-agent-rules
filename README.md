@@ -61,7 +61,7 @@ control.
 | Bug, incident, regression, or performance diagnosis | `myalice-diagnosis` |
 | Design, architecture, migration, or implementation plan | `myalice-planning` |
 | `AGENTS.md`, skill, plugin-instruction, or workflow authoring | `myalice-agent-authoring` |
-| Authorized MongoDB or PostgreSQL connection setup on the owner’s Mac | `myalice-database-access` |
+| Every Myalice diagnosis and any live MongoDB or PostgreSQL inspection, including connection setup on the owner’s Mac | `myalice-database-access` |
 | Isolated nested-repository changes | `multi-repo-worktrees` |
 
 The focused workflows are self-contained within this plugin and do not require
@@ -77,8 +77,9 @@ identifies all mirrors and portable equivalents. Do not edit an installed cache
 as an authoring source or overwrite an unpublished local rule with remote `main`.
 
 The `skills/myalice-database-access/` directory mirrors the owner’s local
-`~/.codex/skills/myalice-database-access/` directory byte for byte. Its Mac
-connection instructions apply only to authorized database access tasks.
+`~/.codex/skills/myalice-database-access/` directory byte for byte. Diagnosis loads the skill at startup. Live inspections require the approved
+route on the Mac and a verified target before querying. Tunnel commands run in
+a visible iTerm2 tab so the owner can enter a key passphrase when prompted.
 
 Every short review request loads the same execution contract, including current
 canonical-main verification, a source manifest, a record for each rule, artifact
