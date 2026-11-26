@@ -24,6 +24,9 @@ skills/myalice-code-review/
   SKILL.md
 skills/myalice-implementation/
   SKILL.md
+skills/myalice-database-access/
+  SKILL.md
+  references/postgresql-pgadmin.md
 skills/myalice-diagnosis/
   SKILL.md
 skills/myalice-planning/
@@ -58,6 +61,7 @@ control.
 | Bug, incident, regression, or performance diagnosis | `myalice-diagnosis` |
 | Design, architecture, migration, or implementation plan | `myalice-planning` |
 | `AGENTS.md`, skill, plugin-instruction, or workflow authoring | `myalice-agent-authoring` |
+| Authorized MongoDB or PostgreSQL connection setup on the owner’s Mac | `myalice-database-access` |
 | Isolated nested-repository changes | `multi-repo-worktrees` |
 
 The focused workflows are self-contained within this plugin and do not require
@@ -71,6 +75,10 @@ the package. The source map in
 [`review-execution.md`](skills/myalice-engineering/references/review-execution.md)
 identifies all mirrors and portable equivalents. Do not edit an installed cache
 as an authoring source or overwrite an unpublished local rule with remote `main`.
+
+The `skills/myalice-database-access/` directory mirrors the owner’s local
+`~/.codex/skills/myalice-database-access/` directory byte for byte. Its Mac
+connection instructions apply only to authorized database access tasks.
 
 Every short review request loads the same execution contract, including current
 canonical-main verification, a source manifest, a record for each rule, artifact
