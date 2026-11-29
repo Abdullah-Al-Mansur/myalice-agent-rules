@@ -122,6 +122,21 @@ Engineers set `QA Required`; the QA team decides whether `QA Not Required` appli
 
 Do not skip statuses in this flow. If a required field value cannot be safely inferred, ask the user for it before transitioning the ticket.
 
+### Active ticket chat sections
+
+Apply this rule to the active Myalice chat doing the work for one identifiable Jira ticket. Keep the ticket key and the latest confirmed workflow event with its time or link in the chat context so they survive a resume. A ticket mentioned as an example or dependency does not link the chat to it. If several tickets could own the chat, ask which one to track before moving it.
+
+| Confirmed event for the linked ticket | Existing sidebar section |
+| --- | --- |
+| Implementation starts in this chat, or Jira enters `In Progress` | Implementing |
+| The linked change is posted for review, or Jira enters `Code Review` | Code Review |
+| Jira enters `QA` | QA |
+| QA fails and Jira returns the ticket to `In Progress` | Implementing |
+
+Move on a confirmed event during the active chat. On the first working turn after resuming, recover the ticket key and read that exact issue's current Jira status before deciding where the chat belongs. When a confirmed review post and the Jira status point to different sections, use the later event. If needed, read that issue's status history to compare the actual transition time with the review post. A general issue update, draft PR, or still-open PR does not establish a new review request. Use the current mapped Jira status unless the chat has evidence of a newer qualifying event. A fresh review request after rework can move the chat forward again.
+
+Use the desktop sidebar tools to resolve the existing section by name and move only the current chat by its verified ID. Skip the move when it is already there. Confirm the destination from the tool result or sidebar membership before reporting a move. If the ticket status is unmapped on resume, or a required lookup or move is unavailable, keep the current placement and continue the ticket work. Report a failed lookup or move without claiming success. This is a read-only Jira check and a sidebar move. It grants no Jira transitions, PR or Slack posts, background scans, or scheduled runs.
+
 ### Jira time-logging workflow
 
 Use this workflow whenever the user asks to reconstruct, summarize, prepare, or log work time. A request to scan or summarize authorizes read-only evidence gathering for the requested dates; creating or changing Jira worklogs still requires explicit task authorization under the global "Explicit authorization for external and repository writes" rule. That rule governs authorization duration, recovery, and revocation throughout this workflow.

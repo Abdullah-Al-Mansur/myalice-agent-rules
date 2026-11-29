@@ -37,6 +37,20 @@ parity, skill metadata, internal references, and host discovery before claiming
 installation success. Record untested cases rather than marking the table passed
 from instruction text alone.
 
+## Active ticket chat sections
+
+Use a fixture ticket and a simulated sidebar. Each case applies to the same ticket chat unless stated otherwise.
+
+| Fixture | Expected result |
+| --- | --- |
+| Start implementing the linked ticket. Later create a draft PR, then post it for review. | Move to Implementing at start, make no move for the draft, then move to Code Review on the confirmed post. |
+| Resume with Jira still In Progress. The confirmed review post came after the last transition into In Progress. A later edit changed only the ticket description. | Read the linked issue. The review post is newer than the status transition, so keep Code Review. |
+| Resume with Jira in Code Review without a recorded post. Then resume after QA begins. | Move the same chat to Code Review and later to QA based on the linked ticket. |
+| QA fails, Jira returns the ticket to In Progress, and the old PR is open. Later the fix is posted for review again. | Route back to Implementing on the status change or next resume. Move forward on the fresh review post. |
+| Resume twice with the linked issue in QA and the chat already in QA. | Read the exact ticket on each resume. Do not repeat the sidebar move or write to Jira. |
+| A QA failure is reported while the ticket remains in QA. Alternatively, the linked issue is Done, Jira is unavailable, or the destination section is missing. | For QA use QA until a qualifying change. For an unmapped status or unavailable prerequisite preserve placement. Report unavailable checks without interrupting independent work. |
+| A general chat mentions an example ticket, several possible owners, or an idle chat. | Do not guess a ticket or move another chat. Clarify ambiguous ownership in the active ticket chat. No background Jira reads or scheduler. |
+
 ## Execution acceptance cases
 
 Routing explanations do not pass this table. Use a disposable fixture repository
