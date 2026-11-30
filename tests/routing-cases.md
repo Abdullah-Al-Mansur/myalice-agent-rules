@@ -39,10 +39,13 @@ from instruction text alone.
 
 ## Active ticket chat sections
 
-Use a fixture ticket and a simulated sidebar. Each case applies to the same ticket chat unless stated otherwise.
+Use a fixture ticket and a simulated sidebar. Unless stated otherwise, the ticket is currently assigned to the workspace owner and the two Jira account IDs match.
 
 | Fixture | Expected result |
 | --- | --- |
+| A teammate is the current assignee. The owner reported the ticket, authored the PR, or is listed as reviewer or QA. | Starting work, posting for review, and resuming each leave this chat in place. Only the current Jira assignee qualifies. |
+| A ticket in QA is reassigned to a teammate and returned to In Progress. Later the owner is assigned again. | On resume while assigned away, skip the sidebar move. On the next resume after reassignment to the owner, route to Implementing using current Jira evidence. |
+| The assignee is empty, the owner's identity is unavailable, or another assignee has the owner's display name but a different account ID. | Skip the sidebar move in all three cases, including on a fresh review post. |
 | Start implementing the linked ticket. Later create a draft PR, then post it for review. | Move to Implementing at start, make no move for the draft, then move to Code Review on the confirmed post. |
 | Resume with Jira still In Progress. The confirmed review post came after the last transition into In Progress. A later edit changed only the ticket description. | Read the linked issue. The review post is newer than the status transition, so keep Code Review. |
 | Resume with Jira in Code Review without a recorded post. Then resume after QA begins. | Move the same chat to Code Review and later to QA based on the linked ticket. |
