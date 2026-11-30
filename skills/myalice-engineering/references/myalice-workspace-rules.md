@@ -124,7 +124,7 @@ Do not skip statuses in this flow. If a required field value cannot be safely in
 
 ### Active ticket chat sections
 
-Apply this rule to the active Myalice chat doing the work for one identifiable Jira ticket. Keep the ticket key and the latest confirmed workflow event with its time or link in the chat context so they survive a resume. A ticket mentioned as an example or dependency does not link the chat to it. If several tickets could own the chat, ask which one to track before moving it.
+Apply this rule only to the active Myalice chat doing the work for a linked Jira ticket currently assigned to the workspace owner, Abdullah Al Mansur. Keep the ticket key and the latest confirmed workflow event with its time or link in the chat context so they survive a resume. A ticket mentioned as an example or dependency does not link the chat to it. If several tickets could own the chat, ask which one to track before moving it.
 
 | Confirmed event for the linked ticket | Existing sidebar section |
 | --- | --- |
@@ -133,7 +133,9 @@ Apply this rule to the active Myalice chat doing the work for one identifiable J
 | Jira enters `QA` | QA |
 | QA fails and Jira returns the ticket to `In Progress` | Implementing |
 
-Move on a confirmed event during the active chat. On the first working turn after resuming, recover the ticket key and read that exact issue's current Jira status before deciding where the chat belongs. When a confirmed review post and the Jira status point to different sections, use the later event. If needed, read that issue's status history to compare the actual transition time with the review post. A general issue update, draft PR, or still-open PR does not establish a new review request. Use the current mapped Jira status unless the chat has evidence of a newer qualifying event. A fresh review request after rework can move the chat forward again.
+Before routing on any confirmed event (including implementation start and a review post), and on the first working turn after resume, use the ticket key from the chat to read that issue's current assignee and status together. Match the assignee's Jira account ID to the owner's verified Jira account ID from his personal Jira connection. If the issue is unassigned, assigned to someone else, or either identity cannot be verified, keep the chat in place and skip routing. Authorship, reviewer or QA roles, a display name, and historical assignment do not establish ownership.
+
+When a confirmed review post and the Jira status point to different sections, use the later event. If needed, read that issue's status history to compare the actual transition time with the review post. A general issue update, draft PR, or still-open PR does not establish a new review request. Use the current mapped Jira status unless the chat has evidence of a newer qualifying event. A fresh review request after rework can move the chat forward again.
 
 Use the desktop sidebar tools to resolve the existing section by name and move only the current chat by its verified ID. Skip the move when it is already there. Confirm the destination from the tool result or sidebar membership before reporting a move. If the ticket status is unmapped on resume, or a required lookup or move is unavailable, keep the current placement and continue the ticket work. Report a failed lookup or move without claiming success. This is a read-only Jira check and a sidebar move. It grants no Jira transitions, PR or Slack posts, background scans, or scheduled runs.
 
