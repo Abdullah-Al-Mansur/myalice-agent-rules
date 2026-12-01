@@ -18,10 +18,11 @@ description: Load for every Myalice diagnosis and before live PostgreSQL or Mong
    route. Check the client's actual host and port or SOCKS settings and cluster.
    An open client, a saved profile name, or an occupied port alone proves none
    of these. Reuse a matching tunnel. If an open session cannot be tied to
-   the verified route, make a new connection through it. Leave an unrelated
-   listener in place.
-3. Run tunnel and proxy commands in a visible **iTerm2** tab on
-   that Mac. Keep the command in the foreground and the tab open. If a key
+   the verified route, reconnect through that route in a suitable idle client
+   tab when supported. Leave unrelated listeners and active sessions in place.
+3. Use an existing visible **iTerm2** tab with an idle shell on that Mac for
+   tunnel and proxy commands. If every tab is busy, ask which tab can be made
+   available. Keep the command in the foreground and the tab open. If a key
    passphrase is requested, including when creating a key, tell the user
    immediately which tab and tunnel are waiting. Let the user type the
    passphrase directly at the iTerm2 prompt. Never request it in chat, enter
@@ -74,7 +75,7 @@ environment before reading documents or indexes.
 
 When the task needs both MongoDB via IAP and production Raven PostgreSQL,
 verify the listeners on `127.0.0.1:11080` and `127.0.0.1:15432`. If both
-ports are free, run this single command in one visible iTerm2 tab:
+ports are free, run this single command in one existing idle iTerm2 tab:
 
 ```bash
 gcloud compute ssh sg-db-bastion \
