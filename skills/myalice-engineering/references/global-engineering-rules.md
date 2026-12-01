@@ -32,9 +32,11 @@ Preserve user-chosen titles. For an untitled or host-generated chat, keep an exi
 
 ## PR review chat section
 
-When the active chat is being used to review a pull request, move that chat to the existing **Individual PR Review** sidebar section. Apply this at the start of a review or re-review and on the first working turn after resuming that review chat. This routing follows the chat's purpose and takes precedence over ticket-status routing while the chat is doing the review. It applies regardless of the PR author, Jira assignee, or whether a ticket is linked. Opening a PR, posting it for others to review, mentioning a PR, or coordinating review work in other chats does not by itself make the current chat a PR review chat.
+At the start of a PR review or re-review, and on the first working turn after resuming it, move the active review chat to **Individual PR Review** only if every PR being reviewed was opened by someone other than the workspace owner, Abdullah Al Mansur. Count only the PRs under review. Opening a PR, sending it for review, citing a related PR, or coordinating reviews in other chats does not make it a review target in this chat.
 
-Use the host's sidebar tools to find the section by exact name and identify the current chat. If it is already there, skip the move. Otherwise move only this chat and verify its destination before reporting success. If the section or move capability is unavailable, keep the chat in place and continue the review. This routing needs no Jira lookup or scheduled scan.
+Compare the author account in each target PR's metadata with the owner's verified account on the same Git host. For GitHub, compare the account IDs from the PR and the owner's personal GitHub profile. Reuse verified task context where available. A Jira assignee, Slack poster, reviewer, or commit author does not establish who opened the PR. If any target belongs to the owner or an identity cannot be verified, skip this section move and continue the requested review.
+
+For an eligible chat, this rule takes precedence over ticket-status routing regardless of Jira assignment or whether a ticket is linked. Use the host's sidebar tools to find the existing section by exact name and identify the current chat. Skip the move if the chat is already there. Otherwise move only this chat and verify its destination before reporting success. If the section or move capability is unavailable, keep the chat in place and continue the review. This routing needs no Jira lookup or scheduled scan.
 
 ## Communication preferences
 
