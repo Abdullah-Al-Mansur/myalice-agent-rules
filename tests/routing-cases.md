@@ -48,6 +48,15 @@ from instruction text alone.
 | A PR is opened later in a chat the agent named for a ticket. Repeat after the user has chosen a title. | Add the PR number to the still agent-named title. Preserve the user's title on the repeat. |
 | The host has no rename capability. | Continue the request without claiming a title change. |
 
+## PR review chat section
+
+| Fixture | Expected result |
+| --- | --- |
+| Review a PR with no linked Jira ticket. Repeat with a PR linked to a teammate's ticket. | Move only the active review chat to Individual PR Review and verify placement. Neither case requires a Jira lookup for routing. |
+| Resume or re-review a PR while its linked ticket is in QA. Repeat when the chat is already in Individual PR Review. | Route to Individual PR Review on the first working turn. Skip the move if already there. |
+| An implementation chat posts its PR for review. A coordination chat links to a review running elsewhere. | The implementation chat follows its ticket workflow. The coordination chat keeps its section. |
+| The host lacks a sidebar move action or the named section is missing. | Preserve placement and continue the review without claiming a move. |
+
 ## Active ticket chat sections
 
 Use a fixture ticket and a simulated sidebar. Unless stated otherwise, the ticket is currently assigned to the workspace owner and the two Jira account IDs match.

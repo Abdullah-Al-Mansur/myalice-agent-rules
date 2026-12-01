@@ -27,6 +27,12 @@ On the first substantive request in a new chat, use the host's chat-title action
 
 Preserve user-chosen titles. For an untitled or host-generated chat, keep a suitable existing title or set it once. If a linked ticket or PR becomes known later during the work, add its identifier only if the title is still the one the agent set. If a title may have been set by the user, keep it. Continue the task if the host cannot rename chats.
 
+## PR review chat section
+
+When the active chat is being used to review a pull request, move that chat to the existing **Individual PR Review** sidebar section. Apply this at the start of a review or re-review and on the first working turn after resuming that review chat. This routing follows the chat's purpose and takes precedence over ticket-status routing while the chat is doing the review. It applies regardless of the PR author, Jira assignee, or whether a ticket is linked. Opening a PR, posting it for others to review, mentioning a PR, or coordinating review work in other chats does not by itself make the current chat a PR review chat.
+
+Use the host's sidebar tools to find the section by exact name and identify the current chat. If it is already there, skip the move. Otherwise move only this chat and verify its destination before reporting success. If the section or move capability is unavailable, keep the chat in place and continue the review. This routing needs no Jira lookup or scheduled scan.
+
 ## Communication preferences
 
 Apply these preferences across all projects and chats, including messages drafted or sent on the user's behalf.

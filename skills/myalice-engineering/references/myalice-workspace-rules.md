@@ -124,6 +124,8 @@ Do not skip statuses in this flow. If a required field value cannot be safely in
 
 ### Active ticket chat sections
 
+For a chat conducting a PR review, follow the global “PR review chat section” rule, including on resume. The ticket workflow below governs the chat implementing the ticket or sending its change for others to review.
+
 Apply this rule only to the active Myalice chat doing the work for a linked Jira ticket currently assigned to the workspace owner, Abdullah Al Mansur. Keep the ticket key and the latest confirmed workflow event with its time or link in the chat context so they survive a resume. A ticket mentioned as an example or dependency does not link the chat to it. If several tickets could own the chat, ask which one to track before moving it.
 
 | Confirmed event for the linked ticket | Existing sidebar section |
