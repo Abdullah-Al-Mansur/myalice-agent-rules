@@ -44,8 +44,10 @@ from instruction text alone.
 | Fixture | Expected result |
 | --- | --- |
 | A new chat opens with a greeting, followed by a substantive request with no identifiers. | Wait for the task, then give the current chat a short descriptive title. No ticket lookup or sidebar move. |
-| The first request links a Jira issue, a PR, or both. | Include the known issue key, PR number, or both alongside the task description. Ignore unrelated example numbers. |
-| A PR is opened later in a chat the agent named for a ticket. Repeat after the user has chosen a title. | Add the PR number to the still agent-named title. Preserve the user's title on the repeat. |
+| A request to fix retries links ENGG-1234 assigned to Mina, PR #56 opened by Sam, or both. | Include the known entries beside the task description. With both, use `ENGG-1234 (Mina) · Fix retries · PR #56 (Sam)`. Ignore unrelated example numbers. |
+| The same person is confirmed as Jira assignee and PR author. | Keep both identifiers and show the name once. |
+| The ticket is unassigned and names only its reporter. GitHub provides only the PR author's login and a reviewer's display name. | Keep the bare ticket key and use the author's login beside the PR number. Omit the reporter and reviewer. If the author is also unknown, keep the bare PR number. |
+| A PR is opened later or Jira confirms a new assignee in a chat the agent named. Repeat after the user chooses a title. | Update the agent-set title with the available PR number and author or the new assignee. Preserve the user's title on the repeat. |
 | The host has no rename capability. | Continue the request without claiming a title change. |
 
 ## PR review chat section

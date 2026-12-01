@@ -23,9 +23,11 @@ For Myalice engineering work, use the installed Myalice Engineering foundation a
 
 ## Chat titles
 
-On the first substantive request in a new chat, use the host's chat-title action (`set_thread_title` in Codex) to give the current chat a short title describing the actual work. Include the linked Jira ticket key and PR number when available in the chat context (for example, `ENGG-3385 · Fix parent comment context · PR #3966`). Include whichever identifiers are known; a chat with neither still gets a descriptive title. Use the repository name with a PR number if needed to distinguish it. No external lookup is needed just to name a chat.
+On the first substantive request in a new chat, use the host's chat-title action (`set_thread_title` in Codex) to give the current chat a short title describing the actual work. Include the linked Jira ticket key and PR number whenever available. Put the current Jira assignee’s name beside the ticket key and the PR author’s name beside the PR number. For example, `ENGG-1234 (Mina) · Fix retries · PR #56 (Sam)`. If the same person is confirmed in both roles, include their name once. Use the repository name with the PR number if needed to distinguish it.
 
-Preserve user-chosen titles. For an untitled or host-generated chat, keep a suitable existing title or set it once. If a linked ticket or PR becomes known later during the work, add its identifier only if the title is still the one the agent set. If a title may have been set by the user, keep it. Continue the task if the host cannot rename chats.
+Use the display names supplied in the chat or returned by Jira or GitHub during the authorized task. Use the PR author’s GitHub login if only the login is available. If a name is unknown or the ticket is unassigned, omit that name and keep the known identifiers. A chat with neither identifier still gets a descriptive title. Do not guess from a reporter, reviewer, commit author, or similar name, or look someone up solely to name the chat.
+
+Preserve user-chosen titles. For an untitled or host-generated chat, keep an existing title that meets these conditions or set it once. If a linked identifier or name becomes known or changes later during the work, update it only if the title is still the one the agent set. If a title may have been set by the user, keep it. Continue the task if the host cannot rename chats.
 
 ## PR review chat section
 
