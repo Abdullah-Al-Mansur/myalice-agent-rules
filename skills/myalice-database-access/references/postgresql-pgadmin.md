@@ -1,23 +1,27 @@
-# Myalice production PostgreSQL in pgAdmin 4
+# Myalice PostgreSQL in pgAdmin 4
 
 Follow the [database access preflight](../SKILL.md#before-a-live-inspection).
-Run the tunnel or proxy in a visible iTerm2 tab on the Mac that runs desktop
-pgAdmin. A cloud executor has its own loopback address. Use the approved
-read-only database role and enter the
-password in pgAdmin when prompted. Keep passwords out of chat, shell commands,
-environment files, and skill files. PostgreSQL authenticates the database login
-separately from the tunnel.
+Use desktop pgAdmin on the owner's Mac. When a tunnel or proxy is required,
+run it on that Mac in a visible iTerm2 tab. Use the saved login for the
+selected profile. If pgAdmin needs a password that is not already available,
+let the user enter it in pgAdmin. Keep credentials out of chat and commands.
 
-| Data owner | Tunnel | Local address | Saved pgAdmin profile |
+| Environment and owner | Route | pgAdmin endpoint | Saved pgAdmin profile |
 | --- | --- | --- | --- |
-| Core (`server-dashboard`) | Cloud SQL Auth Proxy | `127.0.0.1:5433` | `Product DB (Live - READONLY)` |
-| Raven/LLM (`llm-api`) | Google Cloud IAP bastion | `127.0.0.1:15432` | `LLM DB (Live - READONLY)` |
+| Staging Core (`server-dashboard`) | Direct, no tunnel | Verified staging Core endpoint | Existing staging Core profile |
+| Staging Raven/LLM (`llm-api`) | Direct, no tunnel | Verified staging Raven endpoint | Existing staging LLM profile |
+| Production Core (`server-dashboard`) | Cloud SQL Auth Proxy | `127.0.0.1:5433` | `Product DB (Live - READONLY)` |
+| Production Raven/LLM (`llm-api`) | Google Cloud IAP bastion | `127.0.0.1:15432` | `LLM DB (Live)` |
 
 Choose Core for product, ticket, and customer data. Choose Raven for AI agent
 configuration and runtime data. When a request only says "prod DB", use the
 task context to identify the owner. Ask which database if the owner is unclear.
 
-## Core via Cloud SQL Auth Proxy
+For staging, identify the saved profile by its configured endpoint and database
+owner. Connect directly without starting IAP or the Cloud SQL Auth Proxy.
+If you cannot distinguish the staging targets, ask for the missing detail.
+
+## Production Core via Cloud SQL Auth Proxy
 
 Raphael's setup names `myalice-prod:asia-southeast1:prod`. Confirm that it is
 the intended instance before changing a saved profile. Check the authorized
@@ -49,11 +53,13 @@ saved profile (currently `readonly_user`) after confirming the target.
 Reference [Raphael's proxy setup](https://alice-labs.slack.com/archives/D06P1FXRFB5/p1793273378671449)
 and the [Cloud SQL Auth Proxy documentation](https://docs.cloud.google.com/sql/docs/postgres/connect-auth-proxy).
 
-## Raven/LLM via the IAP bastion
+## Production Raven/LLM via the IAP bastion
 
 Check the listener with `lsof -nP -iTCP:15432 -sTCP:LISTEN`. Reuse it only if
 it forwards to the Raven host. The private IP appears in the forwarding command.
-The pgAdmin host is the Mac's loopback address.
+The pgAdmin host is the Mac's loopback address. If the task also needs MongoDB
+via IAP, follow the [shared session instructions](../SKILL.md#shared-iap-session-for-mongodb-and-live-ravenllm).
+For Raven alone, start the missing forward with:
 
 ```bash
 gcloud compute ssh sg-db-bastion \
@@ -64,22 +70,31 @@ gcloud compute ssh sg-db-bastion \
 ```
 
 For a new or existing SSH key, follow the iTerm2 passphrase handoff in the
-preflight. Enter the separate database password in pgAdmin. Use
-database `llm` and the read-only login `llm_readonly`.
+preflight. Select database `llm` under `LLM DB (Live)`. Its saved login
+may have write privileges; all inspection must stay read-only.
 
 Reference [Alvi's bastion setup](https://alice-labs.slack.com/archives/D08B983757S/p1795513427538449)
 and the [gcloud SSH documentation](https://docs.cloud.google.com/sdk/gcloud/reference/compute/ssh).
 
 ## Connect and verify in pgAdmin
 
-Leave the tunnel running in its iTerm2 tab. In the relevant saved profile, use the
-loopback host and port above under **Properties → Connection**. Keep pgAdmin's
-SSH tunneling option off because the external tunnel already supplies the route.
-Use the approved SSL settings for the selected route. Desktop pgAdmin does not use application
-`.env` settings. Modify an existing profile only when requested.
+Once the route is ready, open or focus pgAdmin, select the verified saved
+profile and database, and open the Query Tool yourself. Reuse a suitable idle
+tab or open a fresh one if its connection or transaction state is unclear.
+Routine profile and tab selection need no user confirmation. Preserve existing
+transactions and saved settings. For production, check the loopback host and
+port in **Properties → Connection**; the external proxy or IAP forward supplies
+the route. Retain the approved SSL settings.
 
-After verifying the route and profile, open pgAdmin's Query Tool and run
-`SELECT current_database(), current_user;`. Confirm both match the intended
-read-only profile before running bounded inspection queries. If either differs,
-stop the inspection. When a task-owned tunnel is no longer needed and no other
-session depends on it, stop it with **Ctrl+C** in its iTerm2 tab.
+On that connection, start a read-only transaction and check its identity:
+
+```sql
+BEGIN READ ONLY;
+SELECT current_database(), current_user, current_setting('transaction_read_only');
+```
+
+Continue only when the database and login match the intended profile and
+`transaction_read_only` is `on`. Run bounded, side-effect-free reads in that
+same transaction, then `ROLLBACK` to release it. On a mismatch, roll back and
+recheck the target. Repeat the check after reconnecting or starting a new
+transaction. Keep any required tunnel open until its consumers finish.

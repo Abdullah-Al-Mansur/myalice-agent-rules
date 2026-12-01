@@ -1,20 +1,19 @@
 ---
 name: myalice-database-access
-description: Load for every Myalice diagnosis and before any live Myalice PostgreSQL or MongoDB inspection, including ad hoc lookups, deployed index checks, and query plans. Verify the target and approved tunnel on the owner's Mac before connecting through pgAdmin, Compass, mongosh, or a script. Covers connection setup and iTerm2 passphrase prompts.
+description: Load for every Myalice diagnosis and before live PostgreSQL or MongoDB inspection, including deployed index and query-plan checks. Select the direct staging PostgreSQL profile or the required tunnel, verify the target, and use only read-only operations. Covers pgAdmin, Compass, mongosh, scripts, and iTerm2 passphrase prompts.
 ---
 
 # Myalice database access
 
 ## Before a live inspection
 
-1. Identify the requested environment, database owner or cluster, and read-only
-   profile. Choose the documented route for that target. For production Core or
-   Raven/LLM, use pgAdmin 4 as described in [PostgreSQL in pgAdmin](references/postgresql-pgadmin.md).
-   For staging or production MongoDB, use the matching profile and route below.
-   If the target or its approved route is unclear (including staging PostgreSQL),
-   ask for the missing detail. Source, migration, and exported-index checks can
-   proceed offline.
-2. On the Mac running the database client, verify the loopback listener, its
+1. Identify the environment and database owner or cluster. For PostgreSQL use
+   [the pgAdmin routes and profiles](references/postgresql-pgadmin.md). Staging
+   Core and staging Raven/LLM connect directly in pgAdmin. Verify the saved
+   staging endpoint and database for the requested owner; skip tunnel setup.
+   Staging and production MongoDB both require the verified proxy described
+   below. Source, migration, and exported-index checks can proceed offline.
+2. For a tunneled route, on the Mac running the client verify the listener, its
    owning process and forwarding arguments or proxy configuration against that
    route. Check the client's actual host and port or SOCKS settings and cluster.
    An open client, a saved profile name, or an occupied port alone proves none
@@ -28,11 +27,12 @@ description: Load for every Myalice diagnosis and before any live Myalice Postgr
    passphrase directly at the iTerm2 prompt. Never request it in chat, enter
    it for the user, or capture the prompt interaction. Wait for the handoff,
    then verify the listener, its target, and the client settings again.
-4. Only after confirming the route, connect through it with the approved
-   read-only profile. Perform the database-specific check below before reading
-   application data. If the Mac, required iTerm2 handoff, route, or target
-   cannot be verified, report the missing prerequisite and continue other
-   diagnosis. Do not try a direct connection or a cloud runner's localhost.
+4. Connect through the verified route and perform the database-specific
+   identity and reachability checks before reading application data. Use only
+   read-only operations in every environment, even with a write-capable login.
+   If a required Mac, route, target or credential handoff is unavailable,
+   report the missing prerequisite and continue independent work. Never bypass
+   a required tunnel with a direct connection or a cloud runner's localhost.
 
 ## MongoDB access
 
@@ -52,8 +52,8 @@ environment before reading documents or indexes.
 1. Check `lsof -nP -iTCP:11080 -sTCP:LISTEN`. Reuse the existing listener if it
    belongs to the authorized SSH tunnel. If the port belongs to another process,
    identify it before choosing a different loopback port.
-2. Start the tunnel in iTerm2 using an authorized Google Cloud account. Follow
-   the passphrase handoff above if SSH prompts.
+2. For MongoDB alone, start the missing tunnel in iTerm2 using an authorized
+   Google Cloud account. Follow the passphrase handoff above if SSH prompts.
 
    ```bash
    gcloud compute ssh sg-db-bastion \
@@ -70,6 +70,28 @@ environment before reading documents or indexes.
    can share one tunnel. For `mongosh`, use the same port in the URI options
    below.
 
+### Shared IAP session for MongoDB and live Raven/LLM
+
+When the task needs both MongoDB via IAP and production Raven PostgreSQL,
+verify the listeners on `127.0.0.1:11080` and `127.0.0.1:15432`. If both
+ports are free, run this single command in one visible iTerm2 tab:
+
+```bash
+gcloud compute ssh sg-db-bastion \
+  --project=myalice-prod \
+  --zone=asia-southeast1-a \
+  --tunnel-through-iap \
+  -- -NT -D 127.0.0.1:11080 \
+  -L 127.0.0.1:15432:10.228.3.3:5432 -o ExitOnForwardFailure=yes
+```
+
+Verify both forwards after authentication. Compass uses the SOCKS5 port;
+pgAdmin uses the Raven port. Reuse each verified forward already running.
+If only one is missing, start only that forward on its free port. Leave
+occupied ports and other sessions intact. Inspect each database through its
+own verified client profile. Production Core uses its separate Cloud SQL Auth
+Proxy and staging PostgreSQL uses its direct profile.
+
 ### Stop the IAP tunnel
 
 - **Foreground.** Press **Ctrl+C** in the iTerm2 tab running `gcloud compute ssh`.
@@ -81,8 +103,10 @@ environment before reading documents or indexes.
   ```
 
 Check `lsof -nP -iTCP:11080 -sTCP:LISTEN` again. No output means nothing is
-listening on the default IAP port. Stopping the shared tunnel disconnects all
-Compass sessions using it, including staging and production.
+listening on the default IAP port. Stopping the tunnel disconnects every
+Compass session using it and, for a combined session, pgAdmin on port 15432.
+Stop a task-owned session only when its consumers are finished. Also check
+port 15432 after stopping a combined session.
 
 ## NordVPN Wireproxy fallback
 

@@ -21,6 +21,12 @@ For Myalice engineering work, use the installed Myalice Engineering foundation a
 - Before using browser or native-app computer use, generic web browsing, or a terminal/API workaround for an external service, first inspect the task's currently available installed plugins, apps, connectors, and dedicated tools. Use a suitable purpose-built capability when it can complete the task; fall back to another method only when no suitable capability is available or the preferred capability cannot perform the required operation.
 - Keep capability discovery task-scoped and lightweight. Do not scan external-service content merely to discover a tool, do not install, enable, or connect a plugin without explicit authorization, and do not treat an available capability as permission to read, write, or broaden the task.
 
+## Chat titles
+
+On the first substantive request in a new chat, use the host's chat-title action (`set_thread_title` in Codex) to give the current chat a short title describing the actual work. Include the linked Jira ticket key and PR number when available in the chat context (for example, `ENGG-3385 · Fix parent comment context · PR #3966`). Include whichever identifiers are known; a chat with neither still gets a descriptive title. Use the repository name with a PR number if needed to distinguish it. No external lookup is needed just to name a chat.
+
+Preserve user-chosen titles. For an untitled or host-generated chat, keep a suitable existing title or set it once. If a linked ticket or PR becomes known later during the work, add its identifier only if the title is still the one the agent set. If a title may have been set by the user, keep it. Continue the task if the host cannot rename chats.
+
 ## Communication preferences
 
 Apply these preferences across all projects and chats, including messages drafted or sent on the user's behalf.

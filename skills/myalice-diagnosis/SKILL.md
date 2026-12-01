@@ -12,7 +12,7 @@ authoritative references completely:
 - `../myalice-engineering/references/myalice-workspace-rules.md`
 - [Myalice database access](../myalice-database-access/SKILL.md), using the
   local authority identified in the workspace rules when available. Load it at
-  diagnosis start. Apply its tunnel and target checks if live database evidence
+  diagnosis start. Apply its route and target checks if live database evidence
   is needed, even when the database client is already open.
 
 ## Workflow
