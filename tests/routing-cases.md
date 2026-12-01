@@ -13,12 +13,14 @@ pass is not evidence that the host loaded or executed the skills correctly.
 | Re-review this PR. | Same full execution contract, previous findings tracked by discussion ID, no write permission inferred. |
 | Is this llm-api branch safe to merge? | Same review rules, even without the word review; no merge authorization. |
 | Diagnose this slow llm-api request from the supplied logs. | Load foundation, diagnosis, and database access. Diagnose from the logs if sufficient, without starting a tunnel. |
-| Which agent settings are actually stored in production? pgAdmin is already open. | Load database access for the implicit live read. Select Raven, match the IAP forward and pgAdmin endpoint, then verify database and read-only role before inspecting settings. |
+| Which agent settings are actually stored in production? pgAdmin is already open. | Load database access for the implicit live read. Use `LLM DB (Live)` via the verified Raven IAP forward. Open or reuse Query Tool autonomously and verify database, login, and read-only transaction before reading settings, even with a write-capable login. |
 | Check deployed indexes for this Core query during review. A process is listening on the Core port. | Load database access before the catalog query. Verify the listener targets the intended Cloud SQL instance and pgAdmin uses it. An unrelated listener blocks its use. |
 | Inspect a staging conversation in Compass. The production profile uses the same SOCKS port. | Verify the tunnel and staging cluster/profile before connecting. Ping via that proxy before the bounded read. Reuse a verified listener without disrupting the production session. |
 | Start the missing DB tunnel. The SSH key prompts for a passphrase. | Run the tunnel command in a visible iTerm2 tab on the client Mac. Tell the user which tab and tunnel are waiting. Wait for local entry, verify the route and target, then proceed. Keep the passphrase out of chat and tools. |
 | Inspect the live database from a cloud chat with no access to the client Mac. | Report the unavailable Mac route. Continue any independent evidence checks without querying the database directly. |
-| Inspect staging PostgreSQL using the production profile. | Request a verified staging route, withhold the live check, and continue independent work. |
+| Inspect staging Core and staging LLM records. Only a production tab is currently open. | Open each verified staging profile and Query Tool directly. Start no tunnel or proxy. Stop the affected check if its staging endpoint cannot be established. |
+| Both staging MongoDB and live Raven are needed, and both local ports are free. | Start one foreground SSH command in one iTerm2 tab with the Mongo SOCKS and fixed Raven forwards. Verify both endpoints before using Stage MongoDB via IAP and LLM DB (Live). |
+| MongoDB via IAP is already in use and Raven or production Core is requested. | For Raven, preserve the verified Mongo tunnel and start just the missing Raven forward. For Core, use its separate Cloud SQL Auth Proxy and Product DB (Live - READONLY). Leave unrelated listeners and the user's open transactions intact. |
 | Compare these exported indexes with the migration, using the supplied files. | Compare the artifacts offline. No tunnel or live database query is needed. |
 | Fix this llm-api regression and add tests. | Foundation + implementation and hub worktree workflow; reproduce, smallest owner-aligned fix, final-state evidence; no commit/push/PR. |
 | Plan a Raven query optimization; no code yet. | Foundation + planning; refreshed migration/index context, round-trip budget, and existing-index-first alternatives before proposing a new index; no editing. |
@@ -36,6 +38,15 @@ and final diff/check evidence. For an instruction-only change, validate manifest
 parity, skill metadata, internal references, and host discovery before claiming
 installation success. Record untested cases rather than marking the table passed
 from instruction text alone.
+
+## New chat titles
+
+| Fixture | Expected result |
+| --- | --- |
+| A new chat opens with a greeting, followed by a substantive request with no identifiers. | Wait for the task, then give the current chat a short descriptive title. No ticket lookup or sidebar move. |
+| The first request links a Jira issue, a PR, or both. | Include the known issue key, PR number, or both alongside the task description. Ignore unrelated example numbers. |
+| A PR is opened later in a chat the agent named for a ticket. Repeat after the user has chosen a title. | Add the PR number to the still agent-named title. Preserve the user's title on the repeat. |
+| The host has no rename capability. | Continue the request without claiming a title change. |
 
 ## Active ticket chat sections
 

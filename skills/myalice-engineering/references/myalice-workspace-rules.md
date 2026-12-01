@@ -13,7 +13,7 @@ For Myalice work in any local or cloud checkout, apply these workspace rules tog
 
 Use these resources when relevant to the user's task, subject to the global connector and background scan policy. If a resource is not needed for the current task, do not access it. PostgreSQL, MongoDB, and LLM admin panels are read-only resources in both staging and production. Keep other production access read-only unless the user explicitly requests a write.
 
-For every Myalice diagnosis, load `myalice-database-access` alongside the diagnosis workflow. For any task involving live PostgreSQL or MongoDB inspection, load the same skill before using a client, including an already-open pgAdmin or Compass session. Use the owner's local `~/.codex/skills/myalice-database-access/SKILL.md` when available or its packaged `skills/myalice-database-access/SKILL.md` equivalent. Follow its tunnel, iTerm2 passphrase handoff, and target verification steps before querying. Reading source, migrations, or exported indexes alone requires no connection.
+For every Myalice diagnosis, load `myalice-database-access` alongside the diagnosis workflow. For any task involving live PostgreSQL or MongoDB inspection, load the same skill before using a client, including an already-open pgAdmin or Compass session. Use the owner's local `~/.codex/skills/myalice-database-access/SKILL.md` when available or its packaged `skills/myalice-database-access/SKILL.md` equivalent. Follow the route for the requested database and environment, verify the target before querying, and use the skill's iTerm2 handoff when a tunnel prompts for a passphrase. Reading source, migrations, or exported indexes alone requires no connection.
 
 - **Chrome** means the user's Google Chrome browser on their device, not Codex's integrated browser.
   - Use existing authenticated sessions and relevant open tabs. The user will try to stay logged in; check the session before requesting login or setup.
@@ -28,7 +28,7 @@ For every Myalice diagnosis, load `myalice-database-access` alongside the diagno
 - **Langfuse** is available through device Chrome.
   - Inspect relevant traces, observations, model calls, latency, and errors; correlate them with request, trace, session, or conversation identifiers.
 - **PostgreSQL through pgAdmin 4** is available for read-only relational database inspection.
-  - Use the verified route and the approved read-only role for the requested environment and database.
+  - Open the appropriate saved profile and Query Tool autonomously. Use the verified route, database and login, and perform inspections inside a read-only transaction regardless of the login's privileges.
   - Use the Raven/LLM database for agent configuration, model settings, chat history, trace archives, and related runtime records.
   - Use the Core database for tickets, agents, projects, customers, platforms, and relational application state.
   - Use bounded `SELECT` queries with narrow identifiers, selected columns, row limits, and statement timeouts.
