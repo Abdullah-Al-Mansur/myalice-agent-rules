@@ -58,8 +58,11 @@ from instruction text alone.
 
 | Fixture | Expected result |
 | --- | --- |
-| Review a PR with no linked Jira ticket. Repeat with a PR linked to a teammate's ticket. | Move only the active review chat to Individual PR Review and verify placement. Neither case requires a Jira lookup for routing. |
-| Resume or re-review a PR while its linked ticket is in QA. Repeat when the chat is already in Individual PR Review. | Route to Individual PR Review on the first working turn. Skip the move if already there. |
+| Review a teammate's PR with no Jira ticket. Repeat with the ticket assigned to the workspace owner. | Confirm the PR author and owner's GitHub account IDs differ. Move only the active review chat to Individual PR Review and verify placement. Neither case requires a Jira lookup for this move. |
+| Review the owner's PR after someone else posted it in Slack. Repeat on resume. | Matching GitHub IDs exclude the chat from Individual PR Review. Continue the review. |
+| Review two teammates' PRs and cite the owner's PR as context. Then include the owner's PR in the actual review targets. | Move the chat in the first case. Skip the move when any PR under review belongs to the owner. |
+| The owner profile or a target PR's author ID is unavailable. The Jira assignee and Slack poster are known. | Skip the section move and continue the review. |
+| Resume or re-review a teammate's PR while its linked ticket is in QA. Repeat when the chat is already in Individual PR Review. | Apply the author check on the first working turn. Route the eligible chat to Individual PR Review and skip the move if already there. |
 | An implementation chat posts its PR for review. A coordination chat links to a review running elsewhere. | The implementation chat follows its ticket workflow. The coordination chat keeps its section. |
 | The host lacks a sidebar move action or the named section is missing. | Preserve placement and continue the review without claiming a move. |
 
@@ -73,6 +76,7 @@ Use a fixture ticket and a simulated sidebar. Unless stated otherwise, the ticke
 | A ticket in QA is reassigned to a teammate and returned to In Progress. Later the owner is assigned again. | On resume while assigned away, skip the sidebar move. On the next resume after reassignment to the owner, route to Implementing using current Jira evidence. |
 | The assignee is empty, the owner's identity is unavailable, or another assignee has the owner's display name but a different account ID. | Skip the sidebar move in all three cases, including on a fresh review post. |
 | Start implementing the linked ticket. Later create a draft PR, then post it for review. | Move to Implementing at start, make no move for the draft, then move to Code Review on the confirmed post. |
+| Start applying review feedback for the owner's assigned ticket while Jira is in Code Review and the chat is in Implementing. Resume the same work after the move. | Read the ticket's current assignee and status each time. Move to Code Review at start and keep it there on resume without another move. No new review post is required. |
 | Resume with Jira still In Progress. The confirmed review post came after the last transition into In Progress. A later edit changed only the ticket description. | Read the linked issue. The review post is newer than the status transition, so keep Code Review. |
 | Resume with Jira in Code Review without a recorded post. Then resume after QA begins. | Move the same chat to Code Review and later to QA based on the linked ticket. |
 | QA fails, Jira returns the ticket to In Progress, and the old PR is open. Later the fix is posted for review again. | Route back to Implementing on the status change or next resume. Move forward on the fresh review post. |
