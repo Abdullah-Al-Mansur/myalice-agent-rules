@@ -44,10 +44,11 @@ from instruction text alone.
 | Fixture | Expected result |
 | --- | --- |
 | A new chat opens with a greeting, followed by a substantive request with no identifiers. | Wait for the task, then give the current chat a short descriptive title. No ticket lookup or sidebar move. |
-| A request to fix retries links ENGG-1234 assigned to Mina, PR #56 opened by Sam, or both. | Include the known entries beside the task description. With both, use `ENGG-1234 (Mina) · Fix retries · PR #56 (Sam)`. Ignore unrelated example numbers. |
-| The same person is confirmed as Jira assignee and PR author. | Keep both identifiers and show the name once. |
-| The ticket is unassigned and names only its reporter. GitHub provides only the PR author's login and a reviewer's display name. | Keep the bare ticket key and use the author's login beside the PR number. Omit the reporter and reviewer. If the author is also unknown, keep the bare PR number. |
-| A PR is opened later or Jira confirms a new assignee in a chat the agent named. Repeat after the user chooses a title. | Update the agent-set title with the available PR number and author or the new assignee. Preserve the user's title on the repeat. |
+| Mina forwards PRs #56 and #81 for her ticket ENGG-1234. The confirmed Slack name of the author of both PRs is Sam R. | `ENGG-1234 · Sam R. · PR #56, #81 · Fix retry handling` |
+| Ticket-only work on ENGG-1234 is assigned to Mina (Slack name Mina L.). Repeat for an unassigned ticket with only a reporter. | `ENGG-1234 · Mina L. · Fix retry handling`, then `ENGG-1234 · Fix retry handling`. |
+| A PR-only task links #56. The author is known on Slack as Sam R. Repeat with only a GitHub login. | `Sam R. · PR #56 · Fix retry handling`, then `PR #56 · Fix retry handling`. No lookup solely for the title. |
+| Two related PRs in different repositories both have number 56. The confirmed authors' Slack names are Sam R. and Jo K. | `Sam R., Jo K. · core#56, web#56 · Fix retry handling`. |
+| An agent-named ticket chat later links a PR by someone other than the ticket assignee. Repeat after the user chooses a title. | Replace the assignee's Slack name with the PR author's verified Slack name and insert the PR before the description. Preserve the user's title on the repeat. |
 | The host has no rename capability. | Continue the request without claiming a title change. |
 
 ## PR review chat section
