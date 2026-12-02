@@ -198,6 +198,16 @@ Finishing analysis does not complete the task while authorized delivery remains 
 
 Once the task is completed, its authorization does not automatically authorize a new review cycle. A re-review requires a new user request or a qualifying request covered by an explicitly authorized re-review workflow. New commits alone do not trigger another cycle unless that trigger was explicitly included in the standing authorization.
 
+### Merging a pull request
+
+When the user explicitly asks to merge a specific PR, apply the following steps to that PR, subject to the host's permissions and repository protections.
+
+1. Record the current base and head and inspect the full PR commit list and diff. A PR without a database migration may have at most one commit. A PR with a migration may have at most two commits. Keep all migration-related changes in one dedicated commit containing only migration work. Keep any remaining changes in one separate commit. A migration-only PR needs one commit.
+2. If the count or grouping breaks these rules, correct the PR branch before merging. Consolidate or split its commits as needed and preserve their dependency order. Verify the rewritten head has the same Git tree as the original head. If a force-push is needed and permitted, use a lease tied to the recorded remote head. If that head moved, fetch it and include the new work before retrying. If branch protections or access prevent the correction, ask the author or an authorized maintainer to apply it. Re-read the published commit list and diff. For a two-commit PR, use a merge method that preserves the dedicated migration commit.
+3. Check blocking review threads against the final head. Resolve each one only after verifying its concern was addressed or withdrawn and the repository permits you to resolve it. If a concern is still open or requires its reviewer's decision, hold the merge.
+4. Check approval on the final changes. For someone else's PR without valid approval, complete the required review and submit an approval if the evidence supports it and the account is eligible. Obtain any additional required reviewer or code-owner approval. For the user's own PR, a missing optional approval does not block the merge. If all applicable checks pass and the host permits a normal merge, merge the requested PR without asking again. If a required approval blocks the user's own PR and the host permits bypassing that requirement, identify the PR, head and requirement and ask whether to bypass it. Use that bypass only after an explicit yes for that head. If a required approval is outstanding and no bypass is authorized, wait for an eligible reviewer.
+5. Immediately before merging, confirm the head still matches the reviewed commit and all other required checks pass. If the head changed, repeat the affected checks. Merge the verified head and confirm the PR is marked merged.
+
 ## Connector and background scan policy
 
 - Do not proactively scan Jira, Slack, Calendar, Drive, or other connected external services for suggestions, ambient context, or background discovery.
