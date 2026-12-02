@@ -80,9 +80,9 @@ and the [gcloud SSH documentation](https://docs.cloud.google.com/sdk/gcloud/refe
 
 Once the route is ready, focus an existing idle Query Tool tab for the verified
 profile and database. If needed, switch a suitable idle tab to the verified
-connection in place when pgAdmin supports it. Select a suitable tab yourself.
-Leave tabs with unsaved SQL, open transactions or unclear state untouched.
-If no tab is usable, ask which Query Tool tab can be made available.
+connection in place when pgAdmin supports it. Leave tabs with unsaved SQL,
+open transactions or unclear state untouched. If no tab is usable, open a
+new Query Tool tab for the verified profile and database yourself.
 Preserve saved settings. For production, check the loopback host and port in
 **Properties → Connection**. The external proxy or IAP forward supplies the
 route. Retain the approved SSL settings.

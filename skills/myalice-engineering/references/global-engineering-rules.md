@@ -20,7 +20,7 @@ For Myalice engineering work, use the installed Myalice Engineering foundation a
 
 - Before using browser or native-app computer use, generic web browsing, or a terminal/API workaround for an external service, first inspect the task's currently available installed plugins, apps, connectors, and dedicated tools. Use a suitable purpose-built capability when it can complete the task; fall back to another method only when no suitable capability is available or the preferred capability cannot perform the required operation.
 - Keep capability discovery task-scoped and lightweight. Do not scan external-service content merely to discover a tool, do not install, enable, or connect a plugin without explicit authorization, and do not treat an available capability as permission to read, write, or broaden the task.
-- When using a browser or desktop app, work in an existing open tab. Focus the tab already showing the requested resource. If needed, navigate a suitable idle tab in place, preserving unsaved work and running sessions. Open a new tab or window only when the user explicitly requests one. If no existing tab can safely serve the task, ask which tab to use and continue any independent work.
+- When using a browser or desktop app, reuse the tab already showing the requested resource. Otherwise, use a suitable idle tab if one is available. If no tab can safely serve the task, including when none is open, open a new tab yourself. Preserve unsaved work and running sessions, and honor an explicit request for a new tab.
 
 ## Chat titles
 
