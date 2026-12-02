@@ -7,8 +7,8 @@ description: Load for every Myalice diagnosis and before live PostgreSQL or Mong
 
 ## Before a live inspection
 
-1. Identify the environment and database owner or cluster. For PostgreSQL use
-   [the pgAdmin routes and profiles](references/postgresql-pgadmin.md). Staging
+1. Identify the environment and database owner or cluster. For direct PostgreSQL
+   access use [the pgAdmin routes and profiles](references/postgresql-pgadmin.md). Staging
    Core and staging Raven/LLM connect directly in pgAdmin. Verify the saved
    staging endpoint and database for the requested owner; skip tunnel setup.
    Staging and production MongoDB both require the verified proxy described
@@ -18,11 +18,12 @@ description: Load for every Myalice diagnosis and before live PostgreSQL or Mong
    route. Check the client's actual host and port or SOCKS settings and cluster.
    An open client, a saved profile name, or an occupied port alone proves none
    of these. Reuse a matching tunnel. If an open session cannot be tied to
-   the verified route, reconnect through that route in a suitable idle client
-   tab when supported. Leave unrelated listeners and active sessions in place.
-3. Use an existing visible **iTerm2** tab with an idle shell on that Mac for
-   tunnel and proxy commands. If every tab is busy, ask which tab can be made
-   available. Keep the command in the foreground and the tab open. If a key
+   the verified route, reconnect through that route. Reuse a suitable idle
+   client tab or open a new one. Leave unrelated listeners and active
+   sessions in place.
+3. Run tunnel and proxy commands in a visible **iTerm2** tab on that Mac.
+   Reuse an idle shell or open a new tab yourself if none is available.
+   Keep the command in the foreground and the tab open. If a key
    passphrase is requested, including when creating a key, tell the user
    immediately which tab and tunnel are waiting. Let the user type the
    passphrase directly at the iTerm2 prompt. Never request it in chat, enter
@@ -75,7 +76,7 @@ environment before reading documents or indexes.
 
 When the task needs both MongoDB via IAP and production Raven PostgreSQL,
 verify the listeners on `127.0.0.1:11080` and `127.0.0.1:15432`. If both
-ports are free, run this single command in one existing idle iTerm2 tab:
+ports are free, run this single command in one iTerm2 tab:
 
 ```bash
 gcloud compute ssh sg-db-bastion \

@@ -15,9 +15,11 @@ Use these resources when relevant to the user's task, subject to the global conn
 
 For every Myalice diagnosis, load `myalice-database-access` alongside the diagnosis workflow. For any task involving live PostgreSQL or MongoDB inspection, load the same skill before using a client, including an already-open pgAdmin or Compass session. Use the owner's local `~/.codex/skills/myalice-database-access/SKILL.md` when available or its packaged `skills/myalice-database-access/SKILL.md` equivalent. Follow the route for the requested database and environment, verify the target before querying, and use the skill's iTerm2 handoff when a tunnel prompts for a passphrase. Reading source, migrations, or exported indexes alone requires no connection.
 
+For each debugging resource, reuse an authenticated session for the intended account and environment. If sign-in is needed, sign in yourself through the service’s normal login screen using the browser or app’s saved credentials for that account. If the login is unavailable or a step needs the user, such as MFA or an SSH key passphrase, ask them to complete that step in the app. Keep secrets out of chat, commands, and logs.
+
 - **Chrome** means the user's Google Chrome browser on their device, not Codex's integrated browser.
-  - Use the existing authenticated tab for the resource. If the page is missing, navigate a suitable open tab to the known URL. Check the session before requesting login or setup.
-  - If setup needs the user's help, group the missing screens into one request with the resource, environment, known URL, and action needed in the existing tab.
+  - Follow the global tab rule when opening a debugging resource in Chrome. Use the known URL for the target environment.
+  - If setup needs the user's help, group the missing screens into one request with the resource, environment, known URL, and action needed in the relevant tab.
   - Complete setup independently when existing access permits it. If a required tool, plugin, browser, app, or system permission is missing, ask for the specific permission and explain why it is needed; do not request permissions already granted.
   - Use messaging or channel test pages to confirm delivery. Do not send new messages, submit forms that change data, or change settings unless explicitly requested.
 - **Production and staging websites** are available through device Chrome:
@@ -26,8 +28,10 @@ For every Myalice diagnosis, load `myalice-database-access` alongside the diagno
   - Use the relevant environment to reproduce and compare visible behavior.
 - **Langfuse** is available through device Chrome.
   - Inspect relevant traces, observations, model calls, latency, and errors; correlate them with request, trace, session, or conversation identifiers.
+- **Metabase** at `https://app-metabase.myalice.ai` is available for read-only database investigations. Check the data source, environment, and filters of the relevant question or dashboard before using its results.
+- **Grafana** at `https://prod-grafana.myalice.ai` is available for production metrics and dashboards. Match the service, environment, and time range to the incident.
 - **PostgreSQL through pgAdmin 4** is available for read-only relational database inspection.
-  - Select the appropriate saved profile in an existing idle Query Tool tab when the tab supports it. Use the verified route, database and login, and perform inspections inside a read-only transaction regardless of the login's privileges.
+  - Use a Query Tool tab for the verified profile and database as described in the database access skill. Perform inspections inside a read-only transaction regardless of the login's privileges.
   - Use the Raven/LLM database for agent configuration, model settings, chat history, trace archives, and related runtime records.
   - Use the Core database for tickets, agents, projects, customers, platforms, and relational application state.
   - Use bounded `SELECT` queries with narrow identifiers, selected columns, row limits, and statement timeouts.
