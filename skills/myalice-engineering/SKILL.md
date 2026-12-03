@@ -25,7 +25,8 @@ weaken these rules. Do not overwrite unpublished local rules from a package.
    contract's mappings; the absence of a Mac path is not a reason to skip it.
    For a linked ticket chat, apply [Active ticket chat sections](references/myalice-workspace-rules.md#active-ticket-chat-sections)
    during work and on the first working turn after resume.
-4. For every review, read `references/compatibility-review.md` completely.
+4. For every review, read `references/compatibility-review.md` completely,
+   preferring the authoritative local file through the execution contract's mapping.
 5. For explicitly authorized Slack review tasks, read
    `references/slack-pr-review-automation.md`, preferring the authoritative
    local equivalent through the same mappings. Do not load it for unrelated work.

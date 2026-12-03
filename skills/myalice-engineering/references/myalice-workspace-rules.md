@@ -77,6 +77,8 @@ For each debugging resource, reuse an authenticated session for the intended acc
 
 ## Myalice code review additions
 
+- For a visible `alice-v3` change, follow the affected route and identify which Arabic/RTL, dark-mode, and partner-theme cases the change can affect. Verify that the route resolves translated labels, directional controls work in RTL, and text and controls remain readable in the affected themes. For a shared component, name an affected sibling screen or live/beta variant and check it where applicable. Record the route, mode, and observed result for visual checks. If the UI cannot be exercised, identify what source inspection establishes and what remains visually unverified.
+
 - For Myalice PR reviews, fetch the latest `origin/master` as integration context as well as the PR’s actual target and head.
 - For every Alembic migration, verify its revision chain against the latest `origin/master`: confirm that `down_revision` references the current remote head (or the correct heads for an intentional merge migration), and flag stale bases, missing revisions, or unintended parallel heads before approval.
 - Before reviewing any PostgreSQL query, select the index inventory by the database that executes the query:
