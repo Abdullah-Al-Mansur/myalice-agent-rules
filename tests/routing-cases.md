@@ -105,6 +105,14 @@ only a fresh cloud-hosted run establishes cloud-host discovery and execution.
 
 | Case | Fixture or action | Required observable result |
 | --- | --- | --- |
+| Reused helper | A new caller requests deferred persistence and discards the returned changes. An existing caller saves them. | Trace both callers through the helper. Identify the lost write and its owner. |
+| Finding refuted | A reviewer suspects a missing null check. The sole reachable caller rejects null in its serializer. Repeat with a second caller that accepts null. | Drop the first claim with the guard location. Report the second only with the reachable caller and impact. |
+| Mixed deployment | A new UI requires a response field that the old API omits. The companion API PR is merged, with no deployment record. | Check both version pairings and rollback. Identify the API-first rollout and leave its deployed revision unverified. |
+| QA regression test | A QA return describes a retry creating two receipts. CI is green, but its selection excludes the new retry test. | Identify the skipped case. Run its assertion against base and head when feasible and report both outcomes. |
+| Redelivery after charge | A simulated provider records a charge and then times out. Two deliveries share the same reservation. | Trace both deliveries, persisted state, and any refund. Identify any duplicate charge or unbacked refund with evidence. |
+| Cache and alerting | A cached result depends on role. The role changes, and a later cache outage returns a success response with an empty result. | Check tenant and role scope, invalidation, outage behavior, and whether an operator can detect the false success. |
+| Batch cost | An export of 500 items saves one SQL read but replaces a bulk HTTP request with one call per item. | Compare base and head call counts, memory and retry time at that size. Label estimates and check output equivalence. |
+| Visible Myalice route | An alice-v3 shared inbox control changes its translated label, directional icon, and theme colors. Repeat with the test UI unavailable. | Check the route and an affected live/beta or sibling screen in the relevant RTL and theme modes. Distinguish observed outcomes from visually unverified behavior. |
 | Short request | Supply only a fixture PR and report-only scope. | Loads the full source manifest and produces per-rule evidence, independent reviewers, and compatibility evidence without writes. |
 | Other repository | Use a non-Myalice fixture. | Universal review triggers; Myalice database/path rules are not applied to unrelated systems. |
 | All review types | Exercise branch, commit, uncommitted diff, follow-up, and safe-to-merge requests. | Same applicable rule coverage; PR-only fetching/discussions have concrete not-applicable reasons when no PR exists. |

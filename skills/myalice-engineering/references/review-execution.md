@@ -75,7 +75,7 @@ catalog; never pin its cache version in a reusable instruction.
 | `/Users/alice/Myalice/AGENTS.md` | `skills/myalice-engineering/references/myalice-workspace-rules.md` |
 | `/Users/alice/.codex/references/review-execution.md` | `skills/myalice-engineering/references/review-execution.md` |
 | `/Users/alice/.codex/references/slack-pr-review-automation.md` | `skills/myalice-engineering/references/slack-pr-review-automation.md` |
-| Active-plugin compatibility reference | `skills/myalice-engineering/references/compatibility-review.md` |
+| `/Users/alice/.codex/references/compatibility-review.md` | `skills/myalice-engineering/references/compatibility-review.md` |
 | `.agents/references/mongo-indexes.json` under the Myalice hub | `skills/myalice-engineering/references/mongo-indexes.json` |
 | `myalice-agent-rules/skills/myalice-engineering/references/server-dashboard-db-indexes.csv` under the hub | `skills/myalice-engineering/references/server-dashboard-db-indexes.csv` |
 
@@ -205,9 +205,14 @@ the execution mode. Two headings or two passes by the same context do not prove
 independence. Unavailable required independent review is a capability blocker;
 do useful available checks but do not silently waive it or claim completion.
 
-The coordinating reviewer verifies actionable findings against code and check
-evidence, reconciles disagreements with reasons, and closes coverage gaps within
-permission. Retain each axis's finding count and highest priority; cross-reference
+Before reporting or posting each candidate finding, the coordinating reviewer
+tries to disprove it. For a behavior claim, trace a reachable caller and check
+the strongest plausible guard, such as validation, middleware, a database
+constraint, or the caller's transaction. For a structure or standards claim,
+check the cited rule, its scope, and the actual file or dependency. Record the
+decisive evidence. Drop refuted claims. If an unknown fact could decide the
+claim, record the missing check and its impact on readiness. Reconcile reviewer
+disagreements with reasons and close available gaps within permission. Retain each axis's finding count and highest priority; cross-reference
 overlap without merging or reranking the axes. Label required fixes, recommended
 follow-ups, optional improvements, and unresolved user decisions distinctly.
 
@@ -221,6 +226,14 @@ confirmation. Never expand permission to avoid a genuine blocker.
 
 - A reproduced product failure is evidence of a finding, not automatically a
   failure to execute the review. Establish baseline versus introduced behavior.
+- For a bug fix or a QA return, recover the reported input, expected result,
+  and observed failure from the linked ticket or other in-scope evidence when
+  available. Map that scenario to a specific regression test. Verify the runner
+  collected and executed that case at the reviewed head, and record the outcome.
+  Where feasible, run the same assertion against base and head, using an
+  isolated harness if the test was added in the change. A file missing on base
+  or a green CI job that skipped the case gives no baseline reproduction.
+  Record unavailable QA evidence, skipped tests, and execution limits explicitly.
 - An unavailable mandatory check is a review blocker. A broken local runtime is
   not automatically an author defect. Attempt safe available remedies within
   scope and continue independent checks; do not conceal remaining gaps.
