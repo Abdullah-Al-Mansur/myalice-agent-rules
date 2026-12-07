@@ -186,8 +186,8 @@ sources, rather than replacing them with “database checked” or “tests pass
 Database records retain trigger/frequency/cardinality, round trips, data reuse,
 filters/projections/joins, sort/group/pagination/batching, transaction/session
 boundaries, effective indexes, plan evidence, and the required verdict. Keep
-every actionable database or project-structure finding High. Use exactly High,
-Medium, or Low for findings, and retain separate Standards and Spec priorities.
+every actionable database or project-structure finding `must`. Use exactly `must`,
+`should`, or `low` for findings, and retain separate Standards and Spec priorities.
 
 Keep the manifest and evidence in a review artifact or the task report so they
 survive interruption or handoff. Do not commit personal review artifacts or add
@@ -260,6 +260,23 @@ confirmation. Never expand permission to avoid a genuine blocker.
   and controlling rule when relevant. Use a general comment only for a PR-wide
   concern. Include all verified findings and prior-finding outcomes in the Codex
   report, identifying issues outside the PR separately.
+- Number reviews per repository and PR across chats, using verified completed
+  cycles from automatic and user-requested reviews. The initial review is cycle
+  1. A retry, resume, or duplicate trigger continues the same cycle. Before
+  starting under a standing automatic grant, confirm from the available cycle
+  history that this is cycle 1 or 2. If the evidence leaves that uncertain, hold
+  automatic dispatch and delivery. For cycle 3 and every later cycle, require
+  a separate direct instruction from the user
+  outside the automatic review workflow. Carry forward the PR's cycle number
+  and verify which GitHub and Slack writes the user authorized for this task.
+  On cycles 1 and 2, all priorities of verified actionable PR-scoped
+  findings are eligible for GitHub feedback. From cycle 3 onward, post only `must`
+  PR-scoped findings on GitHub, including in replies to existing discussions.
+  Check every priority on every cycle. Keep `should` and `low` findings in the Codex
+  report and any authorized Slack report. An open actionable PR-scoped finding
+  of any priority still blocks clean approval. If the cycle number is uncertain,
+  verify it before posting a `should` or `low` finding. Cycle numbering itself
+  grants no permission to start another review or post feedback.
 
 ## Completion and delivery gates
 
