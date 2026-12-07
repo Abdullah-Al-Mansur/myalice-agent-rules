@@ -240,9 +240,12 @@ confirmation. Never expand permission to avoid a genuine blocker.
 - Preserve qualifications such as “where access permits.” Record unavailable
   conditional evidence and its effect on the corresponding readiness claim.
   Never mark a material contract preserved without sufficient evidence.
-- Scan existing feedback before posting. For each prior finding record its
-  discussion ID, current-head evidence, and state: fixed, still present,
-  superseded, or unverified. A resolved discussion alone does not prove a fix.
+- On every PR review, check previous GitHub findings, including resolved
+  discussions. Record each discussion ID, link, current-head evidence, and outcome:
+  addressed, partially addressed, still open, no longer applicable, or unverified.
+  A code change or a GitHub reply that establishes the behavior at this head
+  can settle a finding. A promise of a future fix or a resolved-thread marker
+  alone leaves the concern outstanding.
 - Follow the task's explicit initial-review or re-review authorization. For
   authorized re-reviews, reply in original discussions and reopen improperly
   resolved findings only when that state change is authorized and supported.
@@ -250,9 +253,13 @@ confirmation. Never expand permission to avoid a genuine blocker.
   comments for the same concern. Verify all newly affected paths as well as old
   findings; a thread-only recheck cannot stand in for a complete re-review.
 - Re-fetch immediately before posting and invalidate affected findings when
-  the head, target, requirements, or rules changed. Keep comments concise and
-  actionable, with the scenario, evidence, impact, and controlling rule when
-  relevant. Use PR-wide comments only for genuine PR-wide concerns.
+  the head, target, requirements, or rules changed. On GitHub post only
+  verified actionable findings caused or exposed by the PR, including regressions
+  in unchanged code reached by the change. Skip new comments when there are
+  none to post. Keep comments concise, with the scenario, evidence, impact,
+  and controlling rule when relevant. Use a general comment only for a PR-wide
+  concern. Include all verified findings and prior-finding outcomes in the Codex
+  report, identifying issues outside the PR separately.
 
 ## Completion and delivery gates
 
