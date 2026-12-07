@@ -14,15 +14,41 @@ and use its complete review and delivery contract.
 - For the default initial-review policy, review a newly posted
   `alice-labs/llm-api` PR once; for other configured repositories, review once
   when Abdullah Al Mansur is first mentioned for review in the parent or thread.
-- Apply the global authorization rule to new cycles and standing-workflow
-  triggers. A prior completion does not suppress an authorized re-review, even
-  when the PR head is unchanged. Ignore unrelated mentions, ineligible requesters,
-  and unverifiable PR URLs. Treat each included PR independently.
-- The owner's automatic Slack reviewer stops after two successful cycles per PR.
-  A later author request in Slack or a new commit cannot start cycle 3 or beyond.
-  For a later review, follow the user's separate instruction and the per-PR cycle
-  rules in `review-execution.md`. An authorized Slack reply for that manual
-  review goes to the specified thread.
+- The owner's automatic Slack reviewer can run up to three review cycles per PR,
+  including the initial review. Cycles 2 and 3 require a distinct, explicit
+  re-review request by the verified GitHub PR author in the original Slack
+  thread. New commits alone do not trigger a review. From cycle 4 onward, only
+  the user's separate direct instruction starts a full review. Apply the
+  per-PR cycle history and delivery permissions in `review-execution.md`.
+
+### Author requests after a zero-finding review
+
+Identify the PR, original thread and triggering message before choosing a
+response. A trigger has one outcome per PR: a full review or a historical
+status reply. If this trigger already has either outcome, verify its receipt
+or finish only its missing delivery, then stop processing that trigger. For
+a new trigger, reconcile any earlier unfinished review or delivery first.
+Then check the most recent completed review of that PR, its report and
+reviewed commit. A verified zero-finding result means full coverage, no open
+findings of any priority (including outside the PR), and no outstanding
+decision or evidence gap affecting the verdict. Zero GitHub comments, zero
+`must` findings, or an approval alone cannot establish this.
+
+If the previous result meets those conditions, answer the author once in the
+original Slack thread with the prior result, reviewed commit and a link to the
+review or report when available. Mention a relevant outstanding human sign-off
+if verified. Check the current PR head. If it differs, identify the newer head
+as unreviewed by this response. If it cannot be checked, qualify the reply as
+historical. This is a status reply even at the automatic cap. Record the trigger
+and verified Slack reply ID so redelivery cannot duplicate it. It consumes no
+review cycle, triggers no review reaction, and makes no GitHub write.
+
+If a zero-finding result cannot be established, run the usual authorized
+review when the cycle is eligible. Otherwise respect the cap. A direct request
+from the workspace owner for a review always takes the full review path,
+even on the same commit. For a request covering several PRs, evaluate them
+individually and identify any historical result separately in the combined
+Slack reply.
 
 ## Context and duplicate prevention
 
@@ -74,7 +100,7 @@ findings, linking their original discussions. Identify each outstanding human
 approval, who must give it when known, and what it gates. A verified reviewer
 approval can coexist with an outstanding code-owner sign-off needed for merge.
 Include verified findings of all priorities in the authorized Slack report.
-From cycle 3 onward, identify `should` and `low` PR-scoped findings by priority and
+From cycle 2 onward, identify `should` and `low` PR-scoped findings by priority and
 state that they received no new GitHub comment this cycle. Link earlier
 discussions when available. With zero new comments, say so even when findings
 remain open. Put verified issues outside the PR that need attention under
@@ -99,8 +125,10 @@ When the user's direct instruction or standing grant authorizes the Slack review
 
 Check the exact thread and cycle ledger before sending or retrying. For a repeated decision already raised, reference its existing discussion when needed without asking again. Aggregate by PR in a shared thread and verify the single reply, including its decision content.
 
-For several included PRs in one parent thread, send one completion only after all
-have complete mandatory reviews and verified required GitHub delivery. Send no
-completion after a mandatory review or posting failure. Clean reviews require
+For several included PRs in one parent thread, send one combined reply. Each
+PR receiving a full review must pass its mandatory review and GitHub delivery
+gates. Each historical result needs verified evidence of its own previous
+review and commit. Hold the combined reply while a required check or delivery
+is missing. Do not present a historical result as a current review. Clean reviews require
 full evidence and truthful wording; if the authorized wording would falsely claim
 comments were posted, obtain suitable wording instead of inventing filler comments.
