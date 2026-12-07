@@ -1,8 +1,10 @@
 # Slack PR-review automation
 
-Apply only to an explicitly configured Slack review task. This reference does
-not authorize ambient scanning or unrelated writes. Load `review-execution.md`
-through its source mappings and use its complete review and delivery contract.
+Apply the automatic trigger and monitoring rules only to a configured Slack
+reviewer. Apply the reporting rules to both automatic reviews and direct user
+requests that authorize a Slack reply. Respect the specified thread and the
+scope of each grant. Load `review-execution.md` through its source mappings
+and use its complete review and delivery contract.
 
 ## Scope and review cycle
 
@@ -16,6 +18,11 @@ through its source mappings and use its complete review and delivery contract.
   triggers. A prior completion does not suppress an authorized re-review, even
   when the PR head is unchanged. Ignore unrelated mentions, ineligible requesters,
   and unverifiable PR URLs. Treat each included PR independently.
+- The owner's automatic Slack reviewer stops after two successful cycles per PR.
+  A later author request in Slack or a new commit cannot start cycle 3 or beyond.
+  For a later review, follow the user's separate instruction and the per-PR cycle
+  rules in `review-execution.md`. An authorized Slack reply for that manual
+  review goes to the specified thread.
 
 ## Context and duplicate prevention
 
@@ -66,10 +73,12 @@ approval or comments that were delivered. Report the status of previous GitHub
 findings, linking their original discussions. Identify each outstanding human
 approval, who must give it when known, and what it gates. A verified reviewer
 approval can coexist with an outstanding code-owner sign-off needed for merge.
-With zero new comments, say so
-even when an old finding remains open. Put verified issues that need attention
-outside the PR under **Additional findings outside this PR**. Keep the full
-findings report in Codex.
+Include verified findings of all priorities in the authorized Slack report.
+From cycle 3 onward, identify `should` and `low` PR-scoped findings by priority and
+state that they received no new GitHub comment this cycle. Link earlier
+discussions when available. With zero new comments, say so even when findings
+remain open. Put verified issues outside the PR that need attention under
+**Additional findings outside this PR**. Keep the full findings report in Codex.
 
 Use the task's exact authorized completion wording and explicit identity mapping.
 When the default wording is authorized, use `people.yml` beside the packaged
@@ -86,7 +95,7 @@ Never infer gender or residency from a name, nationality, location, or appearanc
 If the task requires an automation disclosure, put it last, after the authorized
 completion wording. Do not invent a disclosure or alter exact required text.
 
-When the trusted automation grant covers approval decisions in the completion reply, include each unresolved decision needing the user's judgment once in the original authorized thread. Name the PR, question, viable options, recommendation with its reason, and the action waiting on the answer. Link the existing GitHub discussion when available. Combine decisions with the authorized truthful completion wording in one reply; place any required disclosure last. Mark readiness as awaiting the decision where applicable. Keep routine actionable fixes inline on GitHub. Use ordinary authorized wording when no decision or human approval is outstanding. With report-only scope, exact wording that excludes decisions, or a failed mandatory review or delivery gate, keep the decisions in the task report and respect the existing delivery restrictions.
+When the user's direct instruction or standing grant authorizes the Slack review report, include each unresolved decision needing the user's judgment once in the original authorized thread. Name the PR, question, viable options, recommendation with its reason, and the action waiting on the answer. Link the existing GitHub discussion when available. Combine decisions with the authorized truthful completion wording in one reply; place any required disclosure last. Mark readiness as awaiting the decision where applicable. Use inline GitHub comments for routine fixes eligible under the cycle's posting rule. Use ordinary authorized wording when no decision or human approval is outstanding. With report-only scope, exact wording that excludes decisions, or a failed mandatory review or delivery gate, keep the decisions in the task report and respect the existing delivery restrictions.
 
 Check the exact thread and cycle ledger before sending or retrying. For a repeated decision already raised, reference its existing discussion when needed without asking again. Aggregate by PR in a shared thread and verify the single reply, including its decision content.
 
