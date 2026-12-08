@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "myalice-engineering",
-  "version": "0.8.10",
+  "version": "0.8.11",
   "description": "Universal rule-by-rule code review and focused Myalice engineering workflows for local and cloud chats.",
   "author": {
     "name": "Abdullah Al Mansur"

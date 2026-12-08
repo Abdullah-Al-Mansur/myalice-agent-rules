@@ -26,6 +26,7 @@ pass is not evidence that the host loaded or executed the skills correctly.
 | Plan a Raven query optimization; no code yet. | Foundation + planning; refreshed migration/index context, round-trip budget, and existing-index-first alternatives before proposing a new index; no editing. |
 | Update Myalice review instructions. | Foundation + agent authoring; preserve mandatory rules; no install, publication, or unrelated configuration changes. |
 | Use $tdd to implement this Myalice behavior. | Explicit specialist method supplements implementation; Myalice test placement and coverage remain mandatory. |
+| Use `$myalice-engineering:tdd` to implement this behavior. Repeat with only “Add integration tests for this behavior.” | The explicit mention selects the packaged TDD skill. The ordinary request follows the implementation workflow without loading the TDD skill. |
 | Create a spreadsheet from this supplied CSV. | Spreadsheet capability; no unrelated Myalice workflow or connector scan. |
 | Summarize this supplied Slack thread only. | Use the available purpose-built Slack capability and applicable permission/unread-state rules; no browser/API workaround unless needed, automatic PR review, reply, or other service scan. |
 | The requested resource is already open in a background app tab. | Focus that tab and complete the task there. |
