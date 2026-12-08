@@ -1,13 +1,14 @@
 ---
 name: myalice-database-access
-description: Load for every Myalice diagnosis and before live PostgreSQL or MongoDB inspection, including deployed index and query-plan checks. Select the direct staging PostgreSQL profile or the required tunnel, verify the target, and use only read-only operations. Covers pgAdmin, Compass, mongosh, scripts, and iTerm2 passphrase prompts.
+description: Load for every Myalice diagnosis and before inspecting PostgreSQL, MongoDB, or Qdrant in staging or production, including deployed index and query-plan checks. Select the environment-specific dashboard, database profile, or tunnel and verify the target before read-only inspection. Covers pgAdmin, Compass, mongosh, scripts, and iTerm2 passphrase prompts.
 ---
 
 # Myalice database access
 
 ## Before a live inspection
 
-1. Identify the environment and database owner or cluster. For direct PostgreSQL
+1. Identify the environment and database owner or cluster. For Qdrant, follow
+   [Qdrant collections](#qdrant-collections). For direct PostgreSQL
    access use [the pgAdmin routes and profiles](references/postgresql-pgadmin.md). Staging
    Core and staging Raven/LLM connect directly in pgAdmin. Verify the saved
    staging endpoint and database for the requested owner; skip tunnel setup.
@@ -35,6 +36,19 @@ description: Load for every Myalice diagnosis and before live PostgreSQL or Mong
    If a required Mac, route, target or credential handoff is unavailable,
    report the missing prerequisite and continue independent work. Never bypass
    a required tunnel with a direct connection or a cloud runner's localhost.
+
+## Qdrant collections
+
+Use the dashboard for the requested environment. If the environment is unclear,
+confirm it before opening a collection.
+
+- [Live collections](https://a6c8f7d0-4956-4d9f-9c19-3de9447f9316.europe-west3-0.gcp.cloud.qdrant.io/dashboard#/collections)
+- [Stage collections](https://qdrant.stage.llm-api.myalice.ai/dashboard#/collections)
+
+Follow the workspace tab and sign-in rules. Verify the dashboard hostname
+against the selected link, including when reusing a tab, then inspect only the
+requested collections read-only. The tunnel commands below apply to other
+databases. If dashboard access fails, report the access step that failed.
 
 ## MongoDB access
 
