@@ -36,6 +36,11 @@ skills/myalice-agent-authoring/
 skills/multi-repo-worktrees/
   SKILL.md
   scripts/worktree_manager.py
+skills/tdd/
+  SKILL.md
+  agents/openai.yaml
+  tests.md
+  mocking.md
 ```
 
 The root manifest is the portable Agent Plugins 1.0 manifest. The
@@ -64,7 +69,7 @@ control.
 | Every Myalice diagnosis and any live MongoDB or PostgreSQL inspection, including connection setup on the owner’s Mac | `myalice-database-access` |
 | Isolated nested-repository changes | `multi-repo-worktrees` |
 
-The focused workflows are self-contained within this plugin and do not require
+The default engineering workflows are self-contained within this plugin and do not require
 Ponytail, Superpowers, or Matt Pocock's skill collection to be installed.
 
 ## Local authority and portable review execution
@@ -96,6 +101,12 @@ host must still have the plugin available and load it. An unavailable mandatory
 source or reviewer capability cannot silently become a successful review.
 
 ## Default workflows and optional capabilities
+
+To use the optional TDD skill, type `Use $myalice-engineering:tdd to implement this ticket.`
+On the owner's Mac, `$tdd` selects the standalone copy. The plugin's
+`skills/tdd/` directory mirrors `~/.agents/skills/tdd/` byte for byte.
+Both copies require explicit invocation. When interface design is in question,
+the skill refers to the separate `codebase-design` skill.
 
 Use the foundation plus the review workflow for any code review, and the
 applicable Myalice workflow for other Myalice engineering tasks. The package
