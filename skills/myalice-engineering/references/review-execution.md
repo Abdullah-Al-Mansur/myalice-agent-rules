@@ -181,6 +181,10 @@ test file and audit its name, owner, placement, consumers, and test counterpart.
 Evaluate each introduced symbol, abstraction, dependency, and configuration
 entry, including necessity, alternatives, and smallest coherent design.
 
+For a GitHub PR, reconcile the complete changed-path list and change types with the Git diff from the pinned merge base to the reviewed head. For deletions read the old path at the merge base. For renames account for both paths, including equivalent delete/add representations. Follow pagination to the end for changed files, submitted reviews, general PR comments, review threads (including resolved threads) and their replies. Recover truncated data from the pinned Git objects or the appropriate GitHub source. Record any remaining gap before claiming complete coverage.
+
+When a ticket spans multiple PRs, record which acceptance criteria or parts each PR owns. Distinguish behavior already present on the base, work delivered by this head, work assigned to a verified companion, and scope still unclear or unaccounted for. Cite the requirement and the code or test evidence on the relevant revision. A shared ticket key alone does not establish ownership or delivery. Flag a missing requirement on this PR when its scope and the gap are established.
+
 Keep database-operation records and the compatibility table required by their
 sources, rather than replacing them with “database checked” or “tests passed.”
 Database records retain trigger/frequency/cardinality, round trips, data reuse,
