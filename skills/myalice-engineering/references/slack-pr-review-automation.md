@@ -94,9 +94,18 @@ Reuse an existing valid approval by that account on the same head. Verify the
 approval state, reviewer, commit, and review ID on GitHub before recording or
 announcing approval. Approval does not authorize a merge.
 
-For an authorized Slack report, state the actual GitHub outcome and link to the
-approval or comments that were delivered. Report the status of previous GitHub
-findings, linking their original discussions. Identify each outstanding human
+When a Slack reply is authorized, send exactly one result in the original
+Slack thread for each completed review or re-review request. Send it as soon
+as all mandatory reviewer checks and any required GitHub delivery are verified,
+including when there are no findings or no GitHub writes are due. A later
+authorized review cycle gets its own reply. Open findings, pending human QA,
+and Product or code-owner sign-off belong in the report with what they gate.
+If the reviewer is explicitly required to run a staging retest, an unperformed
+retest is a missing reviewer check. A completed retest that reproduces the
+defect is evidence for a finding.
+
+State the actual GitHub outcome and link to any approval or comments delivered.
+Report the status of previous GitHub findings, linking their original discussions. Identify each outstanding human
 approval, who must give it when known, and what it gates. A verified reviewer
 approval can coexist with an outstanding code-owner sign-off needed for merge.
 Include verified findings of all priorities in the authorized Slack report.
@@ -106,8 +115,12 @@ discussions when available. With zero new comments, say so even when findings
 remain open. Put verified issues outside the PR that need attention under
 **Additional findings outside this PR**. Keep the full findings report in Codex.
 
-Use the task's exact authorized completion wording and explicit identity mapping.
-When the default wording is authorized, use `people.yml` beside the packaged
+For a completed review with no actionable findings, the default wording is
+“Reviewed — no actionable findings.” If findings remain and no new GitHub
+comment was due, say “Reviewed — no new PR comments” and report the findings.
+Use any truthful exact wording specified for that outcome by the task. Use
+the mapped “commented” wording only when a GitHub comment or discussion reply
+was actually posted. When that default applies, use `people.yml` beside the packaged
 reference, or an explicitly supplied verified mapping, for the parent-post author:
 
 | Explicit mapping | Default wording |
@@ -125,10 +138,8 @@ When the user's direct instruction or standing grant authorizes the Slack review
 
 Check the exact thread and cycle ledger before sending or retrying. For a repeated decision already raised, reference its existing discussion when needed without asking again. Aggregate by PR in a shared thread and verify the single reply, including its decision content.
 
-For several included PRs in one parent thread, send one combined reply. Each
+For a single request covering several PRs in one parent thread, send one combined reply. Each
 PR receiving a full review must pass its mandatory review and GitHub delivery
 gates. Each historical result needs verified evidence of its own previous
 review and commit. Hold the combined reply while a required check or delivery
-is missing. Do not present a historical result as a current review. Clean reviews require
-full evidence and truthful wording; if the authorized wording would falsely claim
-comments were posted, obtain suitable wording instead of inventing filler comments.
+is missing. Do not present a historical result as a current review.
