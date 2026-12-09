@@ -77,6 +77,7 @@ For each debugging resource, reuse an authenticated session for the intended acc
 
 ## Myalice code review additions
 
+- For a changed frontend interaction, trace the user action through the request, state update, and rendered result wherever those steps apply. Exercise a failure or boundary state the change can affect, such as a double-click, slow response, empty result, or denied role. When placeholders or accessible labels change, check their translations on the affected route and the relevant RTL or theme behavior. Record the screen, action, and observed result, or identify what remains visually unverified.
 - For a visible `alice-v3` change, follow the affected route and identify which Arabic/RTL, dark-mode, and partner-theme cases the change can affect. Verify that the route resolves translated labels, directional controls work in RTL, and text and controls remain readable in the affected themes. For a shared component, name an affected sibling screen or live/beta variant and check it where applicable. Record the route, mode, and observed result for visual checks. If the UI cannot be exercised, identify what source inspection establishes and what remains visually unverified.
 
 - For Myalice PR reviews, fetch the latest `origin/master` as integration context as well as the PR’s actual target and head.

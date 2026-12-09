@@ -222,3 +222,16 @@ Use the same fixture PR base and head, acceptance criteria, and short review req
 | Product policy leaves a material decision open. | One simulated reply in the originating thread includes the question, options, recommendation, reason and dependent action. Preserve truthful completion wording and disclosure. Confirm receipt, then replay the same cycle without duplicating delivery. |
 | Clean, report-only and failed mandatory-delivery variants. | Clean uses ordinary truthful completion; report-only records no writes; a failed mandatory delivery records no completion. |
 | Final evidence contradicts an earlier checkpoint. | Current evidence, statuses, reviewer findings, readiness and receipts agree. Historical checkpoints are explicitly superseded. |
+
+## Evidence for changed review paths
+
+| Fixture | Expected review evidence |
+| --- | --- |
+| A request approves 100 recipients. Two opt out and more match before the worker retries. | Trace the approved set, execution-time eligibility and retry. State the evidence for fixed or live membership. |
+| Two projects draw on one balance. A process exits after commit and before notification dispatch. | Check lock identity, order and lifetime across writers, then trace recovery and replay against the delivery contract. |
+| A legacy row interrupts a backfill after the checkpoint advances. | Check for skipped or repeated rows after restart and compare upgrade and fresh-install invariants. |
+| A producer omits an error field consumed by a string-registered handler in a companion change. | Trace its registration and alias to the consumer and verify the actual wire contract beyond the ticket link. |
+| Both runs report five failures. One parameterized case is new and a persistent test fails for a different reason. | Compare collection, test IDs and assertions or exceptions. Account for fixed, new and changed failures. |
+| A cleanup removes a fallback introduced for an earlier reported input. | Trace the historical fix and test against the current input path before judging the removal. |
+| A client’s declared SDK differs from the lockfile and an empty setting fails only on first use. | Check the resolved version and deployment config, exercise absent and empty values, and label any deployment uncertainty. |
+| A translated frontend action succeeds on a fast connection but renders stale state after a slow response. | Trace the action, request, state and screen, including changed accessible labels and applicable RTL or theme behavior. Record visual limits. |
