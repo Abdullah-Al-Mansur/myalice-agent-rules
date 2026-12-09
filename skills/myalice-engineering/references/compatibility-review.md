@@ -15,6 +15,9 @@ Apply this check to every code review, including PRs, branches, commits, uncommi
 - When changed code calls an existing nontrivial helper, open its definition and compare a known working caller where available. Verify units, argument flags, transaction or lock requirements, returned work, and which caller or callee owns each write, dispatch, or cleanup. If a helper defers persistence, trace the returned changes to the actual save. If it already sends an event, check whether the new caller sends it again. Use the documented contract or a focused test when there is no comparable caller.
 - When related changes cross a deployment boundary, check the old caller with the new service and the new caller with the old service. Include queued payloads and workers that can outlive a deployment. Record which combinations work, any required deploy order, and whether rolling back either side is safe. Use deployment evidence for the relevant environment before identifying a version as live. If only the merge is known, record the deployed version as unverified.
 
+- When a route, event, field, or task name changes, trace registrations, string-based dispatch, public aliases, and relevant companion PRs as well as direct callers. A shared ticket helps locate candidates. Confirm the dependency at the producer and consumer, including what the consumer does with an omitted field versus an explicit value on an error path.
+- When a change removes a guard, fallback, retry condition, or apparently redundant write, inspect the introducing fix and its regression test where available. Trace the original triggering input through the proposed code. Cite the earlier fix and current behavior when the failure can recur, or record the invariant that makes removal safe. If the history or test is unavailable, identify the limit.
+
 ## Required evidence in the review result
 
 For behavior-changing reviewed changes, include a compact table:

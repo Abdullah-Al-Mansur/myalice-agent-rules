@@ -234,6 +234,7 @@ confirmation. Never expand permission to avoid a genuine blocker.
   isolated harness if the test was added in the change. A file missing on base
   or a green CI job that skipped the case gives no baseline reproduction.
   Record unavailable QA evidence, skipped tests, and execution limits explicitly.
+- When comparing test failures, take the test command and selection from the repository configuration at the reviewed revisions. Record each relevant test ID, including parameters, whether it was collected, skipped, or run, and its failing assertion or exception on base and head. Classify new, fixed, persistent, or changed failures by identity and cause. Equal failure counts or a matching test name alone cannot establish an unchanged baseline.
 - An unavailable mandatory check is a review blocker. A broken local runtime is
   not automatically an author defect. Attempt safe available remedies within
   scope and continue independent checks; do not conceal remaining gaps.
