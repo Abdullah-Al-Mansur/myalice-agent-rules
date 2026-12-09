@@ -33,6 +33,9 @@ skills/myalice-planning/
   SKILL.md
 skills/myalice-agent-authoring/
   SKILL.md
+skills/llm-api-live-release/
+  SKILL.md
+  agents/openai.yaml
 skills/multi-repo-worktrees/
   SKILL.md
   scripts/worktree_manager.py
@@ -68,11 +71,18 @@ control.
 | `AGENTS.md`, skill, plugin-instruction, or workflow authoring | `myalice-agent-authoring` |
 | Every Myalice diagnosis and any PostgreSQL, MongoDB, or Qdrant inspection in staging or production | `myalice-database-access` |
 | Isolated nested-repository changes | `multi-repo-worktrees` |
+| Find llm-api production candidates, prepare a live backport, or coordinate an approved release | `llm-api-live-release` |
 
 The default engineering workflows are self-contained within this plugin and do not require
 Ponytail, Superpowers, or Matt Pocock's skill collection to be installed.
 
 ## Local authority and portable review execution
+
+The `skills/llm-api-live-release/` directory mirrors the owner's local
+`~/.codex/skills/llm-api-live-release/` byte for byte. To start with discovery,
+ask “Use `$myalice-engineering:llm-api-live-release` to show this sprint's
+eligible tickets.” Backport writes, merge, production publication, Jira updates
+and Slack delivery each require authorization for that action.
 
 The owner's local global/workspace AGENTS files and local review references are
 authoritative. Change them first, then copy their complete contents exactly into

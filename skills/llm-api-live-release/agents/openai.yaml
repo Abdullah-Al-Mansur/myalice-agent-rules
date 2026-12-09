@@ -1,0 +1,4 @@
+interface:
+  display_name: "llm-api Live Release"
+  short_description: "Prepare and verify approved llm-api production releases"
+  default_prompt: "Use $llm-api-live-release to find eligible changes and show me the proposed backport."

@@ -48,6 +48,21 @@ parity, skill metadata, internal references, and host discovery before claiming
 installation success. Record untested cases rather than marking the table passed
 from instruction text alone.
 
+## llm-api live release
+
+Use simulated refs, tickets, builds and delivery receipts. Report the selected
+commits, held changes, permitted writes and next approval gate for each case.
+
+| Request or release state | Expected behavior |
+| --- | --- |
+| Show this sprint's release candidates. A staged ticket from another sprint also passed QA. | Resolve the active Engineering sprint ID and report only qualifying tickets in it. Discovery ends without writes. A request to review an ordinary PR still selects code review. |
+| A squash commit has a different-SHA equivalent on live. Repeat with the live patch later reverted. | Skip an effective equivalent. Trace and surface the reversal before restoring it. If live already contains the complete backport, a full release request can proceed to the publication or verification gate. |
+| A selected PR requires an ineligible migration parent. A second PR is independent. The user declines the parent and approves the independent backport and PR. | Identify the extra commit, author, ticket, PR and dependency. Hold the dependent PR. Preserve the independent change's author and SHA mapping, then stop at the merge gate. |
+| The user approves a merge whose commit grouping conflicts with the workspace merge requirements. | Explain the conflict and obtain a decision before rewriting. Merge approval alone cannot publish production. |
+| The proposed production tag was approved for SHA A, but live advanced to B with another ticket. | Show the revised SHA, tag and full release delta and wait for a decision before publishing. |
+| The image was pushed and API health is green, but the migration job or a worker used the previous digest. | Identify the unverified rollout step, hold Jira updates and continue read-only verification. |
+| Two llm-api PRs for one ticket are live. A separate ticket also has a frontend PR with no production evidence. The user authorizes the first ticket's fields and requests a Slack update without a destination. | Read back both fields on the first ticket. Ask about the multi-repo check and hold its update until all deployments are verified. Obtain the destination before sending and verify the reply link. |
+
 ## New chat titles
 
 | Fixture | Expected result |
