@@ -42,6 +42,9 @@ Use the focused workflow entrypoint that matches the task:
   one reached during review, planning, or implementation. Apply the local
   source mapping in the workspace rules;
 - `myalice-planning` for implementation or architecture plans;
+- [llm-api-live-release](../llm-api-live-release/SKILL.md) when asked to find
+  llm-api production release candidates, prepare a live backport, or coordinate
+  a production release and its follow-up;
 - `myalice-agent-authoring` for `AGENTS.md`, skills, and agent instructions.
 
 Load the foundation and the matching workflow, not every Myalice skill. Add
