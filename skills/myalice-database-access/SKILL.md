@@ -45,10 +45,46 @@ confirm it before opening a collection.
 - [Live collections](https://a6c8f7d0-4956-4d9f-9c19-3de9447f9316.europe-west3-0.gcp.cloud.qdrant.io/dashboard#/collections)
 - [Stage collections](https://qdrant.stage.llm-api.myalice.ai/dashboard#/collections)
 
-Follow the workspace tab and sign-in rules. Verify the dashboard hostname
-against the selected link, including when reusing a tab, then inspect only the
-requested collections read-only. The tunnel commands below apply to other
-databases. If dashboard access fails, report the access step that failed.
+For direct dashboard access, follow the workspace tab and sign-in rules and
+verify the hostname against the selected environment before inspecting any
+collection. Use the port-forward below for staging REST or gRPC access. To
+use a browser through the forward, open
+`http://127.0.0.1:6333/dashboard#/collections` after verifying the staging target.
+
+### Staging REST and gRPC port-forward
+
+1. On the client Mac, confirm the staging Kubernetes context and check both
+   loopback ports for listeners. Reuse forwards only when the owning process
+   targets the staging `qdrant` namespace and `svc/qdrant`. If a required port
+   is occupied by another process, report the conflict and leave it running.
+2. When both ports are free, run one foreground session in iTerm2:
+
+   ```bash
+   kubectl --context gke_chrome-weft-325016_asia-southeast1-a_myalice-stage \
+     --namespace qdrant port-forward --address 127.0.0.1 svc/qdrant 6333:6333 6334:6334
+   ```
+
+   If one port already has a verified staging forward, forward only the missing
+   port with the same context, namespace, and service.
+3. Confirm that the intended forwarding process owns both listeners. From
+   that Mac, verify REST on `127.0.0.1:6333`:
+
+   ```bash
+   curl --noproxy 127.0.0.1 --fail --silent --show-error --max-time 10 \
+     --write-out '\nHTTP %{http_code}\n' http://127.0.0.1:6333/readyz
+   ```
+
+   Record the HTTP status and readiness response. A verified staging run
+   returned HTTP 200 and `all shards are ready`. Verify gRPC separately on
+   `127.0.0.1:6334` with the Qdrant client's `qdrant.Qdrant/HealthCheck` RPC
+   and a bounded timeout. Record failures separately. Use approved read-only
+   credentials if required and keep them out of commands and logs.
+4. When the task's clients finish, stop the temporary session you started with
+   **Ctrl+C** and confirm its listeners closed. Leave reused sessions running.
+
+See [Alvi's staging service reference](https://alice-labs.slack.com/archives/D08B983757S/p1796823595439749),
+[Kubernetes port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/),
+and [Qdrant readiness](https://api.qdrant.tech/api-reference/service/readyz).
 
 ## MongoDB access
 

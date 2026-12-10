@@ -93,8 +93,8 @@ as an authoring source or overwrite an unpublished local rule with remote `main`
 
 The `skills/myalice-database-access/` directory mirrors the owner’s local
 `~/.codex/skills/myalice-database-access/` directory byte for byte. Diagnosis loads
-the skill at startup. For Qdrant, the skill lists the read-only collections
-dashboard for each environment. For PostgreSQL and MongoDB, verify the client
+the skill at startup. The skill lists the Qdrant dashboards and the staging
+port-forward for REST and gRPC. For PostgreSQL and MongoDB, verify the client
 route on the Mac before querying. Run any required tunnel command in a visible
 iTerm2 tab so the owner can enter a key passphrase when prompted.
 
