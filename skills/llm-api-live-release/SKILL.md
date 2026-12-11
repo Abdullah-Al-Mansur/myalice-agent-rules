@@ -1,6 +1,6 @@
 ---
 name: llm-api-live-release
-description: Find eligible Myalice llm-api tickets, backport approved master commits to live, and coordinate production releases, Jira updates, and Slack replies through explicit approval.
+description: Find eligible Myalice llm-api tickets, map backport dependencies, and coordinate explicitly approved production releases from live or a separate release branch, with Jira and Slack follow-up.
 ---
 
 # llm-api live release
@@ -17,7 +17,34 @@ Refresh and pin `origin/master` and `origin/live`. Map each linked PR to the com
 
 ## 2. Resolve prerequisites and select the backport
 
-Check migration parents, code dependencies and semantic conflicts even when a cherry-pick applies cleanly. For each required extra commit, show its SHA, source PR link, author, Jira key and link when available, current eligibility, and the concrete dependency. Ask which extras to include if their tickets are ineligible or unverified. If the user declines a prerequisite, hold its dependents and continue with independent approved changes.
+Trace direct and transitive migration and code dependencies. Compare with the
+intended release base even when a cherry-pick applies cleanly. Distinguish a
+patch conflict from an actual compile-time, runtime, data, or deployment
+prerequisite. When the selection needs extra commits or conflicts, report each
+requested change and each implicated commit with its full SHA, source PR link,
+author, Jira key and link, current Jira status, QA Status, Deployment Status,
+eligibility, and the concrete dependency or conflict. Mark unavailable values
+as unverified. Show which requested changes can ship independently.
+
+Use a popup or chat to ask which option to take. Offer to hold the affected
+changes until the prerequisites are ready, include explicitly approved
+prerequisites, or prepare only the requested changes on a **separate release
+branch** and defer the other commits. Offer the separate-branch option only for
+changes shown to work without the deferred commits. A clean cherry-pick alone
+cannot establish that. Check the affected flows and run focused tests against
+the proposed release base. If a required behavior still depends on a deferred
+commit, hold that change and continue with any independent approved changes.
+
+Evaluate migration prerequisites separately. Before recommending inclusion,
+verify the full revision chain against the proposed release base, the commit's
+schema and data effects, the supported upgrade path, compatibility with
+workloads that run before and during rollout, and recovery or rollback. Check
+whether the prerequisite is migration-only. Report any bundled application
+changes as separate scope for the decision. Keep migration changes in dedicated
+commits ahead of dependent application changes. Report the evidence and any
+risks before taking a migration. Ask for explicit approval to include an
+ineligible or unverified migration prerequisite. Hold the dependent changes
+if migration safety cannot be established or the prerequisite is declined.
 
 Show the exact proposed commit set and obtain any missing authorization to create the backport commits. A fix absent from master needs a separate decision.
 
@@ -29,11 +56,43 @@ Verify the exact commit list, full diff, migration chain and focused tests. With
 
 If approved, refresh the PR head and base, revalidate the selected changes and apply the workspace merge requirements. If commit-count or grouping rules conflict with preserving the approved commits, explain the conflict and ask before rewriting. If the current workflows would publish production as a consequence of merging, surface that consequence and obtain the production decision before triggering it. Verify the merge and resulting live SHA.
 
+### Separate release branch
+
+For the separately approved option, start an isolated branch from the
+verified currently deployed production commit. Check the current repository
+and deployment workflows for support of a production tag at a commit outside
+`live`. If the workflow cannot publish that commit, report the blocker.
+Show the proposed branch, base SHA, exact selected commits, and any approved
+migration prerequisites. Preserve source authorship and map each source SHA to
+its backport SHA. Verify the full diff, migration chain, and focused checks
+for build and affected behavior on that branch. Push only after the user
+authorizes pushing that branch. For a conflict that needs a fix absent from
+master, get a separate decision before changing the patch.
+
+Use that branch's verified head at the production approval gate in step 4.
+Record the deferred dependencies and the out-of-branch release so a later
+release from `live` can account for the shipped changes. When prerequisites
+become eligible, reconcile the branches by effective changes and seek
+authorization for any new backport or merge. Before a later production
+release, check that its full delta preserves the still-intended changes
+shipped from the separate branch or explicitly accounts for their removal.
+
 ## 4. Ask before publishing production
 
-After the merge, ask **“Should I create the production release from `live`?”** Show the proposed next production tag, exact live SHA and **all** changes since the previous production release, including unrelated changes already on live.
+Once the selected changes are verified on `live` or the approved separate
+release branch, ask **“Should I create the production release from this branch?”**
+Name the branch, proposed next production tag, exact release SHA, exact
+currently deployed production SHA, and **all** changes between them. Include any
+unrelated changes, deferred prerequisites, and production image expected from
+that SHA. Approval to prepare or push the branch does not authorize the tag
+or release.
 
-If approved, refresh `origin/live`, production tags and release history. Reconcile the exact tag, SHA and full delta with the approval. If they changed, present the revised scope for a decision. Follow the repository's current tag convention and publish the approved tag and GitHub release at the verified SHA. If one already exists, verify its target and finish only the missing authorized action.
+If approved, refresh the chosen branch, `origin/live`, the deployed revision,
+production tags and release history. Reconcile the exact tag, release SHA,
+deployed SHA and full delta with the approval. If they changed, present the
+revised scope for a decision. Follow the repository's tag convention and publish the
+approved tag and GitHub release at the verified SHA. If one already exists,
+verify its target and finish only the missing authorized action.
 
 Follow the release image through build and registry push. Verify the successful pre-deploy migration job used that image, all expected production workloads completed rollout and are ready on the release image, and the production API passes its health check. Correlate the tag and SHA with the immutable image digest and deployment evidence. Report the exact failed or unavailable check and hold production-success claims and Jira updates until verification succeeds.
 
@@ -46,3 +105,8 @@ List multi-repo tickets separately and ask **“Should I check the other PRs and
 ## 6. Ask before posting to Slack
 
 Ask whether the user wants a Slack update and where to post it. Reuse the exact thread if the user already specified it and authorized the reply. Keep the message short. Include the release link, verified rollout and migration results, and which tickets changed or were held and why. Verify delivery in the authorized destination and return the message link.
+
+Use the workspace greeting preference for a new Slack post or the first
+message sent from the user's account in an existing thread. When salam is
+appropriate, use “Assalamu alaikum wa rahmatullah.” Start subsequent replies
+in that thread directly with the update.
