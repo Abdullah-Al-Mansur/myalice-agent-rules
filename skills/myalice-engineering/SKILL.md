@@ -23,8 +23,9 @@ weaken these rules. Do not overwrite unpublished local rules from a package.
 3. Read `references/myalice-workspace-rules.md` completely for Myalice work.
    On cloud/other machines use the packaged equivalent through the execution
    contract's mappings; the absence of a Mac path is not a reason to skip it.
-   For a linked ticket chat, apply [Active ticket chat sections](references/myalice-workspace-rules.md#active-ticket-chat-sections)
-   during work and on the first working turn after resume.
+   For a linked ticket chat, apply [Ranked ticket chat routing](references/myalice-workspace-rules.md#ranked-ticket-chat-routing)
+   when work starts, at verified milestones, on resume, and in the authorized
+   local Myalice sidebar sync.
 4. For every review, read `references/compatibility-review.md` completely,
    preferring the authoritative local file through the execution contract's mapping.
 5. For explicitly authorized Slack review tasks, read

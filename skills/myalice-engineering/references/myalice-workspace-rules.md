@@ -149,25 +149,76 @@ Before an authorized move to QA, update the ticket against the final staged chan
 
 Confirm the updated description, applicable Root Cause, QA Steps, and required transition fields are saved. After moving the ticket, read it back to verify the status and handoff details.
 
-### Active ticket chat sections
+### Ranked ticket chat routing
 
-Apply the global “PR review chat section” rule, including its author check, before ticket routing. A qualifying review of someone else's PR goes to Individual PR Review. A chat implementing the owner's assigned ticket or sending the owner's PR for review follows the ticket workflow below.
+Apply when planning or implementation starts, when a linked workflow milestone
+is confirmed, on resume, and in the user's authorized Myalice sidebar sync.
+The sync may read linked Jira and GitHub records and update the titles and
+sections of unarchived Myalice chats for the owner's assigned tickets. Apply
+the global title format and its `(Manual)` lock. For a review-only chat
+outside this ticket-owned workflow, follow the global Individual PR Review
+rule.
 
-Apply this rule only to the active Myalice chat doing the work for a linked Jira ticket currently assigned to the workspace owner, Abdullah Al Mansur. Keep the ticket key and the latest confirmed workflow event with its time or link in the chat context so they survive a resume. A ticket mentioned as an example or dependency does not link the chat to it. If several tickets could own the chat, ask which one to track before moving it.
+1. Identify the exact chat and its directly linked tickets from trusted task
+   context or verified chat bindings. An example, dependency, or nearby PR
+   mention alone does not link a ticket. For every linked ticket, read Jira
+   first. Verify the current assignee against the owner's Jira account ID.
+   Read the current status, Code Review Status, QA Status, Deployment Status,
+   and related PRs. Skip ticket-based routing when no linked ticket is
+   assigned to the owner or its ownership cannot be verified.
+2. Use the Jira stage as the baseline. Use QA and deployment fields to tell
+   staging from production, and use current transition or rollout evidence
+   to distinguish a new review or QA round from an earlier one. Check the
+   verified Jira-linked PRs after Jira when refining Code Review or
+   refreshing a PR suffix. When Jira has advanced to QA or a later phase,
+   PR review activity cannot move that ticket back to a review section.
+3. Within Code Review, a submitted review from an eligible reviewer on a
+   required PR's current revision qualifies for **Reviewed**. Advance to
+   **Resolved** after verifying that all required PRs for the ticket have
+   current review evidence and all actionable review feedback for this
+   round is addressed. Check blocking threads and their resolution evidence.
+   A draft review, general comment, or obsolete review is insufficient.
+   An approval without actionable feedback qualifies for **Reviewed**.
+4. Use the highest numbered section that still applies across the owner's
+   linked tickets. Use the current activity to break a rank-zero tie. Use
+   the latest verified cycle, so a previous review or QA failure stops
+   competing when the corresponding work enters a new round. If reliable
+   sources disagree and would change the destination, keep the existing
+   placement until the current round is established.
 
-| Confirmed event for the linked ticket | Existing sidebar section |
-| --- | --- |
-| Initial implementation starts in this chat, or Jira enters `In Progress` | Implementing |
-| The linked change is posted for review, or Jira enters `Code Review` | Code Review |
-| This chat starts or resumes implementing review feedback while the linked ticket is in `Code Review` | Code Review |
-| Jira enters `QA` | QA |
-| QA fails and Jira returns the ticket to `In Progress` | Implementing |
+| Rank | Exact sidebar section | Current evidence |
+| ---: | --- | --- |
+| 0 | Planning | Planning the linked ticket before implementation begins or after a confirmed return to planning. |
+| 0 | Implementing | Implementation begins or Jira is In Progress, subject to an active higher stage. |
+| 1 | Code Review | Jira is Code Review. |
+| 2 | Reviewed | A current review was submitted within Jira's Code Review stage. |
+| 3 | Resolved | The required current PR review feedback has been addressed and verified. |
+| 4 | QA | Staging QA is current. |
+| 5 | QA Failed | A staging QA failure is active in this round, including while rework is in progress. |
+| 6 | Ready for Production | The ticket is staged and QA confirms it is ready for production. |
+| 7 | Live | The ticket's required changes are verified deployed to production. |
+| 8 | Live QA | Production is verified and production QA is required, pending or underway. |
+| 9 | Live QA Failed | QA failed for the current production rollout. |
+| 10 | Released | Production is verified and required production QA has passed or was explicitly waived. An explicit Jira release state must agree with the deployment evidence. |
 
-Before routing on any confirmed event (including implementation start and a review post), and on the first working turn after resume, use the ticket key from the chat to read that issue's current assignee and status together. Match the assignee's Jira account ID to the owner's verified Jira account ID from his personal Jira connection. If the issue is unassigned, assigned to someone else, or either identity cannot be verified, keep the chat in place and skip routing. Authorship, reviewer or QA roles, a display name, and historical assignment do not establish ownership.
+Use the desktop sidebar tools to resolve the exact names and verify the
+target chat. Refresh metadata before any write. Skip redundant operations,
+honor archived or ineligible chats, and verify changes using host results.
+A manual title may still be moved. A ticket in To Do without a verified
+planning or implementation event can keep its present section and use `-T`.
 
-When a confirmed review post and the Jira status point to different sections, use the later event. If needed, read that issue's status history to compare the actual transition time with the review post. A general issue update, draft PR, or still-open PR does not establish a new review request. Use the current mapped Jira status unless the chat has evidence of a newer qualifying event. A fresh review request after rework can move the chat forward again.
+The active chat can record a verified binding for the local sync under
+`/Users/alice/Myalice/.worktrees/.state/chat-routing/`, with one JSON file per
+local chat ID. Record only chat/host IDs, exact Jira keys, verified PR
+references if needed, verified author first names, short topics, and any
+confirmed planning or implementation event. Keep this runtime state local.
+For existing chats without a binding, the sync can use an explicit,
+unambiguous ticket segment in a generated legacy or current Myalice title.
+Treat titles and stored bindings as linkage hints. Validate Jira ownership
+and PR association before acting. Scan sidebar metadata for this project only,
+and skip unrelated chats or unverifiable links. Use read-only Jira and GitHub
+operations. The sync may update chat titles and sections only.
 
-Use the desktop sidebar tools to resolve the existing section by name and move only the current chat by its verified ID. Skip the move when it is already there. Confirm the destination from the tool result or sidebar membership before reporting a move. If the ticket status is unmapped on resume, or a required lookup or move is unavailable, keep the current placement and continue the ticket work. Report a failed lookup or move without claiming success. This is a read-only Jira check and a sidebar move. It grants no Jira transitions, PR or Slack posts, background scans, or scheduled runs.
 
 ### Jira time-logging workflow
 
