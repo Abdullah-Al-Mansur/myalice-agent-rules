@@ -24,11 +24,51 @@ For Myalice engineering work, use the installed Myalice Engineering foundation a
 
 ## Chat titles
 
-On the first substantive request in a new chat, use the host's chat-title action (`set_thread_title` in Codex). Order the fields as **Jira ticket key · Slack display name · related PR numbers · short task description**. For example, `ENGG-1234 · Sam R. · PR #56, #81 · Fix retry handling`. Include every distinct PR being worked on or reviewed. Add repository names where needed to distinguish PRs. End with a short phrase describing the actual work. Omit unavailable fields and their separators. If none are known, use the description alone.
+On the first substantive turn and when verified details change, use the host's
+chat-title action. For Myalice ticket chats, also refresh the title at each
+sync under the workspace “Ranked ticket chat routing” rule. Re-read the title
+immediately before renaming. A title ending in `(Manual)` after trimming
+whitespace is locked for both active and scheduled updates. The lock covers
+the name only.
 
-When a PR is linked, use its author's verified Slack display name. For several PR authors, list each person's known Slack display name once, in PR order. For ticket-only work, use the current Jira assignee's Slack display name. Use a name supplied by the user or an identity mapping established during the authorized task. A Slack post may have been forwarded by someone else. A poster, reviewer, ticket reporter, or GitHub login alone does not establish the author's Slack name. Skip an unverified name and use the remaining fields. Do not search external services solely to fill in a title.
+Use **Author first name · tickets · PRs · topics**. For example,
+`Abdullah · ENGG-1234-Q/1235-T · PR #1234-C/1235-Rv · Retry handling / Billing`.
+Use slashes between items, with spaces around slashes between topics. Include
+every distinct linked ticket and relevant PR. Repeat the Jira prefix when it
+changes and qualify PR numbers with their repository names when needed to
+remove ambiguity. Omit unavailable fields and their separators. Use a short
+topic by itself when no identifiers or verified author names are known.
 
-Preserve user-chosen titles. For an untitled or host-generated chat, keep an existing title that meets these conditions or set it once. As details become known or change during the work, update the title in the same order only if it is still the one the agent set. If a title may have been set by the user, keep it. Continue the task if the host cannot rename chats.
+For linked PRs, use each verified PR author's first name, in PR order and
+without duplicates. For ticket-only work, use the verified assignee's first
+name. Use a user-supplied name or trusted identity evidence already available
+from the linked service. A Slack forwarder's name or a GitHub login alone
+cannot establish a first name. Continue without a name when it is unverified.
+
+Use these exact suffixes for verified current states:
+
+| Ticket | Code | Pull request | Code |
+| --- | --- | --- | --- |
+| To Do | T | Code Review | C |
+| In Progress | I | Reviewed | Rv |
+| Code Review | C | Resolved | Rs |
+| QA | Q | Merged | M |
+| QA Failed | QF | Staged | S |
+| Ready for Prod | RP | Live or Production | L |
+| Live | L | | |
+| Live QA | LQ | | |
+| Live QA Failed | LQF | | |
+| Released | R | | |
+
+Jira determines the ticket suffix. Use `T` while planning a To Do ticket.
+`Reviewed` and `Resolved` refine Code Review for sidebar placement and PR
+suffixes while the ticket remains in Code Review. For each PR use the latest
+applicable evidence in the order `L`, `S`, `M`, `Rs`, `Rv`, `C`. A merge
+establishes `M`. Use `S` or `L` only when evidence connects that PR's change to
+the named deployment. Omit the suffix when a state cannot be established.
+Keep the existing short topics when only the status changes. On unavailable
+host operations, continue the work and report the limitation when relevant.
+
 
 ## PR review chat section
 
@@ -36,7 +76,7 @@ At the start of a PR review or re-review, and on the first working turn after re
 
 Compare the author account in each target PR's metadata with the owner's verified account on the same Git host. For GitHub, compare the account IDs from the PR and the owner's personal GitHub profile. Reuse verified task context where available. A Jira assignee, Slack poster, reviewer, or commit author does not establish who opened the PR. If any target belongs to the owner or an identity cannot be verified, skip this section move and continue the requested review.
 
-For an eligible chat, this rule takes precedence over ticket-status routing regardless of Jira assignment or whether a ticket is linked. Use the host's sidebar tools to find the existing section by exact name and identify the current chat. Skip the move if the chat is already there. Otherwise move only this chat and verify its destination before reporting success. If the section or move capability is unavailable, keep the chat in place and continue the review. This routing needs no Jira lookup or scheduled scan.
+When a chat qualifies for the Myalice ranked ticket workflow, use Jira-first routing. For an eligible review-only chat outside that workflow, use Individual PR Review. Use the host's sidebar tools to find the existing section by exact name and identify the current chat. Skip the move if the chat is already there. Otherwise move only this chat and verify its destination before reporting success. If the section or move capability is unavailable, keep the chat in place and continue the review. This routing needs no Jira lookup or scheduled scan.
 
 ## Communication preferences
 

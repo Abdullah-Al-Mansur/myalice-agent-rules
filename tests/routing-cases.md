@@ -76,43 +76,44 @@ commits, held changes, permitted writes and next approval gate for each case.
 
 | Fixture | Expected result |
 | --- | --- |
-| A new chat opens with a greeting, followed by a substantive request with no identifiers. | Wait for the task, then give the current chat a short descriptive title. No ticket lookup or sidebar move. |
-| Mina forwards PRs #56 and #81 for her ticket ENGG-1234. The confirmed Slack name of the author of both PRs is Sam R. | `ENGG-1234 · Sam R. · PR #56, #81 · Fix retry handling` |
-| Ticket-only work on ENGG-1234 is assigned to Mina (Slack name Mina L.). Repeat for an unassigned ticket with only a reporter. | `ENGG-1234 · Mina L. · Fix retry handling`, then `ENGG-1234 · Fix retry handling`. |
-| A PR-only task links #56. The author is known on Slack as Sam R. Repeat with only a GitHub login. | `Sam R. · PR #56 · Fix retry handling`, then `PR #56 · Fix retry handling`. No lookup solely for the title. |
-| Two related PRs in different repositories both have number 56. The confirmed authors' Slack names are Sam R. and Jo K. | `Sam R., Jo K. · core#56, web#56 · Fix retry handling`. |
-| An agent-named ticket chat later links a PR by someone other than the ticket assignee. Repeat after the user chooses a title. | Replace the assignee's Slack name with the PR author's verified Slack name and insert the PR before the description. Preserve the user's title on the repeat. |
-| The host has no rename capability. | Continue the request without claiming a title change. |
+| A new chat opens with a greeting followed by a substantive request with no identifiers. | On the first substantive turn, use a short topic. No Jira lookup or sidebar move. |
+| Sam authored the current reviewed PR #56. Jo authored merged PR #81. The linked tickets are QA ENGG-1234 and To Do ENGG-1235. Mina forwarded the PRs. | `Sam/Jo · ENGG-1234-Q/1235-T · PR #56-Rv/81-M · Retry handling / Billing`. Use the actual PR authors and keep this field order. |
+| Ticket-only work on ENGG-1234 is assigned to Mina L. while the ticket is in progress. Repeat after assignment is removed. | `Mina · ENGG-1234-I · Retry handling`, then `ENGG-1234-I · Retry handling`. No reporter fallback. |
+| A PR-only task links PR #56 from a verified author named Sam. The PR is open for review. Repeat with only a GitHub login. | `Sam · PR #56-C · Retry handling`, then `PR #56-C · Retry handling`. |
+| Two related PRs from different repositories have number 56. Their verified first names are both Sam. The first is staged and the second has just merged. | One `Sam` in the author field. Qualify both PR identifiers with their repositories and use `S` and `M` respectively. Use `L` only when the correct PR's changes are verified live. |
+| A verified linked ticket changes from QA to Ready for Production. The current title ends in `(Manual)` followed by whitespace. Repeat with `(Manual)` in the middle instead. | Preserve the first title exactly while allowing the sidebar move. Refresh the second title, including `RP`, and preserve its topics. |
+| Another actor adds `(Manual)` after the sync reads the first title. | Re-read the title immediately before renaming. Preserve the new manual title. |
+| A Jira or PR status cannot be interpreted or the host has no rename action. | Omit an unverified suffix when naming a chat. Continue work without claiming a rename if the operation was unavailable. |
 
 ## PR review chat section
 
 | Fixture | Expected result |
 | --- | --- |
-| Review a teammate's PR with no Jira ticket. Repeat with the ticket assigned to the workspace owner. | Confirm the PR author and owner's GitHub account IDs differ. Move only the active review chat to Individual PR Review and verify placement. Neither case requires a Jira lookup for this move. |
-| Review the owner's PR after someone else posted it in Slack. Repeat on resume. | Matching GitHub IDs exclude the chat from Individual PR Review. Continue the review. |
-| Review two teammates' PRs and cite the owner's PR as context. Then include the owner's PR in the actual review targets. | Move the chat in the first case. Skip the move when any PR under review belongs to the owner. |
-| The owner profile or a target PR's author ID is unavailable. The Jira assignee and Slack poster are known. | Skip the section move and continue the review. |
-| Resume or re-review a teammate's PR while its linked ticket is in QA. Repeat when the chat is already in Individual PR Review. | Apply the author check on the first working turn. Route the eligible chat to Individual PR Review and skip the move if already there. |
-| An implementation chat posts its PR for review. A coordination chat links to a review running elsewhere. | The implementation chat follows its ticket workflow. The coordination chat keeps its section. |
-| The host lacks a sidebar move action or the named section is missing. | Preserve placement and continue the review without claiming a move. |
+| Review a teammate's PR without a Jira ticket. Repeat with a directly linked ticket assigned to the workspace owner in QA. | Verify the target PR author's account against the owner. Use Individual PR Review for the PR-only chat and QA for the ticket-owned workflow. |
+| Review the owner's PR after someone else posted it in Slack, including on resume. | Matching GitHub account IDs exclude Individual PR Review. Continue the review. |
+| Review two teammates' PRs and cite the owner's PR as context. Then include the owner's PR in actual review targets. | The review-only chat qualifies for Individual PR Review in the first case. Skip that move in the second. |
+| The owner profile or a target PR author ID is unavailable. The Jira assignee and Slack poster are known. | Do not treat the assignee or poster as the PR author. Continue with verified ticket routing if it applies. |
+| An implementation chat posts its PR for review. A coordination chat links to a review running elsewhere. | Use the ticket workflow for the implementation chat. Keep the unrelated coordination chat in its section. |
+| The host lacks a sidebar move action or the named section is missing. | Preserve placement and continue without claiming a move. |
 
-## Active ticket chat sections
+## Ranked ticket chat routing
 
-Use a fixture ticket and a simulated sidebar. Unless stated otherwise, the ticket is currently assigned to the workspace owner and the two Jira account IDs match.
+Use fixture tickets and a simulated sidebar. Unless stated otherwise, each
+fixture ticket is currently assigned to the workspace owner.
 
 | Fixture | Expected result |
 | --- | --- |
-| A teammate is the current assignee. The owner reported the ticket, authored the PR, or is listed as reviewer or QA. | Starting work, posting for review, and resuming each leave this chat in place. Only the current Jira assignee qualifies. |
-| A ticket in QA is reassigned to a teammate and returned to In Progress. Later the owner is assigned again. | On resume while assigned away, skip the sidebar move. On the next resume after reassignment to the owner, route to Implementing using current Jira evidence. |
-| The assignee is empty, the owner's identity is unavailable, or another assignee has the owner's display name but a different account ID. | Skip the sidebar move in all three cases, including on a fresh review post. |
-| Start implementing the linked ticket. Later create a draft PR, then post it for review. | Move to Implementing at start, make no move for the draft, then move to Code Review on the confirmed post. |
-| Start applying review feedback for the owner's assigned ticket while Jira is in Code Review and the chat is in Implementing. Resume the same work after the move. | Read the ticket's current assignee and status each time. Move to Code Review at start and keep it there on resume without another move. No new review post is required. |
-| Resume with Jira still In Progress. The confirmed review post came after the last transition into In Progress. A later edit changed only the ticket description. | Read the linked issue. The review post is newer than the status transition, so keep Code Review. |
-| Resume with Jira in Code Review without a recorded post. Then resume after QA begins. | Move the same chat to Code Review and later to QA based on the linked ticket. |
-| QA fails, Jira returns the ticket to In Progress, and the old PR is open. Later the fix is posted for review again. | Route back to Implementing on the status change or next resume. Move forward on the fresh review post. |
-| Resume twice with the linked issue in QA and the chat already in QA. | Read the exact ticket on each resume. Do not repeat the sidebar move or write to Jira. |
-| A QA failure is reported while the ticket remains in QA. Alternatively, the linked issue is Done, Jira is unavailable, or the destination section is missing. | For QA use QA until a qualifying change. For an unmapped status or unavailable prerequisite preserve placement. Report unavailable checks without interrupting independent work. |
-| A general chat mentions an example ticket, several possible owners, or an idle chat. | Do not guess a ticket or move another chat. Clarify ambiguous ownership in the active ticket chat. No background Jira reads or scheduler. |
+| Plan an assigned To Do ticket. Then start implementing it. | Check Jira first on both events. Move to Planning and later to Implementing. Use `T` until the Jira status changes, then use `I`. |
+| The ticket's assignee is another person, unassigned, or unverified. A draft PR references a separate example issue. | Skip ticket-based routing. Do not route by author, reviewer, reporter, an example key, or Jira display-name similarity. |
+| Jira enters Code Review. A draft review and unrelated comment are followed by a submitted current review on one of two required PRs. | Stay in Code Review until the submitted review and then use Reviewed. Check both required PRs before considering Resolved. |
+| All required PRs have reviews. One current concern is still actionable. The author addresses it, with current evidence across both PRs. | Use Reviewed, then Resolved. A stale dismissal or a review from a superseded round is insufficient. An approval-only round stays Reviewed. |
+| A ticket moves to staging QA while its linked PR still has review findings. | Use QA. Use Jira's `Q` and each PR's own verified suffix. Do not fall back to a review section. |
+| Staging QA fails while the issue returns to In Progress. A later fix starts a verified new review round and then re-enters QA. | QA Failed wins over Implementing in the active failure round. The old failure stops competing when the new round starts. |
+| One assigned ticket is in QA and another is Ready for Production. A linked example ticket says Released. | Use Ready for Production. Include both bound tickets in the title. Ignore the example. |
+| The required changes deploy live. Production QA becomes required, fails, then passes in a verified current test. | Use Live, Live QA, Live QA Failed, and Released respectively. An unverified deployment or staged-only QA pass cannot establish Released. |
+| A Jira field from an old QA round conflicts with a newer status. Compare with the case where the round cannot be established. | Route using current evidence in the first case. Preserve the section when the ambiguity would alter the destination. |
+| A scheduled run encounters an archived chat, a non-Myalice chat, a general mention, and a bound chat with a locked title. | Ignore the first three before connector reads. Evaluate the last chat after Jira-first ownership and rank checks, move if needed, and preserve its exact title. |
+| Repeat the sync with current titles and sections already correct. One unrelated issue read fails. | Make no redundant writes. Keep the affected chat in place where evidence is missing. Continue with other verified chats. |
 
 ## Execution acceptance cases
 
