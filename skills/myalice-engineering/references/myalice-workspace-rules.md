@@ -138,6 +138,17 @@ Engineers set `QA Required`; the QA team decides whether `QA Not Required` appli
 
 Do not skip statuses in this flow. If a required field value cannot be safely inferred, ask the user for it before transitioning the ticket.
 
+### QA handoff
+
+Before an authorized move to QA, update the ticket against the final staged change and review the saved handoff before transitioning.
+
+- **Description.** State the problem or requirement, what the staged change does, and the acceptance criteria QA should verify. Keep relevant scope and implementation PR links current.
+- **Root Cause.** For a bug, refresh the field with the latest evidence and follow the Root Cause rule above. For other work, explain the reason for the change in the description.
+- **QA Steps.** Give numbered, reproducible steps with the staging entry point, any required setup or feature flag, and the expected result. Cover the original failure for a bug and the affected edge cases where relevant. Record what has already been verified and any limits QA should know about.
+- **Handoff details.** Include applicable deployment or build evidence, dependencies, and required test roles or data references. Keep secrets and unnecessary customer data out of the ticket. Resolve missing information that prevents QA from reproducing or verifying the change before moving it.
+
+Confirm the updated description, applicable Root Cause, QA Steps, and required transition fields are saved. After moving the ticket, read it back to verify the status and handoff details.
+
 ### Active ticket chat sections
 
 Apply the global “PR review chat section” rule, including its author check, before ticket routing. A qualifying review of someone else's PR goes to Individual PR Review. A chat implementing the owner's assigned ticket or sending the owner's PR for review follows the ticket workflow below.
