@@ -11,7 +11,7 @@ For Myalice work in any local or cloud checkout, apply these workspace rules tog
 
 ## Available debugging resources
 
-Use these resources when relevant to the user's task, subject to the global connector and background scan policy. If a resource is not needed for the current task, do not access it. PostgreSQL, MongoDB, Qdrant, and LLM admin panels are read-only resources in both staging and production. Keep other production access read-only unless the user explicitly requests a write.
+Use these resources when relevant to the user's task, subject to the global connector and background scan policy. If a resource is not needed for the current task, do not access it. PostgreSQL, MongoDB, Qdrant, and LLM admin panels are read-only resources in both staging and production. Keep other production access read-only except for explicitly authorized writes, including the project access workflow below.
 
 For every Myalice diagnosis, load `myalice-database-access` alongside the diagnosis workflow. Before inspecting PostgreSQL, MongoDB, or Qdrant in staging or production, load the same skill, even if pgAdmin, Compass, or the Qdrant dashboard is already open. Use the owner's local `~/.codex/skills/myalice-database-access/SKILL.md` when available or its packaged `skills/myalice-database-access/SKILL.md` equivalent. Follow the route for the requested database and environment, verify the target before querying, and use the skill's iTerm2 handoff when a tunnel prompts for a passphrase. Reading source, migrations, or exported indexes alone requires no connection.
 
@@ -22,10 +22,13 @@ For each debugging resource, reuse an authenticated session for the intended acc
   - If setup needs the user's help, group the missing screens into one request with the resource, environment, known URL, and action needed in the relevant tab.
   - Complete setup independently when existing access permits it. If a required tool, plugin, browser, app, or system permission is missing, ask for the specific permission and explain why it is needed; do not request permissions already granted.
   - Use messaging or channel test pages to confirm delivery. Do not send new messages, submit forms that change data, or change settings unless explicitly requested.
-- **Production and staging websites** are available through device Chrome:
-  - Production: `https://app.myalice.ai` and `https://app.userevora.com`.
-  - Staging: `https://stage.myalice.ai` and `https://stage.userevora.com`.
-  - Use the relevant environment to reproduce and compare visible behavior.
+- **App websites** are available through device Chrome.
+  - Use `https://app.userevora.com` for production and `https://stage.myalice.ai` for staging.
+  - Reuse the intended account's session. If sign-in is required, use the app's own login form and the saved login. Skip Google sign-in.
+- **Core admin project access** is available through device Chrome.
+  - Use `https://prod-api.myalice.ai/admin` for production and `https://pre-prod-api.myalice.ai/admin` for staging. Sign in with the user's saved Core admin login.
+  - When an authorized task requires access to a specific project, this workflow authorizes granting project access to the owner's own account in that environment. Verify the signed-in user's ID and the target project before saving. In **Project accesses**, check for an existing access record for that account and project and reuse it if sufficient.
+  - If a grant is missing, select **Add**, choose the verified signed-in user's ID and exact project, set the role to **Admin**, check **Is confirmed**, and save. Read back the saved project, user, role, and confirmation state. If the account or project is ambiguous or an existing record would need editing, report it and obtain the user's decision before changing that record.
 - **Langfuse** is available through device Chrome.
   - Inspect relevant traces, observations, model calls, latency, and errors; correlate them with request, trace, session, or conversation identifiers.
 - **Metabase** at `https://app-metabase.myalice.ai` is available for read-only database investigations. Check the data source, environment, and filters of the relevant question or dashboard before using its results.
@@ -44,7 +47,12 @@ For each debugging resource, reuse an authenticated session for the intended acc
   - Use it to verify the running image, selected model or provider, execution path, outgoing payload, downstream response, error, and status code.
   - Narrow searches after finding a stable correlation ID; expose selected fields rather than full payloads when sufficient.
 - **LLM admin panels** for production and staging are available through device Chrome for read-only inspection.
+  - Use `https://prod-api-llm.myalice.ai/admin` for production and `https://stage-llm-api.myalice.ai/admin/` for staging. If sign-in is required, use the admin's own login form and the saved login. Skip Google sign-in.
   - Inspect relevant agent and model configuration and runtime records without saving changes or triggering mutating actions.
+- **LLM API Swagger** is available through device Chrome.
+  - Use `https://prod-api-llm.myalice.ai/api/v1/docs` for production and `https://stage-llm-api.myalice.ai/api/v1/docs` for staging.
+  - For an authorized Swagger operation, use the user's authenticated app session in the same environment. In Chrome DevTools **Network**, identify a relevant API request from that session and use its API authorization header for the matching Swagger security scheme. Verify the authenticated account and API destination. Transfer the value only within the browser to the matching Swagger authorization form. Keep header values out of chat, tool output, commands, logs, and saved artifacts. If the available tools would expose a secret, have the user enter it directly in Swagger.
+  - Use only the operations authorized for the task. Keep production Swagger calls read-only by default.
 - **kubectl** is available for staging Kubernetes.
   - Use it for read-only inspection of deployments, pods, container images, image digests, rollout state, and bounded logs.
   - Use explicit cluster contexts and workload names.
