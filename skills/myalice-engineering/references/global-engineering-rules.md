@@ -31,19 +31,25 @@ immediately before renaming. A title ending in `(Manual)` after trimming
 whitespace is locked for both active and scheduled updates. The lock covers
 the name only.
 
-Use **Author first name · tickets · PRs · topics**. For example,
-`Abdullah · ENGG-1234-Q/1235-T · PR #1234-C/1235-Rv · Retry handling / Billing`.
-Use slashes between items, with spaces around slashes between topics. Include
-every distinct linked ticket and relevant PR. Repeat the Jira prefix when it
-changes and qualify PR numbers with their repository names when needed to
-remove ambiguity. Omit unavailable fields and their separators. Use a short
-topic by itself when no identifiers or verified author names are known.
+Use **Author first names · tickets · PRs · topics**. For example,
+`Abdullah/Sam · ENGG-1234-Q/1235-T · PR #1234-C/1235-Rv · Retry handling / Billing`.
+Include every verified, directly related Jira ticket and PR, and every distinct
+short topic. Separate items with slashes, with spaces around slashes between
+topics. Repeat the Jira prefix when it changes and qualify PR numbers with
+their repository names when needed to remove ambiguity. Preserve known links
+and topics during status-only updates. If a lookup fails, retain the verified
+identifier and omit a status suffix when its current value cannot be established.
+Omit unavailable fields and their separators. Use a short topic by itself when
+no identifiers or verified author names are known.
 
-For linked PRs, use each verified PR author's first name, in PR order and
-without duplicates. For ticket-only work, use the verified assignee's first
-name. Use a user-supplied name or trusted identity evidence already available
-from the linked service. A Slack forwarder's name or a GitHub login alone
-cannot establish a first name. Continue without a name when it is unverified.
+Include each verified PR author's first name in PR order, followed by each
+verified assignee's first name for linked tickets without a PR. List every
+distinct person once by verified identity. If Abdullah Al Mansur is the only
+verified person for the title, omit the author field. When another person is
+verified, include all verified names, including Abdullah when applicable.
+Use user-supplied names or trusted identity evidence already available from
+the linked service. A Slack forwarder's name or a GitHub login alone cannot
+establish a first name.
 
 Use these exact suffixes for verified current states:
 
@@ -250,11 +256,25 @@ Once the task is completed, its authorization does not automatically authorize a
 
 When the user explicitly asks to merge a specific PR, apply the following steps to that PR, subject to the host's permissions and repository protections.
 
-1. Record the current base and head and inspect the full PR commit list and diff. A PR without a database migration may have at most one commit. A PR with a migration may have at most two commits. Keep all migration-related changes in one dedicated commit containing only migration work. Keep any remaining changes in one separate commit. A migration-only PR needs one commit.
+1. Record the current base and head and inspect the full PR commit list and diff. A PR without a database migration may have at most one commit. A PR with a migration may have at most two commits. Keep all migration-related changes in one dedicated commit containing only migration work. Keep any remaining changes in one separate commit. A migration-only PR needs one commit. Apply the live-release exception below only when its scope is met.
 2. If the count or grouping breaks these rules, correct the PR branch before merging. Consolidate or split its commits as needed and preserve their dependency order. Verify the rewritten head has the same Git tree as the original head. If a force-push is needed and permitted, use a lease tied to the recorded remote head. If that head moved, fetch it and include the new work before retrying. If branch protections or access prevent the correction, ask the author or an authorized maintainer to apply it. Re-read the published commit list and diff. For a two-commit PR, use a merge method that preserves the dedicated migration commit.
 3. Check blocking review threads against the final head. Resolve each one only after verifying its concern was addressed or withdrawn and the repository permits you to resolve it. If a concern is still open or requires its reviewer's decision, hold the merge.
 4. Check approval on the final changes. For someone else's PR without valid approval, complete the required review and submit an approval if the evidence supports it and the account is eligible. Obtain any additional required reviewer or code-owner approval. For the user's own PR, a missing optional approval does not block the merge. If all applicable checks pass and the host permits a normal merge, merge the requested PR without asking again. If a required approval blocks the user's own PR and the host permits bypassing that requirement, identify the PR, head and requirement and ask whether to bypass it. Use that bypass only after an explicit yes for that head. If a required approval is outstanding and no bypass is authorized, wait for an eligible reviewer.
 5. Immediately before merging, confirm the head still matches the reviewed commit and all other required checks pass. If the head changed, repeat the affected checks. Merge the verified head and confirm the PR is marked merged.
+
+#### llm-api live-release exception
+
+For a single, explicitly approved `alice-labs/llm-api` production backport PR
+targeting `live`, the ordinary commit-count limits do not apply. Keep the
+approved backport commits individually intact, including production
+carry-forward commits. Keep migration changes in dedicated migration-only
+commits and preserve dependency order. Use a merge method that preserves
+each approved PR commit SHA, such as a merge commit. Do not use squash or a
+rebase that rewrites those SHAs. If branch protections prevent a preserving
+merge, hold the merge and report the blocker. After merging, refresh
+`origin/live` and verify that every approved PR commit SHA is reachable from
+it. The other merge requirements, branch protections, and authorization
+gates still apply.
 
 ## Connector and background scan policy
 

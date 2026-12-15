@@ -13,7 +13,27 @@ Keep the ticket, PR, source and backport SHAs, approved scope, tag, deployment e
 
 Find Jira tickets with **QA Status = Ready for Production**, **Deployment Status = Staged**, and at least one linked `llm-api` PR. If the user limits the search to this sprint, resolve the active Engineering sprint and use its exact ID. Keep the other implementation PRs linked to each ticket for the later deployment check.
 
-Refresh and pin `origin/master` and `origin/live`. Map each linked PR to the commits that actually landed on master, including squash or rebased commits. Record unmerged implementation PRs as pending. Compare master changes with live using patch equivalence and the current code. Account for later reverts on both branches. Surface an intentional reversal before proposing to restore it. Record each missing change's ticket, PR, full source SHA and author. If every selected change is already on live, skip the empty backport. For a full release request, determine whether those changes still need publication or production verification and continue at the corresponding gate.
+Before preparing a `live` backport PR, pin fresh `origin/master` and
+`origin/live`. Identify the exact running production release tag and Git SHA.
+Correlate them with the deployed image digest and rollout evidence. The latest
+tag or `origin/live` alone does not establish what is running. If the running
+revision cannot be verified, report the limit and hold the backport plan.
+
+Compare the effective shipped changes with fresh `origin/live`, including
+later reverts and equivalent patches. If production shipped from a separate
+branch, identify every still-intended shipped change missing from `live` and
+include it as carry-forward work in the proposed set. Preserve the deployed
+variant when its behavior differs from the master patch. Establish whether a
+difference or reversal is intentional before deciding to carry it forward.
+
+Map each linked PR to the commits that actually landed on master and record
+unmerged implementation PRs as pending. Show carry-forward commits and new
+picks separately, with the ticket, PR, author, and full source SHA. For each
+carry-forward change, also record its deployed SHA and any variant difference.
+Prefer `live` when the verified set preserves production behavior there.
+Skip an empty backport if every selected and carry-forward change is already
+effective on `live`. For a full release request, continue at the publication
+or production verification gate as applicable.
 
 ## 2. Resolve prerequisites and select the backport
 
@@ -46,15 +66,37 @@ risks before taking a migration. Ask for explicit approval to include an
 ineligible or unverified migration prerequisite. Hold the dependent changes
 if migration safety cannot be established or the prerequisite is declined.
 
-Show the exact proposed commit set and obtain any missing authorization to create the backport commits. A fix absent from master needs a separate decision.
+Show the exact proposed commit set and obtain any missing authorization to
+create the backport commits. A new fix absent from master needs a separate
+decision. A verified deployed variant may be proposed as carry-forward work
+under step 1.
 
 ## 3. Cherry-pick and open the live PR
 
-Start an isolated backport branch from fresh `origin/live`. Cherry-pick the selected master changes in dependency order, preserving original authorship. Record each source SHA and resulting backport SHA. Keep migrations in dedicated commits ahead of dependent application changes.
+Start an isolated backport branch from fresh `origin/live`. Apply the
+approved carry-forward and new picks in dependency order, preserving source
+authorship. Reuse exact deployed commits when they fit the verified history.
+Otherwise preserve their effective deployed changes and record each source,
+deployed where applicable, and resulting backport SHA. Keep migrations in
+dedicated commits ahead of dependent application changes.
 
-Verify the exact commit list, full diff, migration chain and focused tests. With authorization for both actions, push only the backport branch and open its PR against `live`. Show the PR link, included source and backport commits, source PRs, Jira tickets and test results. Ask **“Should I merge this PR?”**
+Compare the resulting tree with the exact deployed revision. Account for every
+production-to-candidate difference and verify that the tree retains existing
+production behavior except for the approved changes. Check the full PR diff,
+migration chain, and focused tests on the resulting tree.
 
-If approved, refresh the PR head and base, revalidate the selected changes and apply the workspace merge requirements. If commit-count or grouping rules conflict with preserving the approved commits, explain the conflict and ask before rewriting. If the current workflows would publish production as a consequence of merging, surface that consequence and obtain the production decision before triggering it. Verify the merge and resulting live SHA.
+With authorization for both actions, push only the backport branch and open
+one PR against `live` for the approved set. Show the PR link, carry-forward
+and new commits separately, their source and backport SHAs, source PRs, Jira
+tickets, and test results. Ask **“Should I merge this PR?”**
+
+If approved, refresh the PR head and base. Revalidate the selected changes and
+apply the workspace merge requirements, including the `llm-api` live-release
+exception that preserves the individual approved commits. If the current
+workflows would publish production as a consequence of merging, surface that
+consequence and obtain the production decision before triggering it. Verify
+the merge, the resulting `live` SHA, and reachability of every approved PR
+commit from refreshed `origin/live`.
 
 ### Separate release branch
 
@@ -70,12 +112,10 @@ authorizes pushing that branch. For a conflict that needs a fix absent from
 master, get a separate decision before changing the patch.
 
 Use that branch's verified head at the production approval gate in step 4.
-Record the deferred dependencies and the out-of-branch release so a later
-release from `live` can account for the shipped changes. When prerequisites
-become eligible, reconcile the branches by effective changes and seek
-authorization for any new backport or merge. Before a later production
-release, check that its full delta preserves the still-intended changes
-shipped from the separate branch or explicitly accounts for their removal.
+Record the deferred dependencies, deployed tag and SHA, and shipped variants
+for the next `live` backport. When prerequisites become eligible, reconcile
+the effective changes using step 1 and seek authorization for any new
+backport or merge.
 
 ## 4. Ask before publishing production
 
@@ -94,13 +134,25 @@ revised scope for a decision. Follow the repository's tag convention and publish
 approved tag and GitHub release at the verified SHA. If one already exists,
 verify its target and finish only the missing authorized action.
 
-Follow the release image through build and registry push. Verify the successful pre-deploy migration job used that image, all expected production workloads completed rollout and are ready on the release image, and the production API passes its health check. Correlate the tag and SHA with the immutable image digest and deployment evidence. Report the exact failed or unavailable check and hold production-success claims and Jira updates until verification succeeds.
+Follow the release image through build and registry push. Verify the successful pre-deploy migration job used that image, all expected production workloads completed rollout and are ready on the release image, and the production API passes its health check. Correlate the tag and SHA with the immutable image digest and deployment evidence. Report the exact failed or unavailable rollout check and hold production-success claims and Jira updates until rollout verification succeeds. Report pending functional checks separately from the verified rollout. For example, record a Qdrant payload index check that still requires the first production V2 sync as pending until that sync provides evidence.
 
 ## 5. Ask before updating Jira
 
-After production is verified, list the tickets whose implementation PRs are all in `llm-api`. Multiple PRs qualify when every required change is verified in production. Ask whether to set **Deployment Status = Live** and **QA Status = QA Required** on the listed tickets.
+After production is verified, list the tickets whose implementation PRs are
+all in `llm-api`. Multiple PRs qualify when every required change is verified
+in production. Ask which Jira fields to update if authorization is missing.
+Apply only the fields explicitly authorized. For a deployment-only request,
+set **Deployment Status = Live** and preserve **QA Status**. Set
+**QA Status = QA Required** only when a production QA handoff is also
+authorized.
 
-List multi-repo tickets separately and ask **“Should I check the other PRs and update these tickets only if every required PR is deployed to production?”** If approved, verify each related PR against its own production deployment. Leave tickets with missing or unverified changes untouched and explain what is pending. Before writing, recheck the linked PRs and current fields. Read back both fields on every edited ticket and reconcile partial updates before retrying.
+List multi-repo tickets separately and ask **“Should I check the other PRs and update these tickets only if every required PR is deployed to production?”**
+If approved, verify each related PR against its own production deployment.
+Leave tickets with missing or unverified changes untouched and explain what
+is pending. Before writing, recheck the linked PRs and record both current
+field values. Read back the authorized fields, confirm that QA Status was
+preserved for a deployment-only request, and reconcile partial updates before
+retrying.
 
 ## 6. Ask before posting to Slack
 
