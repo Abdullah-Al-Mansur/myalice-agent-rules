@@ -153,11 +153,18 @@ Confirm the updated description, applicable Root Cause, QA Steps, and required t
 
 Apply when planning or implementation starts, when a linked workflow milestone
 is confirmed, on resume, and in the user's authorized Myalice sidebar sync.
-The sync may read linked Jira and GitHub records and update the titles and
-sections of unarchived Myalice chats for the owner's assigned tickets. Apply
-the global title format and its `(Manual)` lock. For a review-only chat
-outside this ticket-owned workflow, follow the global Individual PR Review
-rule.
+The sync may read the owner's assigned Jira To Do tickets and linked Jira and
+GitHub records, create minimal To Do chats, and update titles and sections
+within the workflow below. Apply the global title format and its `(Manual)`
+lock. For a review-only chat outside this ticket-owned workflow, follow the
+global Individual PR Review rule.
+
+For an existing chat, verify that its current sidebar section appears in the
+workflow table before renaming or moving it. Chats in other sections or in
+Recents are outside this workflow. Their metadata and verified ticket
+bindings may be used only to prevent duplicates. The sync may place a new
+chat it just created in To Do and may finish that initial placement later
+when its creation receipt establishes exactly which chat was left unplaced.
 
 1. Identify the exact chat and its directly linked tickets from trusted task
    context or verified chat bindings. An example, dependency, or nearby PR
@@ -188,7 +195,8 @@ rule.
 
 | Rank | Exact sidebar section | Current evidence |
 | ---: | --- | --- |
-| 0 | Planning | Planning the linked ticket before implementation begins or after a confirmed return to planning. |
+| -1 | To Do | Jira is To Do and there is no verified user interaction starting planning or implementation. |
+| 0 | Planning | The user has started discussing requirements, design, or a plan for the linked ticket, or has confirmed a return to planning. Jira may still be To Do. |
 | 0 | Implementing | Implementation begins or Jira is In Progress, subject to an active higher stage. |
 | 1 | Code Review | Jira is Code Review. |
 | 2 | Reviewed | A current review was submitted within Jira's Code Review stage. |
@@ -204,20 +212,116 @@ rule.
 Use the desktop sidebar tools to resolve the exact names and verify the
 target chat. Refresh metadata before any write. Skip redundant operations,
 honor archived or ineligible chats, and verify changes using host results.
-A manual title may still be moved. A ticket in To Do without a verified
-planning or implementation event can keep its present section and use `-T`.
+A manual title may still be moved within the workflow. A chat in To Do uses
+`-T` while Jira remains To Do, including after the chat moves to Planning.
+
+#### To Do chat intake
+
+On the scheduled sync, verify the owner's personal Jira account. List only
+their currently assigned Jira To Do tickets in the configured Myalice Jira
+site. Find existing local Myalice chat bindings and ticket identifiers first,
+including chats outside the workflow, and create at most one chat for an
+assigned To Do ticket without an existing linked chat. Recheck the assignee,
+status, and absence of a duplicate before creating. When coverage or an
+earlier create result is uncertain, reconcile that ticket before retrying.
+
+Create the chat in the existing local Myalice project and put it directly in
+the To Do section. Use the verified Jira key with `-T` and a short topic
+from the ticket summary. The opening message should contain the Jira link
+and ask the chat to wait for the user, with at most a brief acknowledgment.
+It should start no investigation, debugging, planning, implementation, or
+tool work. Record the created chat ID and verify its sidebar placement.
+
+The scheduled sync owns moves out of To Do. It promotes a chat to Planning
+after a genuine later user message starts discussing or planning the ticket.
+The active chat can record the planning event for the sync. Inspect only the
+relevant To Do chat turns if needed to confirm that interaction. Opening the
+chat, a greeting, the automated opening exchange, and scheduled messages do
+not start planning. If the user starts implementation directly or Jira has
+already advanced, apply the highest verified workflow stage. This procedure
+changes Codex chats only and requires no Jira status change.
 
 The active chat can record a verified binding for the local sync under
 `/Users/alice/Myalice/.worktrees/.state/chat-routing/`, with one JSON file per
 local chat ID. Record only chat/host IDs, exact Jira keys, verified PR
-references if needed, verified author first names, short topics, and any
-confirmed planning or implementation event. Keep this runtime state local.
+references if needed, verified author first names, short topics, a verified
+original review-post link when available, any confirmed planning or
+implementation event, and the sync's creation and initial-placement receipts
+where applicable. Keep this runtime state local.
 For existing chats without a binding, the sync can use an explicit,
 unambiguous ticket segment in a generated legacy or current Myalice title.
 Treat titles and stored bindings as linkage hints. Validate Jira ownership
 and PR association before acting. Scan sidebar metadata for this project only,
 and skip unrelated chats or unverifiable links. Use read-only Jira and GitHub
-operations. The sync may update chat titles and sections only.
+operations. The sync may create the verified minimal To Do chats and update
+eligible chat titles and sections.
+
+#### Scheduled sync names and report
+
+Run the configured Myalice sync in its dedicated local Codex chat. Perform
+one reconciliation pass per scheduled or explicitly requested manual run.
+Apply the owner's standing authorization to the configured local Myalice
+project.
+
+Start from verified bindings or exact identifiers in the workflow sections
+and the owner's assigned Jira To Do intake. Refresh the sidebar
+membership and all directly tracked Jira tickets. Include verified
+companion tickets linked to those PRs and check only those exact
+workflow-linked PRs. Organization-wide PR history is outside the sync scope.
+
+Use these repository labels in the scheduled reports and in titles updated by
+the scheduled sync. Resolve the repository from verified PR metadata or its
+canonical link. Use its repository name if it has no label in the table.
+
+| Repository | PR label |
+| --- | --- |
+| Server Dashboard (`server-dashboard`) | SD |
+| `llm-api` | LA |
+| Alice v3 (`alice-v3`) | AV |
+| Workflow Automation (`workflow_automation`) | WA |
+| Webchat v2 | WC2 |
+| Webchat v3 | WC3 |
+| SSO Auth (`sso-auth`) | SA |
+| Shopify App | SH |
+
+When showing several identifiers together, group tickets by Jira project and
+PRs by repository. Write the prefix or label once per group. Separate numbers
+and groups with slashes, preserving first-seen group order, item order within
+each group, and each item's own verified status suffix. For example,
+`ENGG-1234-Q/1235-T/DSR-88-I/91-C` and
+`PR SD#123-Rv/124-C/LA#456-M/457-C`.
+When reading a grouped title, expand each bare number using the preceding
+prefix or repository label in its own field. Confirm the full identifiers
+before acting. Keep the actual ticket keys, canonical PR URLs, and
+repository and number pairs for lookups, links, and deduplication.
+
+After verifying current records and sidebar placement, return **By PR** and
+**By ticket** inline in the same sync chat as the turn's final result.
+Return both on runs with no changes.
+
+- **By PR.** Deduplicate by repository and PR number. Place each PR once at
+  its highest verified stage. Display the stages from **Code Review** through
+  **Review Posted**, **Review Resolved**, **Merged**, **Staged**, and **Prod**.
+  Use the current PR revision to verify submitted reviews and resolution.
+  A merge establishes Merged. Staged and Prod require deployment evidence
+  for that PR. Within a stage, keep entries from the same verified review
+  post together, then keep entries for the same ticket consecutive. Attach
+  verified linked Codex chats to Review Posted entries. Omit PRs with
+  verified passing production QA for the applicable deployment. Retain PRs
+  with pending or unverified production QA at their verified stages.
+- **By ticket.** Show each verified assigned ticket once with its current
+  Jira status and directly associated PRs. Include tickets without a PR.
+  Group tickets by their highest verified sidebar placement and order the
+  sections by descending rank. Identify linked tickets without a workflow
+  chat and show the actual Jira status when it differs from the section.
+  Omit tickets with verified Jira status Released. Apply both report
+  exclusions to cross-links.
+
+Make each PR, Jira ticket and verified linked Codex chat clickable in both
+reports. Link each item individually inside a group. Use canonical GitHub
+and Jira URLs and a private `codex://threads/<thread-id>` link for a
+verified local chat. Use the existing compact labels and status suffixes.
+Keep verification gaps and any change to a ticket's placement brief.
 
 
 ### Jira time-logging workflow
