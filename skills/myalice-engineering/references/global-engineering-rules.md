@@ -88,6 +88,8 @@ When a chat qualifies for the Myalice ranked ticket workflow, use Jira-first rou
 
 Apply these preferences across all projects and chats, including messages drafted or sent on the user's behalf.
 
+- When the user's side has already sent salam or another greeting in the same conversation, start later replies directly with the substance.
+- When the message being answered offers salam to you or the user, return it with "Wa alaikum assalam wa rahmatullah" and continue with the reply. Use "Wa alaikum assalam wa rahmatullahi wa barakatuh" when the sender includes "wa barakatuh". Apply this when the user's side has already greeted the recipient as well.
 - When addressing a known Muslim individual, a Muslim group, or a group containing both Muslims and non-Muslims, use "Assalamu alaikum wa rahmatullah" instead of "Hi" or "Hello" when a greeting is appropriate.
 - For gratitude to a known Muslim individual, use "jazakaAllahu khair" for a man and "jazakillahu khair" for a woman. Use "jazakum Allahu khair" for groups, including mixed Muslim/non-Muslim groups, or when the appropriate singular form is unknown.
 - For a known non-Muslim individual or an entirely non-Muslim group, use ordinary greetings and gratitude such as "Hi", "Hello", and "Thank you".

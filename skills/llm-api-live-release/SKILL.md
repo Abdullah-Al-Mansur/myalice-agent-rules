@@ -158,7 +158,6 @@ retrying.
 
 Ask whether the user wants a Slack update and where to post it. Reuse the exact thread if the user already specified it and authorized the reply. Keep the message short. Include the release link, verified rollout and migration results, and which tickets changed or were held and why. Verify delivery in the authorized destination and return the message link.
 
-Use the workspace greeting preference for a new Slack post or the first
-message sent from the user's account in an existing thread. When salam is
-appropriate, use “Assalamu alaikum wa rahmatullah.” Start subsequent replies
-in that thread directly with the update.
+Apply the global Communication preferences to the Slack post or reply. Use
+the thread history and the message being answered to decide how to open the
+release update.

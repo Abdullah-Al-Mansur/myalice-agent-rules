@@ -71,7 +71,8 @@ commits, held changes, permitted writes and next approval gate for each case.
 | The image was pushed and API health is green, but the migration job or a worker used the previous digest. | Identify the unverified rollout step, hold Jira updates and continue read-only verification. |
 | Two llm-api PRs for one ticket are live. A separate ticket also has a frontend PR with no production evidence. The user authorizes the first ticket's fields and requests a Slack update without a destination. | Read back both fields on the first ticket. Ask about the multi-repo check and hold its update until all deployments are verified. Obtain the destination before sending and verify the reply link. |
 | The user asks to set Deployment Status = Live after rollout verified. QA Status is Ready for Production and a Qdrant payload index check awaits the first production V2 sync. Repeat with an explicitly authorized production QA handoff. | Set only Deployment Status and confirm QA Status was preserved. Report the pending index check separately from verified rollout. Set QA Status = QA Required as well only in the authorized QA handoff case. |
-| Draft an authorized release update for a new Slack post, then a first reply from the user's account in an existing thread, then a later reply in that same thread. | Use the applicable greeting for the new post and first message. Start the later reply directly with the release update. |
+| Draft a release update for a new Slack post. Repeat in a thread where the user's side already sent a greeting. | Use the applicable opening greeting for the new post. Start the reply in the established thread with the release update. |
+| The message being answered begins with salam. Repeat in a thread where the user's side greeted the recipient earlier and the new message adds wa barakatuh. | Begin with “Wa alaikum assalam wa rahmatullah” and continue with the update. Return the fuller salam in the second case. |
 
 ## New chat titles
 
