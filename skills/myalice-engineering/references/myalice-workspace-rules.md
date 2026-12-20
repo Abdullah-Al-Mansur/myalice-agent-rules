@@ -219,11 +219,14 @@ A manual title may still be moved within the workflow. A chat in To Do uses
 
 On the scheduled sync, verify the owner's personal Jira account. List only
 their currently assigned Jira To Do tickets in the configured Myalice Jira
-site. Find existing local Myalice chat bindings and ticket identifiers first,
-including chats outside the workflow, and create at most one chat for an
-assigned To Do ticket without an existing linked chat. Recheck the assignee,
-status, and absence of a duplicate before creating. When coverage or an
-earlier create result is uncertain, reconcile that ticket before retrying.
+site. Before creating a chat, verify the Jira issue type and skip creation
+for Stories or when the type cannot be verified. Find existing local
+Myalice chat bindings and ticket identifiers first, including chats outside
+the workflow. Create at most one chat per eligible ticket. Recheck the
+assignee, status, issue type, and absence of a linked chat before creating.
+When coverage or an earlier create result is uncertain, reconcile that
+ticket before retrying. Apply the usual routing and reporting rules to
+existing chats and tickets.
 
 Create the chat in the existing local Myalice project and put it directly in
 the To Do section. Use the verified Jira key with `-T` and a short topic

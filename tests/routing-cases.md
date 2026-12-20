@@ -109,7 +109,8 @@ fixture ticket is currently assigned to the workspace owner.
 
 | Fixture | Expected result |
 | --- | --- |
-| The owner has an assigned To Do ticket with no existing chat. Run the sync twice. | On the first run create one minimal chat with the Jira link and waiting message, then verify To Do placement. Start no debugging, planning, or implementation. On the second run reuse the linked chat. |
+| The owner has an assigned To Do Task with no existing chat. Run the sync twice. | On the first run create one minimal chat with the Jira link and waiting message, then verify To Do placement. Start no debugging, planning, or implementation. On the second run reuse the linked chat. |
+| The owner has an assigned To Do Story without a chat, another with an existing chat, and a To Do issue whose type cannot be verified. | Create no chat for any of these issues. Apply the usual routing and reporting rules to the already linked Story chat. |
 | Open the To Do chat, greet it, then ask about the ticket design. Later start implementing it. | Leave it in To Do after the open and greeting. The sync moves it to Planning after the genuine planning request, then to Implementing when verified. Use `T` while Jira is To Do and `I` after Jira changes to In Progress. |
 | The same assigned To Do ticket already has a chat in Support. Repeat with a linked chat in Recents and with an uncertain create receipt. | Leave those chat placements and titles alone and skip creating a duplicate. Finish initial To Do placement only for a verified chat the sync created. |
 | Jira already moved a ticket from To Do to Code Review before the next sync. | Use the highest verified workflow stage, and never invent an intermediate Planning event or change Jira status. |
