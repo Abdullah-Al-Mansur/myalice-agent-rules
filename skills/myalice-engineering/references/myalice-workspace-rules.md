@@ -314,9 +314,17 @@ Return both on runs with no changes.
   with pending or unverified production QA at their verified stages.
 - **By ticket.** Show each verified assigned ticket once with its current
   Jira status and directly associated PRs. Include tickets without a PR.
-  Group tickets by their highest verified sidebar placement and order the
-  sections by descending rank. Identify linked tickets without a workflow
-  chat and show the actual Jira status when it differs from the section.
+  Group by each ticket's own verified stage and order the sections by
+  descending rank. Use the ticket's Jira status as the baseline and apply
+  refinements only from evidence for that ticket and its current round.
+  Put tickets currently in Jira Code Review under **Code Review** and
+  show any verified Reviewed or Resolved state on the ticket row.
+  Use **QA Failed** or **Live QA Failed** only when the ticket's own
+  evidence shows an active failure in the corresponding round. Group
+  tickets awaiting staging QA under **QA**. A shared chat's sidebar
+  section and other linked tickets' stages do not determine this grouping.
+  Identify tickets without a workflow chat and show the actual Jira status
+  when it differs from the report section.
   Omit tickets with verified Jira status Released. Apply both report
   exclusions to cross-links.
 
