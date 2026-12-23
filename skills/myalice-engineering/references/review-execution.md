@@ -197,6 +197,16 @@ Keep the manifest and evidence in a review artifact or the task report so they
 survive interruption or handoff. Do not commit personal review artifacts or add
 ignore patterns for them. Redact secrets and unnecessary private payloads.
 
+Collect shared source material and evidence once per pinned revision where
+the host supports it. Link the same artifacts from the applicable checklist
+rows and both review records. Each reviewer still loads all required sources
+and verifies the evidence independently. Share source material and raw results
+before the initial assessments, then share conclusions during reconciliation.
+Use targeted searches and bounded tool output for routine checks. Start with
+the test selection, actual results, and relevant assertions or errors. Expand
+logs, diffs, or query output as required to verify a claim. Preserve full
+applicable rule and artifact coverage.
+
 ## Independent reviewers and coordination
 
 Run actual independent Standards and Spec reviewers, in parallel when supported.
@@ -220,6 +230,12 @@ disagreements with reasons and close available gaps within permission. Retain ea
 overlap without merging or reranking the axes. Label required fixes, recommended
 follow-ups, optional improvements, and unresolved user decisions distinctly.
 
+Match verification depth to the risk and affected paths while covering every
+applicable obligation. Use focused checks for low-risk changes and deeper
+evidence for material risks involving security, data, payments, concurrency,
+migrations, infrastructure, or compatibility. Apply the same standard across
+review environments.
+
 The coordinator owns the task through authorized completion and is the single
 posting owner unless explicitly assigned otherwise. Reviewers do not wait for
 another routine parent approval to do authorized checks. Apply the global
@@ -238,6 +254,12 @@ confirmation. Never expand permission to avoid a genuine blocker.
   isolated harness if the test was added in the change. A file missing on base
   or a green CI job that skipped the case gives no baseline reproduction.
   Record unavailable QA evidence, skipped tests, and execution limits explicitly.
+- Run applicable isolated checks under the safe execution and compatibility
+  rules. Reuse trustworthy CI or prior test evidence when it is tied to the
+  reviewed revision and covers the same scenario, inputs, configuration, and
+  assertions. Record the run or evidence source and its limits. Run remaining
+  required checks and repeat only checks invalidated by changes to the code,
+  target, requirements, rules, or relevant environment.
 - When comparing test failures, take the test command and selection from the repository configuration at the reviewed revisions. Record each relevant test ID, including parameters, whether it was collected, skipped, or run, and its failing assertion or exception on base and head. Classify new, fixed, persistent, or changed failures by identity and cause. Equal failure counts or a matching test name alone cannot establish an unchanged baseline.
 - An unavailable mandatory check is a review blocker. A broken local runtime is
   not automatically an author defect. Attempt safe available remedies within
@@ -251,12 +273,38 @@ confirmation. Never expand permission to avoid a genuine blocker.
   A code change or a GitHub reply that establishes the behavior at this head
   can settle a finding. A promise of a future fix or a resolved-thread marker
   alone leaves the concern outstanding.
+- Record finding disposition separately from priority and the current-head
+  verification outcome. Use Open, Fixed, Accepted Exception, Withdrawn, or
+  Follow-up. For each blocker or pending decision, record the responsible
+  owner when known, the supporting evidence, and the specific gate affected,
+  such as merge, staging QA, or production.
+- When several findings share a root cause and the proposed fix would require
+  a large rewrite, agree on one fix plan with the author or responsible owner
+  before asking the author to start. Identify the smallest safe correction,
+  the behavior it must preserve, and the regression check that will verify it.
+  Use the authorized review channels and record any decision that is pending.
+- When an author disputes a finding or proposes an alternative, ask for
+  concrete reasoning and evidence in the original GitHub discussion when
+  authorized and eligible under the cycle's posting rule. Check that evidence
+  against the current code, tests, and any approved decision. Withdraw refuted
+  findings. Record an Accepted Exception only when the governing rules allow
+  it and the responsible owner has authorized the documented scope. Use
+  Follow-up for independently deferrable work and link its ticket when known.
+  Apply the existing readiness and approval gates to all remaining findings
+  and decisions. If disagreement persists or repeated fixes reveal a design
+  issue, present the evidence and options to the responsible owner.
 - Follow the task's explicit initial-review or re-review authorization. For
   authorized re-reviews, reply in original discussions and reopen improperly
   resolved findings only when that state change is authorized and supported.
   Do not automatically resolve other reviewers' discussions or create duplicate
   comments for the same concern. Verify all newly affected paths as well as old
   findings; a thread-only recheck cannot stand in for a complete re-review.
+- For a finding first raised on re-review, compare the current and previously
+  reviewed revisions, evidence, and scope. Label it a first-review miss if it
+  already applied and was missed, or a regression introduced by the fix if
+  the rework caused it. If the target, scope, or requirements changed, or the
+  evidence is inconclusive, record that instead. Use the current evidence and
+  existing rules to determine priority, delivery, and readiness.
 - Re-fetch immediately before posting and invalidate affected findings when
   the head, target, requirements, or rules changed. On GitHub post only
   verified actionable findings caused or exposed by the PR, including regressions
@@ -264,7 +312,10 @@ confirmation. Never expand permission to avoid a genuine blocker.
   none to post. Keep comments concise, with the scenario, evidence, impact,
   and controlling rule when relevant. Use a general comment only for a PR-wide
   concern. Include all verified findings and prior-finding outcomes in the Codex
-  report, identifying issues outside the PR separately.
+  report, identifying issues outside the PR separately. Use one GitHub
+  discussion for the same issue found by both reviewers and cross-reference
+  it from each axis's evidence. Group repeated instances when they share a
+  cause and correction, and identify the affected locations.
 - Number reviews per repository and PR across chats, using verified completed
   automatic and user-requested reviews. The initial review is cycle 1. A retry,
   resume, duplicate trigger, or reply reporting a previous result does not
@@ -321,6 +372,22 @@ refresh rules, code heads/targets, requirements, discussions, and prior delivery
 Continue unfinished authorized work without duplicating reviews or writes.
 Record review coverage and delivery separately; use the global rule to determine
 whether the task is still in progress or a new cycle needs authorization.
+
+## Review quality feedback
+
+When evaluating review quality or changing review rules, use confirmed missed
+bugs, incidents, and reverts as regression cases. Use available in-scope
+evidence to track false positives, accepted exceptions, repeated findings,
+review rounds, waiting time, and human effort alongside regressions, reverts,
+and incidents. Use the results to improve the controlling rule, reusable
+check, test, or lint rule responsible for the recurring problem. Compare the
+same cases before and after the change. Existing human approval requirements
+govern risk, architecture, business decisions, and releases.
+
+When evaluating token savings, compare actual token usage for comparable
+reviews where usage is available. Compare reviews with similar scope and risk,
+and check full coverage and late findings alongside the counts. Report a
+saving only when the measured evidence supports it.
 
 ## Cross-chat availability
 
