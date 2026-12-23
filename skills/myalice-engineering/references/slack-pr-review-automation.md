@@ -14,10 +14,10 @@ and use its complete review and delivery contract.
 - For the default initial-review policy, review a newly posted
   `alice-labs/llm-api` PR once; for other configured repositories, review once
   when Abdullah Al Mansur is first mentioned for review in the parent or thread.
-- The owner's automatic Slack reviewer can run up to three review cycles per PR,
-  including the initial review. Cycles 2 and 3 require a distinct, explicit
+- The owner's automatic Slack reviewer can run up to two full review cycles
+  per PR, including the initial review. Cycle 2 requires a distinct, explicit
   re-review request by the verified GitHub PR author in the original Slack
-  thread. New commits alone do not trigger a review. From cycle 4 onward, only
+  thread. New commits alone do not trigger a review. From cycle 3 onward, only
   the user's separate direct instruction starts a full review. Apply the
   per-PR cycle history and delivery permissions in `review-execution.md`.
 
@@ -114,6 +114,12 @@ state that they received no new GitHub comment this cycle. Link earlier
 discussions when available. With zero new comments, say so even when findings
 remain open. Put verified issues outside the PR that need attention under
 **Additional findings outside this PR**. Keep the full findings report in Codex.
+When a disputed finding remains and a Slack summary is already authorized
+and due, briefly invite the author to add supporting evidence in the original
+GitHub discussion and optionally share a linked update in the original Slack
+thread. Include the invitation in the existing summary when the authorized
+wording permits it. Report material reviewer or tool limitations privately
+in Codex and keep external statements accurate.
 
 For a completed review with no actionable findings, the default wording is
 “Reviewed — no actionable findings.” If findings remain and no new GitHub
