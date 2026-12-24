@@ -42,6 +42,7 @@ For each debugging resource, reuse an authenticated session for the intended acc
   - Use bounded `SELECT` queries with narrow identifiers, selected columns, row limits, and statement timeouts.
 - **MongoDB through MongoDB Compass** is available for read-only document database inspection.
   - Use the verified proxy and the read-only profile for the requested cluster.
+  - The MongoDB Atlas plugin may supply metadata and read-only query-plan evidence when its connection has verified read-only access through the approved route for the intended target. Follow `myalice-database-access` for the required staging and production proxy. Use the existing Compass or mongosh path when that route cannot be verified from the plugin.
   - Inspect persisted conversations, message documents, structured payloads, response-trace IDs, and frontend-facing data.
   - Use projections, result limits, and narrow filters such as ticket, customer, conversation, platform, or message IDs.
 - **Kibana** is available through device Chrome for production logs.
@@ -119,6 +120,10 @@ For each debugging resource, reuse an authenticated session for the intended acc
 - Keep fixtures at the narrowest useful scope: the test module for one-file use, the nearest common `conftest.py` for a subtree, and `tests/conftest.py` only for genuinely suite-wide fixtures or unavoidable setup. Keep reusable non-fixture helpers out of `conftest.py`; use `tests/support.py` for broadly shared importable helpers and the relevant mirrored subtree for feature-specific helpers. Keep shared static assets under `tests/fixtures/`.
 - Do not add test modules under `app/` or add `__init__.py` to test directories unless a test specifically requires package behavior.
 - Design every PostgreSQL and MongoDB data path with an explicit round-trip budget. Reuse already-loaded data, consolidate compatible reads and writes, batch operations, select only required fields, and align filters, joins or lookups, sorting, grouping, pagination, transactions, and sessions with the refreshed effective indexes and verified query plans. Remove every avoidable query or write; when an extra round trip is unavoidable, document why and verify with query-count or plan coverage where practical that the optimized flow preserves correctness and business behavior.
+
+## Myalice ClickHouse routing
+
+For ClickHouse work in `server-dashboard`, use the existing Django ClickHouse backend and verify the `clickhouse` database alias through `ClickHouseRouter`. Use the owning migration chain and trace how the source records reach ClickHouse and which report reads them. For sync or report changes, verify project scoping, the source-to-report freshness contract, checkpoint boundaries, and retry behavior against the affected workflow. Apply the global ClickHouse checks.
 
 ## Jira workflow requirements
 
